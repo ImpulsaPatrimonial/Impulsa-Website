@@ -18,7 +18,7 @@ const IMAGES: Record<string, string> = {
 }
 
 export default function Services() {
-  const { badge, title, imagePosition, overlay } = heroes.services
+  const { badge, title, imageClassName, overlay } = heroes.services
 
   return (
     <>
@@ -31,7 +31,7 @@ export default function Services() {
         badge={badge}
         title={title}
         image={heroImage}
-        imagePosition={imagePosition}
+        imageClassName={imageClassName}
         overlay={overlay}
       />
 

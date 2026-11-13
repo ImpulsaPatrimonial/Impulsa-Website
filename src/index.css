@@ -82,12 +82,12 @@
   /* Navbar — valores literales de docs/design-reference (sin modificadores /NN) */
   .nav-shell-top,
   .nav-shell-solid {
-    /* Misma altura en ambos estados: solo cambian colores / fondo. */
-    padding: 22px 0;
+    /* Alturas por viewport en Navbar.tsx (64/60 → 72/66 → 86/66). */
     transition:
       background-color 250ms ease,
       box-shadow 250ms ease,
-      border-color 250ms ease;
+      border-color 250ms ease,
+      height 250ms ease;
   }
 
   .nav-shell-top {

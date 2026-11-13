@@ -24,7 +24,7 @@ import firmaImg from '@/assets/images/nosotros-la-firma.jpg'
 import trayectoriaImg from '@/assets/images/nosotros-trayectoria.jpg'
 
 export default function About() {
-  const { badge, title, imagePosition, overlay } = heroes.about
+  const { badge, title, imageClassName, overlay } = heroes.about
 
   return (
     <>
@@ -37,7 +37,7 @@ export default function About() {
         badge={badge}
         title={title}
         image={heroImage}
-        imagePosition={imagePosition}
+        imageClassName={imageClassName}
         overlay={overlay}
       />
 

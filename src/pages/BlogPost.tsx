@@ -46,9 +46,9 @@ export default function BlogPost() {
           badge="Blog"
           title="…"
           image={heroImage}
-          imagePosition={heroes.blogPost.imagePosition}
+          imageClassName={heroes.blogPost.imageClassName}
           overlay={heroes.blogPost.overlay}
-          className={heroes.blogPost.minHeightClass}
+          titleClassName="text-[30px] md:text-[40px]"
         />
         <section className="wrap py-20">
           <div className="flex flex-col gap-6">
@@ -134,10 +134,9 @@ export default function BlogPost() {
         badgeHref={categoryHref}
         title={post.title}
         image={heroImage}
-        imagePosition={heroes.blogPost.imagePosition}
+        imageClassName={heroes.blogPost.imageClassName}
         overlay={heroes.blogPost.overlay}
-        className={heroes.blogPost.minHeightClass}
-        titleClassName="md:text-[52px] md:leading-[1.1]"
+        titleClassName="text-[30px] md:text-[40px]"
       />
 
       <section className="pb-12 pt-[72px]">

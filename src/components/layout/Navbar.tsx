@@ -31,8 +31,15 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
     // pointer-events-none en el wrapper h-0 evita capas invisibles sobre el contenido.
     <div className="pointer-events-none sticky top-0 z-50 h-0">
       <header className="pointer-events-auto absolute inset-x-0 top-0">
-        <div className={cn(scrolled ? 'nav-shell-solid' : 'nav-shell-top')}>
-          <div className="wrap flex flex-wrap items-center justify-between gap-5">
+        <div
+          className={cn(
+            scrolled ? 'nav-shell-solid' : 'nav-shell-top',
+            scrolled
+              ? 'h-[60px] md:h-[66px] lg:h-[66px]'
+              : 'h-16 md:h-[72px] lg:h-[86px]',
+          )}
+        >
+          <div className="wrap flex h-full items-center justify-between gap-5">
             <Link
               to="/"
               aria-label={`${site.name}, ir a Inicio`}
@@ -42,7 +49,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
                 src={logoWhite}
                 alt={`${site.name} · ${site.tagline}`}
                 className={cn(
-                  'block h-[42px] w-auto transition-opacity duration-250',
+                  'block h-8 w-auto transition-opacity duration-250 md:h-9 lg:h-[42px]',
                   scrolled ? 'opacity-0' : 'opacity-100',
                 )}
                 width={240}
@@ -53,7 +60,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
                 alt=""
                 aria-hidden="true"
                 className={cn(
-                  'pointer-events-none absolute inset-0 block h-[42px] w-auto transition-opacity duration-250',
+                  'pointer-events-none absolute inset-0 block h-8 w-auto transition-opacity duration-250 md:h-9 lg:h-[42px]',
                   scrolled ? 'opacity-100' : 'opacity-0',
                 )}
                 width={240}
@@ -100,7 +107,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
                 asChild
                 variant={scrolled ? 'primary' : 'white'}
                 size="nav"
-                className="hidden lg:inline-flex"
+                className="hidden md:inline-flex"
               >
                 <Link to="/contacto">
                   Contactar

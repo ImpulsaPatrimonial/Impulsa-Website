@@ -17,7 +17,7 @@ import { OtherActivities } from '@/components/activities/OtherActivities'
 import { PageHero } from '@/components/sections/PageHero'
 import { Seo } from '@/components/sections/Seo'
 import { activityDetailUi } from '@/content/activities'
-import { heroes } from '@/content/heroes'
+import { activityHeroImageClass, heroes } from '@/content/heroes'
 import { site } from '@/content/site'
 import {
   useActivity,
@@ -175,7 +175,7 @@ export default function ActivityDetail() {
         badge={heroes.activityDetail.badge}
         title={activity.name}
         image={heroImage}
-        imagePosition={activity.heroImagePosition}
+        imageClassName={activityHeroImageClass(activity.heroImagePosition)}
         overlay={heroes.activityDetail.overlay}
         breadcrumbs={[
           { label: 'Inicio', href: '/' },

@@ -14,10 +14,12 @@ type PageHeroProps = {
   badge?: string
   badgeHref?: string
   image?: string
-  imagePosition?: string
+  /** Clases completas de encuadre, p. ej. object-[90%_center] lg:object-[center_35%] */
+  imageClassName?: string
   overlay?: string
   breadcrumbs?: Breadcrumb[]
   className?: string
+  /** Artículo y legales: text-[30px] md:text-[40px] */
   titleClassName?: string
 }
 
@@ -26,7 +28,7 @@ export function PageHero({
   badge,
   badgeHref,
   image,
-  imagePosition = 'center',
+  imageClassName = 'object-center',
   overlay = pageHeroOverlay(),
   breadcrumbs,
   className,
@@ -35,7 +37,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'relative flex min-h-[520px] items-end overflow-hidden bg-navy-deep',
+        'hero-page relative flex items-end overflow-hidden bg-navy-deep text-white',
         className,
       )}
     >
@@ -43,8 +45,10 @@ export function PageHero({
         <img
           src={image}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: imagePosition }}
+          className={cn(
+            'absolute inset-0 h-full w-full object-cover',
+            imageClassName,
+          )}
           width={1920}
           height={1080}
         />
@@ -57,8 +61,8 @@ export function PageHero({
         style={{ background: overlay }}
       />
 
-      <div className="wrap relative z-[1] pb-16 pt-[180px]">
-        <div className="flex max-w-[900px] flex-col gap-5">
+      <div className="wrap relative z-[1] flex w-full flex-col justify-end gap-3.5 pb-10 pt-[120px] lg:gap-5 lg:pb-16 lg:pt-[180px]">
+        <div className="flex max-w-[900px] flex-col gap-3.5 lg:gap-5">
           {breadcrumbs && breadcrumbs.length > 0 ? (
             <nav
               aria-label="Miga de pan"
@@ -101,14 +105,7 @@ export function PageHero({
             )
           ) : null}
 
-          <h1
-            className={cn(
-              'text-[40px] leading-[1.08] text-white md:text-[56px]',
-              titleClassName,
-            )}
-          >
-            {title}
-          </h1>
+          <h1 className={cn('h1-page text-white', titleClassName)}>{title}</h1>
         </div>
       </div>
     </section>

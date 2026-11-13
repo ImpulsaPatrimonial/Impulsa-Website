@@ -107,7 +107,7 @@ export default function ServiceDetail() {
         badge={service.badge}
         title={service.name}
         image={heroImage}
-        imagePosition={service.heroPosition}
+        imageClassName={heroMeta?.imageClassName}
         overlay={heroMeta?.overlay}
         breadcrumbs={[
           { label: 'Inicio', href: '/' },
@@ -121,7 +121,7 @@ export default function ServiceDetail() {
           <p className="m-0 max-w-[720px] font-serif text-[26px] leading-[1.4] text-navy md:text-[30px]">
             {service.valueProposition}
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="btn-group">
             <Button asChild variant="primary">
               <Link to={contactHref}>
                 Solicitar asesoría en {service.shortName}

@@ -12,7 +12,7 @@ import { heroes } from '@/content/heroes'
 import heroImage from '@/assets/images/hero-contacto.jpg'
 
 export default function Contact() {
-  const { badge, title, imagePosition, overlay } = heroes.contact
+  const { badge, title, imageClassName, overlay } = heroes.contact
   const [searchParams] = useSearchParams()
 
   const serviceLabel = useMemo(() => {
@@ -32,7 +32,7 @@ export default function Contact() {
         badge={badge}
         title={title}
         image={heroImage}
-        imagePosition={imagePosition}
+        imageClassName={imageClassName}
         overlay={overlay}
       />
 

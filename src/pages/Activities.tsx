@@ -9,7 +9,7 @@ import { useActivities } from '@/hooks/queries/useActivities'
 import heroImage from '@/assets/images/av-comercializacion-vehiculos.jpg'
 
 export default function Activities() {
-  const { badge, title, imagePosition, overlay } = heroes.activities
+  const { badge, title, imageClassName, overlay } = heroes.activities
   const { data: activities = [], isLoading } = useActivities()
 
   return (
@@ -23,7 +23,7 @@ export default function Activities() {
         badge={badge}
         title={title}
         image={heroImage}
-        imagePosition={imagePosition}
+        imageClassName={imageClassName}
         overlay={overlay}
       />
 

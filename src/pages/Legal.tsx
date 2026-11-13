@@ -16,8 +16,9 @@ export default function Legal() {
         badge={heroes.legal.badge}
         title={title}
         image={heroImage}
-        imagePosition={heroes.legal.imagePosition}
+        imageClassName={heroes.legal.imageClassName}
         overlay={heroes.legal.overlay}
+        titleClassName="text-[30px] md:text-[40px]"
       />
     </>
   )

@@ -44,7 +44,10 @@ export function HomeHero() {
   }, [reducedMotion])
 
   return (
-    <section className="relative flex min-h-[820px] overflow-hidden text-white">
+    <section
+      data-hide-fab
+      className="relative flex min-h-[820px] overflow-hidden text-white"
+    >
       {reducedMotion ? (
         <img
           src={heroPoster}

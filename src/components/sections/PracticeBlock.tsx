@@ -26,7 +26,7 @@ export function PracticeBlock({ service, imageSrc }: PracticeBlockProps) {
           <li key={item}>{item}</li>
         ))}
       </ul>
-      <div className="mt-1.5 flex flex-wrap gap-3">
+      <div className="btn-group mt-1.5">
         <Button asChild variant={service.listingButtonVariant}>
           <Link to={`/servicios/${service.slug}`}>
             {servicesListing.knowService}

@@ -62,7 +62,7 @@ export default function Blog() {
     excludeFeatured: isDefaultListing,
   })
 
-  const { badge, title, imagePosition, overlay } = heroes.blog
+  const { badge, title, imageClassName, overlay } = heroes.blog
 
   function updateParams(next: {
     categoria?: string | null
@@ -110,7 +110,7 @@ export default function Blog() {
         badge={badge}
         title={title}
         image={heroImage}
-        imagePosition={imagePosition}
+        imageClassName={imageClassName}
         overlay={overlay}
       />
 

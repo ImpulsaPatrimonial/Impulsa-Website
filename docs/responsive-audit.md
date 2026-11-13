@@ -57,7 +57,7 @@ Bloques de corrección: **R1** sistema/globales · **R2** Inicio · **R3** Quié
 | Hallazgo | Archivo:línea | Sev. | Bloque |
 |---|---|---|---|
 | Hero Inicio `min-h-[820px]` (docs: `100svh` en base) | `HomeHero.tsx:47` | alta | R2 |
-| Hero interior `min-h-[520px]` (docs: `75svh` base) | `PageHero.tsx:38` | alta | R1 |
+| ✅ R1b Hero interior `.hero-page` (75svh / 560 md / 520 lg) | `PageHero.tsx` | alta | R1 |
 | Carrusel actividades `h-[560px]` en todos los anchos (docs: solo desde `lg`; móvil 4:5) | `ActivitiesCarousel.tsx:58` | alta | R2 |
 | `ActivityCard` / skeletons `h-[420px]` en base (docs: 280 apiladas; 420 desde `lg`) | `ActivityCard.tsx:25`, `Activities.tsx:47` | alta | R5 |
 | Credenciales / institucional `min-h-[580px]` fijo | `InstitutionalCard.tsx:32` | alta | R2 / R3 |
@@ -98,8 +98,8 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 | Página / pieza | Actual | Escala? | Sev. | Bloque |
 |---|---|---|---|---|
 | Inicio H1 | `text-[40px] md:text-[64px]` — salta md, sin 52 | Parcial | media | R2 |
-| Interior H1 (`PageHero`) | `text-[40px] md:text-[56px]` — base 40 ≠ 34; sin paso 44 | No | alta | R1 |
-| Artículo H1 | `titleClassName="md:text-[52px]"` sobre base 40; docs base 30 | No | alta | R5 |
+| ✅ R1b Interior H1 (`PageHero`) | `.h1-page` (34 / 44 / 56) | Sí | alta | R1 |
+| ✅ R1b Artículo / legales H1 | `titleClassName="text-[30px] md:text-[40px]"` | Sí | alta | R5 |
 | ✅ R1a H2 secciones | `.h2-section` (30→36→44; `xl:text-[52px]` donde ya era 52) | Sí | media | R1 |
 | Activity H2 bloques | `text-[32px]` fijo | No | media | R5 |
 | Resumen actividad | serif `28px` fijo (docs base 22) | No | media | R5 |
@@ -136,10 +136,10 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 | Chips categorías `min-h-11` (44) OK en alto; ancho variable | `CategoryFilters.tsx:41` | baja | R5 |
 | Tags blog `px-3 py-1.5 text-[13px]` ≪ 44 | `TagCloud.tsx:31`, `ArticleBody.tsx:49` | media | R5 |
 | ShareButtons `size-11` = 44 OK | `ShareButtons.tsx:34+` | — | — |
-| Footer social `size-11` = 44; docs móvil pide **48** | `Footer.tsx:160` | baja | R1 |
-| Navbar links desktop sin min 44 (solo ≥901) | `Navbar.tsx` | baja | R1 |
-| MobileMenu trigger `size-11` OK | `MobileMenu.tsx:31` | — | — |
-| Links servicios en menú móvil `py-1` + texto sm — filas < 60 (docs ≥ 60) | `MobileMenu.tsx:97–104` | media | R1 |
+| ✅ R1b Footer social móvil **48×48**; escritorio sigue 44 | `Footer.tsx` FooterSocialMobile | baja | R1 |
+| Navbar links desktop sin min 44 (solo ≥ lg) | `Navbar.tsx` | baja | R1 |
+| MobileMenu trigger `size-11` OK | `MobileMenu.tsx` | — | — |
+| ✅ R1b Links menú móvil filas ≥ 60 + acordeón Servicios | `MobileMenu.tsx` | media | R1 |
 | Puente actividades `min-h-11` OK; docs filas 48 | `ActivitiesBridge.tsx:23` | baja | R4 |
 | TOC links `py-2` / `py-2.5` — área vertical ~36–40 | `ArticleToc.tsx:35`, `ActivityToc.tsx:36` | media | R5 |
 | Accordion FAQ `py-[22px]` / `py-5` ≥ 44 OK | `ServiceFaq` / `ActivityFaqs` | — | — |
@@ -153,9 +153,9 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 |---|---|---|---|
 | ✅ R1a `viewport-fit=cover` + `theme-color #16325B` | `index.html` | alta | R1 |
 | ✅ R1a Utilidades `.bottom-safe` / `.pb-safe` con `env(safe-area-inset-bottom)` (uso en FAB/cookies: R6) | `index.css` | alta | R1 / R6 |
-| CookieBanner **no implementado** (comentario Fase 8) | `SiteLayout.tsx:9` | alta | R1 / R6 |
-| WhatsApp FAB **no existe** | — | alta | R1 |
-| Navbar sticky `h-0` + header absolute; tops de índices `top-[120px]` ≠ 60/66 docs | `Navbar.tsx:32`, `ActivityToc.tsx:92`, `ArticleToc.tsx:97` | media | R1 / R5 |
+| CookieBanner **no implementado** (R6; usará `data-hide-fab`) | `SiteLayout.tsx` | alta | R1 / R6 |
+| ✅ R1b WhatsApp FAB (oculta en /contacto, lg, y con `data-hide-fab`) | `WhatsAppFab.tsx` + `HomeHero` | alta | R1 |
+| ✅ R1b Navbar alturas 64/60 → 72/66 → 86/66; tops de índices TOC aún 120 (R5) | `Navbar.tsx`; TOC pendiente | media | R1 / R5 |
 | ChipsToc sticky bajo navbar **no existe** (móvil usa acordeón) | `ActivityToc.tsx:78–88` | alta | R5 |
 | Principios: copy sticky `top: 140px` se anula ≤900; docs dice no sticky en base | `index.css:605–628` | media | R3 |
 | `scroll-margin-top` secciones 100/120; docs chips: 136/142 | varios `scroll-mt-[100px]` | media | R5 |
@@ -167,7 +167,7 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 | Hallazgo | Archivo:línea | Sev. | Bloque |
 |---|---|---|---|
 | ✅ R1a Principios usan **`100svh`** (antes `100vh`) | `index.css` | alta | R3 |
-| Heros no usan `svh` (utilidades `.hero-home` / `.hero-page` listas; wiring R1b/R2) | `HomeHero.tsx`, `PageHero.tsx` | alta | R1 / R2 |
+| ✅ R1b `PageHero` usa `.hero-page` / `svh`; `HomeHero` pendiente `.hero-home` (R2) | `PageHero.tsx`, `HomeHero.tsx` | alta | R1 / R2 |
 | ✅ R1a `future.hoverOnlyWhenSupported = true` | `tailwind.config.ts` | alta | R1 |
 | Marquee `group-hover:[animation-play-state:paused]` (cubre hover-only vía flag) | `SectorsMarquee.tsx:35` | media | R2 |
 | `prefers-reduced-motion` global en `html` + metodología + ActivityCard/spinner | `index.css` | — (parcial OK) | — |
@@ -180,11 +180,11 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 
 | Aspecto | Estado actual | Sev. | Bloque |
 |---|---|---|---|
-| Existe | Sí — `MobileMenu.tsx` con Radix **Sheet** | — | R1 |
-| Apertura | Botón hamburguesa `size-11`, `aria-label="Abrir menú"` | — | — |
-| Cierre | SheetClose / click en links / overlay; Esc lo maneja Radix Dialog | — | — |
-| Diseño vs docs | Panel **blanco** a la derecha, no navy a pantalla completa; links **sans 16**, no serif 26; Servicios **siempre expandidos**, no acordeón + “Ver todos”; sin WhatsApp / tel / mail al pie | alta | R1 |
-| Bloqueo de scroll | Radix Dialog bloquea `body` al abrir (comportamiento por defecto) | — | — |
+| ✅ R1b Existe | `MobileMenu.tsx` con Radix **Dialog** pantalla completa | — | R1 |
+| Apertura | Botón hamburguesa `h-11 w-11`, `aria-label="Abrir menú"` | — | — |
+| Cierre | Dialog.Close / Esc / click en links | — | — |
+| ✅ R1b Diseño | Panel navy full-screen; links serif 26; Servicios acordeón + “Ver todos”; Contactar + WhatsApp + tel·mail | alta | R1 |
+| Bloqueo de scroll | Radix Dialog bloquea `body` al abrir | — | — |
 | Foco | Radix restaura foco al trigger al cerrar | — | — |
 | ✅ R1a Breakpoint | Oculto desde `lg` (1024); menú móvil visible 768–1023 | media | R1 |
 
@@ -219,13 +219,13 @@ Método: emulación CDP 390×844; `history.pushState` + medición de `document.d
 
 ## Resumen (10 líneas)
 
-1. ✅ R1a: utilidades `.h1-*` / `.h2-section` / `.section-y` / `.lead` / padding wrap 20; héroes aún sin cablear (R1b/R2).  
+1. ✅ R1a/R1b: utilidades + `PageHero` cableado; `HomeHero` `.hero-home` pendiente (R2).  
 2. ✅ R1a: breakpoints **900/901** → `lg`; **720** → **767**.  
-3. Alturas fijas de canvas (hero 820/520, carrusel 560, cards 420/580) aplican ya en 390.  
+3. Alturas fijas de canvas (HomeHero 820, carrusel 560, cards 420/580) aplican aún en 390.  
 4. ✅ R1a: rejillas `auto-fit` críticas con `minmax(min(Npx,100%),1fr)`; quedan grids fijos en R2/R4.  
-5. ✅ R1a: H2/lead de sección en escala 30→36→44; H1 PageHero/HomeHero pendientes.  
+5. ✅ R1a/R1b: H2/lead + H1 interior; H1 Inicio pendiente (R2).  
 6. ✅ R1a: inputs a **16 px** en todos los anchos.  
-7. ✅ R1a: `viewport-fit=cover` + utilidades safe-area; faltan CookieBanner y FAB (R6).  
-8. ✅ R1a: `hoverOnlyWhenSupported` + principios en `svh`; héroes `svh` en R1b/R2.  
-9. Menú móvil existe (breakpoint `lg` ✅ R1a) pero no coincide con el diseño navy / serif / acordeón.  
+7. ✅ R1a/R1b: viewport-fit + FAB + safe-area; CookieBanner en R6.  
+8. ✅ R1a/R1b: hover-only + PageHero `svh`; HomeHero en R2.  
+9. ✅ R1b: menú móvil navy / serif 26 / acordeón Servicios / Contactar+WhatsApp.  
 10. A 390 px solo **Inicio** muestra overflow documental (+7 px, cintilla); el resto de rutas medidas no ensanchan el documento.
