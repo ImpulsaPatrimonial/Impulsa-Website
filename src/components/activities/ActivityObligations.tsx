@@ -13,7 +13,7 @@ export function ActivityObligations({ obligations }: ActivityObligationsProps) {
       id="obligaciones"
       title={activityDetailUi.sectionTitles.obligaciones}
     >
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-3">
         {obligations.map((text, index) => (
           <div
             key={text}

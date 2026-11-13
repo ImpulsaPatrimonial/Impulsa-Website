@@ -59,10 +59,10 @@ export default function About() {
           </div>
 
           <div>
-            <h2 className="text-[30px] leading-[1.1] md:text-[52px]">
+            <h2 className="h2-section xl:text-[52px]">
               {aboutFirm.title}
             </h2>
-            <div className="mt-9 flex flex-col gap-5 text-[17px] leading-[1.85] text-ink">
+            <div className="lead mt-9 flex flex-col gap-5 text-ink">
               {aboutFirm.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)} className="m-0">
                   {paragraph}
@@ -77,11 +77,11 @@ export default function About() {
       <AboutPrinciples />
 
       {/* Trayectoria */}
-      <section className="py-28">
+      <section className="section-y">
         <div className="wrap grid grid-cols-1 items-start gap-[72px] lg:grid-cols-2">
           <div className="flex flex-col gap-[22px]">
             <Eyebrow>{aboutTrajectory.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+            <h2 className="h2-section">
               {aboutTrajectory.title}
             </h2>
             <div className="relative mt-3 h-[340px] overflow-hidden">
@@ -112,11 +112,11 @@ export default function About() {
       </section>
 
       {/* Especialización */}
-      <section className="py-28">
+      <section className="section-y">
         <div className="wrap">
           <div className="mb-12 flex flex-col gap-[18px]">
             <Eyebrow>{aboutSpecialization.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+            <h2 className="h2-section">
               {aboutSpecialization.title}
             </h2>
           </div>

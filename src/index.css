@@ -243,7 +243,7 @@
     background: #fff;
     font: inherit;
     font-weight: 400;
-    font-size: 15px;
+    font-size: 16px;
     color: #16325b;
   }
 
@@ -442,7 +442,7 @@
     margin-top: 40px;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 767px) {
     .article-prose-chunk h2 {
       font-size: 28px;
       margin-top: 48px;
@@ -490,7 +490,7 @@
     border: 0;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .complement-bento {
       grid-template-columns: 1fr;
     }
@@ -566,8 +566,8 @@
     position: sticky;
     top: 0;
     z-index: 0;
-    height: min(100vh, 1100px);
-    margin-bottom: calc(-1 * min(100vh, 1100px));
+    height: min(100svh, 1100px);
+    margin-bottom: calc(-1 * min(100svh, 1100px));
     overflow: hidden;
   }
 
@@ -617,7 +617,7 @@
     gap: 40px;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .about-firm,
     .about-principles-in {
       grid-template-columns: 1fr;
@@ -679,7 +679,7 @@
       transform 0.6s ease 0.5s;
   }
 
-  @media (min-width: 901px) {
+  @media (min-width: 1024px) {
     .met .mc {
       height: 150px;
     }
@@ -708,7 +708,7 @@
     }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .met .mc,
     .met.met-in .mc {
       height: auto !important;
@@ -729,9 +729,80 @@
   }
 }
 
+@layer components {
+  /* Ritmo vertical de secciones: 72 / 88 / 112 */
+  .section-y {
+    @apply py-[72px] md:py-[88px] xl:py-28;
+  }
+
+  /* Tipografía por viewport */
+  .h1-hero {
+    @apply font-serif font-normal text-[40px] leading-[1.1] md:text-[52px] md:leading-[1.08] xl:text-[64px] xl:leading-[1.06];
+  }
+  .h1-page {
+    @apply font-serif font-normal text-[34px] leading-[1.12] md:text-[44px] md:leading-[1.1] xl:text-[56px] xl:leading-[1.08];
+  }
+  .h2-section {
+    @apply font-serif font-normal text-[30px] leading-[1.2] md:text-[36px] md:leading-[1.15] xl:text-[44px];
+  }
+  .lead {
+    @apply text-base leading-[1.75] md:text-[17px];
+  }
+
+  /* Alturas de hero: pantalla completa en Inicio, 3/4 en interiores (móvil) */
+  .hero-home {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .hero-page {
+    min-height: 75vh;
+    min-height: 75svh;
+  }
+  @screen md {
+    .hero-home {
+      min-height: 720px;
+    }
+    .hero-page {
+      min-height: 560px;
+    }
+  }
+  @screen lg {
+    .hero-home {
+      min-height: 820px;
+    }
+    .hero-page {
+      min-height: 520px;
+    }
+  }
+
+  /* Zona segura (iPhone con barra de inicio) */
+  .bottom-safe {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .pb-safe {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* Carruseles y chips con scroll horizontal sin barra visible */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Grupos de botones: apilados al 100 % en móvil, en fila desde sm */
+  .btn-group {
+    @apply flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3;
+  }
+  .btn-group > * {
+    @apply w-full sm:w-auto;
+  }
+}
+
 @layer utilities {
   .wrap {
-    @apply mx-auto w-full max-w-wrap px-4 md:px-8;
+    @apply mx-auto w-full max-w-wrap px-5 md:px-8;
   }
 
   .scrollbar-none {

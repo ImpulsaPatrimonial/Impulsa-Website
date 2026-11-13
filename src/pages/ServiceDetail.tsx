@@ -134,11 +134,11 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <section className="py-28">
+      <section className="section-y">
         <div className="wrap flex flex-col gap-12">
           <div className="flex max-w-[760px] flex-col gap-[18px]">
             <Eyebrow>Entorno regulatorio</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+            <h2 className="h2-section">
               {service.regulatoryContext.title}
             </h2>
           </div>

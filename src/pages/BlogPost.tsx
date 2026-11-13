@@ -195,7 +195,7 @@ export default function BlogPost() {
       </section>
 
       {/* DECISIÓN: relacionados a mano (no BlogSection) para excluir el actual vía useRelatedPosts. */}
-      <section className="py-28">
+      <section className="section-y">
         <div className="wrap">
           <SectionHeader
             eyebrow={blogArticle.relatedEyebrow}

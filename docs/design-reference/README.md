@@ -28,3 +28,28 @@ No son HTML listos para producción. Usan un formato de componentes del canvas:
 - Las rutas de imágenes apuntan a `../../src/assets/…`, así que se ven si abres el archivo directamente desde el repositorio.
 - Los enlaces entre páginas (`01-inicio.html`, etc.) deben traducirse a las rutas reales de `docs/01-arquitectura.md`.
 - El bloque "Referencia: menú desplegable" en `03-servicios.html` es el diseño del menú de Servicios del navbar, **no** una sección de esa página.
+
+## Responsive (`responsive/`)
+
+Wireframes móviles y de tablet con medidas. Son HTML estáticos (sin `{{}}` ni lógica); las etiquetas magenta (`.an`) son anotaciones con medidas y no se implementan.
+
+| Archivo | Página | Ancho |
+|---|---|---|
+| `Movil-00-componentes.html` | Sistema: escala, navbar, menú, botones, formularios, footer, cookies, FAB | 390 |
+| `Movil-01-inicio.html` | Inicio | 390 |
+| `Movil-02-quienes-somos.html` | Quiénes somos | 390 |
+| `Movil-03-servicios.html` | Servicios | 390 |
+| `Movil-04-servicio.html` | Servicio individual (PLD) | 390 |
+| `Movil-05-actividad.html` | Actividad vulnerable | 390 |
+| `Movil-06-blog.html` | Blog | 390 |
+| `Movil-07-articulo.html` | Artículo | 390 |
+| `Movil-08-contacto.html` | Contacto | 390 |
+| `Movil-09-legales.html` | Legales | 390 |
+| `Tablet-01-inicio.html` | Inicio | 768 |
+| `Tablet-04-servicio.html` | Servicio individual | 768 |
+
+Ábrelos en el navegador con DevTools en modo dispositivo del mismo ancho. La especificación está en `docs/09-responsive.md` y el código de referencia en `docs/11-responsive-codigo.md`.
+
+### `responsive/capturas/`
+
+Las mismas pantallas **sin anotaciones**, exportadas a 2x en tramos de 1688 px de alto (dos pantallas de iPhone 13 por imagen): `capturas/Movil-01-inicio/01.jpg`, `02.jpg`… Son el aspecto final que debe lograr el sitio en 390 px (y en 768 para los tableros `Tablet-*`). Úsalas para comparar visualmente; las medidas exactas están en los HTML.

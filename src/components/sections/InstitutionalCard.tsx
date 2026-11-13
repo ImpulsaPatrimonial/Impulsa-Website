@@ -15,12 +15,12 @@ export function InstitutionalCard() {
   const data = institutionalSection
 
   return (
-    <section className="py-28">
+    <section className="section-y">
       <div className="wrap">
         <div className="mb-11 flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[760px] flex-col gap-[18px]">
             <Eyebrow>{data.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+            <h2 className="h2-section">
               {data.title}
             </h2>
           </div>

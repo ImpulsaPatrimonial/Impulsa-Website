@@ -35,7 +35,7 @@ export function BlogSection({
   const posts = data?.items ?? []
 
   return (
-    <section className={className ?? 'py-28'}>
+    <section className={className ?? 'section-y'}>
       <div className="wrap">
         <SectionHeader
           eyebrow={eyebrow}

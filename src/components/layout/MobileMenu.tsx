@@ -29,7 +29,7 @@ export function MobileMenu({ scrolled }: MobileMenuProps) {
         <button
           type="button"
           className={cn(
-            'inline-flex size-11 items-center justify-center min-[901px]:hidden',
+            'inline-flex size-11 items-center justify-center lg:hidden',
             scrolled ? 'nav-mobile-trigger-dark' : 'nav-mobile-trigger-light',
           )}
           aria-label="Abrir menú"

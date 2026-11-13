@@ -8,7 +8,7 @@ type AppliesToSectionProps = {
 
 export function AppliesToSection({ data }: AppliesToSectionProps) {
   return (
-    <section className="bg-tint py-28">
+    <section className="section-y bg-tint">
       <div className="wrap grid grid-cols-1 items-start gap-16 lg:grid-cols-2">
         <div className="flex flex-col gap-[18px]">
           <Eyebrow>{data.eyebrow}</Eyebrow>

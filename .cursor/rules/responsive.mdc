@@ -1,0 +1,15 @@
+---
+description: Reglas responsive (móvil y tablet) de Impulsa Patrimonial. Aplica al crear o editar componentes, páginas o estilos.
+globs: src/**/*.tsx,src/**/*.css,tailwind.config.ts,index.html
+alwaysApply: false
+---
+
+- Mobile-first: estilos base para celular (diseño base iPhone 13, 390 × 844) y cambios con `sm:` 640, `md:` 768, `lg:` 1024, `xl:` 1280. Nada cambia en ≥ 1280 respecto al diseño de escritorio.
+- Fuente de verdad móvil: `docs/design-reference/responsive/*.html` (medidas en etiquetas magenta, que no se implementan) y `capturas/` (aspecto final). Especificación: `docs/09-responsive.md`. Código de referencia: `docs/11-responsive-codigo.md`.
+- Usa las utilidades compartidas: `.wrap` (contenedor existente: 20 px en móvil, 32 desde md), `.section-y`, `.h1-hero`, `.h1-page`, `.h2-section`, `.lead`, `.hero-home` (100svh), `.hero-page` (75svh), `.btn-group`, `.bottom-safe`, `.no-scrollbar`. No dupliques tamaños sueltos.
+- Nunca `100vh` (usa `svh`), nunca `minmax(Npx,1fr)` sin `min(Npx,100%)`, nunca alturas fijas de escritorio por debajo de `lg`.
+- Inputs con texto de 16 px; áreas táctiles ≥ 44 × 44; elementos fijos abajo con `env(safe-area-inset-bottom)`.
+- Encuadres de foto por breakpoint con clases completas (`object-[72%_center] lg:object-[center_32%]`); tabla en docs/11 §4.
+- Tailwind 3: clases escritas completas (nada de plantillas), opacidades solo de la escala o entre corchetes (`/[.16]`), alturas mínimas con corchetes (`min-h-[44px]`).
+- Hover solo con puntero fino (`future.hoverOnlyWhenSupported`); animaciones con `prefers-reduced-motion`.
+- Al terminar: revisar 360, 390, 430, 768, 1024 y 1440 sin scroll horizontal; `npm run lint` y `npm run build` sin errores.

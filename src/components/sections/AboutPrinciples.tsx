@@ -28,11 +28,11 @@ export function AboutPrinciples() {
           <Eyebrow tone="dark">{data.eyebrow}</Eyebrow>
           <h2
             id="principios-titulo"
-            className="text-[30px] leading-[1.1] text-white md:text-[52px]"
+            className="h2-section text-white xl:text-[52px]"
           >
             {data.title}
           </h2>
-          <p className="m-0 max-w-[480px] text-lg leading-[1.8] text-on-dark">
+          <p className="lead m-0 max-w-[480px] text-on-dark">
             {data.text}
           </p>
         </div>

@@ -82,10 +82,10 @@ export default function Home() {
           </PhotoFrame>
           <div className="flex max-w-[520px] flex-col gap-[26px]">
             <Eyebrow>{firmSection.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+            <h2 className="h2-section">
               {firmSection.title}
             </h2>
-            <p className="m-0 text-lg leading-[1.85] text-ink">
+            <p className="lead m-0 text-ink">
               {firmSection.text}
             </p>
             <TextLink
@@ -100,7 +100,7 @@ export default function Home() {
       </section>
 
       {/* Áreas de especialización */}
-      <section className="bg-tint py-28">
+      <section className="section-y bg-tint">
         <div className="wrap">
           <SectionHeader
             eyebrow={practicesSection.eyebrow}
@@ -154,14 +154,14 @@ export default function Home() {
       </section>
 
       {/* Reforma PLD */}
-      <section className="bg-navy py-28 text-on-dark">
+      <section className="section-y bg-navy text-on-dark">
         <div className="wrap grid grid-cols-1 items-start gap-[72px] lg:grid-cols-2">
           <div className="flex flex-col gap-[22px]">
             <Eyebrow tone="dark">{pldReformSection.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] text-white md:text-[44px]">
+            <h2 className="h2-section text-white">
               {pldReformSection.title}
             </h2>
-            <p className="m-0 text-[17px] leading-[1.8]">
+            <p className="lead m-0">
               {pldReformSection.text}
             </p>
             <div>
@@ -187,14 +187,14 @@ export default function Home() {
       </section>
 
       {/* Actividades vulnerables */}
-      <section className="py-28">
+      <section className="section-y">
         <div className="wrap grid grid-cols-1 items-center gap-[88px] lg:grid-cols-2">
           <div className="flex max-w-[500px] flex-col gap-7">
             <Eyebrow>{activitiesSection.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.1] md:text-[52px]">
+            <h2 className="h2-section xl:text-[52px]">
               {activitiesSection.title}
             </h2>
-            <p className="m-0 text-[19px] leading-[1.8] text-ink">
+            <p className="lead m-0 text-ink">
               {activitiesSection.text}
             </p>
             <TextLink

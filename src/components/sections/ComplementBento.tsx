@@ -25,17 +25,17 @@ export function ComplementBento() {
   return (
     <section
       id={data.id}
-      className="scroll-mt-[100px] bg-navy py-28 text-[#C9D6E4]"
+      className="section-y scroll-mt-[100px] bg-navy text-[#C9D6E4]"
     >
       <div className="wrap">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[620px] flex-col gap-[18px]">
             <Eyebrow tone="dark">{data.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] text-white md:text-[44px]">
+            <h2 className="h2-section text-white">
               {data.title}
             </h2>
           </div>
-          <p className="m-0 max-w-[440px] text-base leading-[1.8] text-[#C9D6E4]">
+          <p className="lead m-0 max-w-[440px] text-[#C9D6E4]">
             {data.text}
           </p>
         </div>

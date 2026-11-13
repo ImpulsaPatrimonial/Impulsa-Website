@@ -11,7 +11,7 @@ export function ActivityDeadlines({ deadlines }: ActivityDeadlinesProps) {
 
   return (
     <ActivityBlock id="plazos" title={activityDetailUi.sectionTitles.plazos}>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3">
         {deadlines.map((item, index) => (
           <div
             key={`${item.plazo}-${index}`}

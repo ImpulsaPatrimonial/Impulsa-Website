@@ -7,16 +7,16 @@ type ServiceCalendarProps = {
 
 export function ServiceCalendar({ stages }: ServiceCalendarProps) {
   return (
-    <section className="bg-navy py-28 text-on-dark">
+    <section className="section-y bg-navy text-on-dark">
       <div className="wrap">
         <div className="mb-12 grid grid-cols-1 items-end gap-12 lg:grid-cols-2">
           <div className="flex flex-col gap-[18px]">
             <Eyebrow tone="dark">Calendario de exigibilidad</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] text-white md:text-[44px]">
+            <h2 className="h2-section text-white">
               Aplicación gradual de las nuevas obligaciones
             </h2>
           </div>
-          <p className="m-0 text-base leading-[1.85]">
+          <p className="lead m-0">
             Cada proyecto considera la normativa vigente, las disposiciones
             transitorias y el calendario de exigibilidad, para distinguir las
             medidas ya obligatorias de aquellas que debe preparar para su futura

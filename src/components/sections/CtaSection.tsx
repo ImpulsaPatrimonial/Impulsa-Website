@@ -21,12 +21,12 @@ export function CtaSection({
   whatsappLabel = 'Escribir por WhatsApp',
 }: CtaSectionProps) {
   return (
-    <section className="bg-tint py-28">
+    <section className="section-y bg-tint">
       <div className="wrap flex flex-col items-center text-center">
         <div className="flex w-full max-w-[860px] flex-col items-center gap-6">
           <Eyebrow>Contacto</Eyebrow>
-          <h2 className="text-[30px] leading-[1.15] md:text-[44px]">{title}</h2>
-          <p className="m-0 max-w-[680px] text-[17px] leading-[1.8] text-ink">
+          <h2 className="h2-section">{title}</h2>
+          <p className="lead m-0 max-w-[680px] text-ink">
             {text}
           </p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">

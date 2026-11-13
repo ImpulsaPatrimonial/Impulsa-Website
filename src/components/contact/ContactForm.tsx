@@ -185,7 +185,7 @@ export function ContactForm() {
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-[22px]"
+      className="relative grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-[22px]"
     >
       <label className="fld" htmlFor={`${formId}-fullName`}>
         {contactFieldLabels.fullName}

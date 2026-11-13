@@ -10,11 +10,11 @@ type ServiceOfferingsProps = {
 
 export function ServiceOfferings({ phases, offerings }: ServiceOfferingsProps) {
   return (
-    <section className="py-28">
+    <section className="section-y">
       <div className="wrap">
         <div className="mb-9 flex max-w-[760px] flex-col gap-[18px]">
           <Eyebrow>Servicios especializados</Eyebrow>
-          <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+          <h2 className="h2-section">
             Del diagnóstico a la defensa
           </h2>
         </div>

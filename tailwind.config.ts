@@ -5,6 +5,10 @@ import typography from '@tailwindcss/typography'
 export default {
   darkMode: ['class'],
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  future: {
+    // hover: solo con puntero fino (no se queda pegado en táctil)
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     container: {
       center: true,

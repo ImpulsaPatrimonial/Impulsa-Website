@@ -14,7 +14,7 @@ export function AboutCredentials() {
   const data = aboutCredentials
 
   return (
-    <section className="bg-navy py-28 text-on-dark">
+    <section className="section-y bg-navy text-on-dark">
       <div className="wrap flex flex-col gap-16">
         <div className="grid grid-cols-1 items-start gap-[72px] lg:grid-cols-2">
           <div className="flex flex-col gap-[22px]">
@@ -22,7 +22,7 @@ export function AboutCredentials() {
             <h2 className="text-[30px] leading-[1.2] text-white md:text-[40px]">
               {data.title}
             </h2>
-            <p className="m-0 text-base leading-[1.7]">{data.lead}</p>
+            <p className="lead m-0">{data.lead}</p>
           </div>
 
           <div className="flex flex-col">

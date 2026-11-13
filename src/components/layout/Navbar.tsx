@@ -63,7 +63,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
 
             <nav
               aria-label="Principal"
-              className="hidden flex-wrap items-center gap-8 min-[901px]:flex"
+              className="hidden flex-wrap items-center gap-8 lg:flex"
             >
               {mainNav.map((item) => {
                 if (item.children) {
@@ -100,7 +100,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
                 asChild
                 variant={scrolled ? 'primary' : 'white'}
                 size="nav"
-                className="hidden min-[901px]:inline-flex"
+                className="hidden lg:inline-flex"
               >
                 <Link to="/contacto">
                   Contactar

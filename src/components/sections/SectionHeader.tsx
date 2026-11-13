@@ -27,18 +27,11 @@ export function SectionHeader({
     >
       <div className="flex max-w-[720px] flex-col gap-[18px]">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2
-          className={cn(
-            'text-[30px] leading-[1.15] md:text-[44px]',
-            titleClassName,
-          )}
-        >
+        <h2 className={cn('h2-section', titleClassName)}>
           {title}
         </h2>
         {description ? (
-          <div className="text-base leading-[1.8] text-ink md:text-[17px]">
-            {description}
-          </div>
+          <div className="lead text-ink">{description}</div>
         ) : null}
       </div>
       {action ? <div className="shrink-0 self-end">{action}</div> : null}

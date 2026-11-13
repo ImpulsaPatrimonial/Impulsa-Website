@@ -80,12 +80,12 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
     <section className={cn('pb-[120px] pt-[88px]', className)}>
       <div className="wrap">
         <div className="relative">
-          <div className="mb-10 flex flex-col gap-[18px] max-[900px]:static min-[901px]:absolute min-[901px]:left-0 min-[901px]:top-0 min-[901px]:z-[1] min-[901px]:mb-0 min-[901px]:w-[calc(50%-10px)]">
+          <div className="mb-10 flex flex-col gap-[18px] max-lg:static lg:absolute lg:left-0 lg:top-0 lg:z-[1] lg:mb-0 lg:w-[calc(50%-10px)]">
             <Eyebrow>{methodologyIntro.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+            <h2 className="h2-section">
               {methodologyIntro.title}
             </h2>
-            <p className="m-0 max-w-[480px] text-base leading-[1.8] text-ink">
+            <p className="lead m-0 max-w-[480px] text-ink">
               {methodologyIntro.description}
             </p>
           </div>
@@ -93,7 +93,7 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
           <div
             ref={gridRef}
             className={cn(
-              'met grid grid-cols-1 items-end gap-5 min-[901px]:min-h-[520px] min-[901px]:grid-cols-4',
+              'met grid grid-cols-1 items-end gap-5 lg:min-h-[520px] lg:grid-cols-4',
               inAnim && 'met-in',
             )}
           >

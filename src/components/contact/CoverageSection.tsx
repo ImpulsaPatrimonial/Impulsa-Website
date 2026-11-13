@@ -5,12 +5,12 @@ import mapImage from '@/assets/images/mapa-mexico.webp'
 
 export function CoverageSection() {
   return (
-    <section id="cobertura" className="scroll-mt-[100px] bg-tint py-28">
+    <section id="cobertura" className="section-y scroll-mt-[100px] bg-tint">
       <div className="wrap">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-7">
           <div className="flex max-w-[640px] flex-col gap-[18px]">
             <Eyebrow>{contactCopy.coverage.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+            <h2 className="h2-section">
               {contactCopy.coverage.title}
             </h2>
           </div>
@@ -89,7 +89,7 @@ export function CoverageSection() {
           ))}
         </ul>
 
-        <div className="mt-[72px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+        <div className="mt-[72px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))]">
           {site.offices.map((office) => (
             <div key={`card-${office.city}`} className="flex flex-col gap-2.5">
               <span aria-hidden="true" className="block h-0.5 w-14 bg-brand" />

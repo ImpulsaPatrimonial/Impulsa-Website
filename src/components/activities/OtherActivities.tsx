@@ -11,11 +11,11 @@ export function OtherActivities({ activities }: OtherActivitiesProps) {
   if (activities.length === 0) return null
 
   return (
-    <section className="bg-tint py-28">
+    <section className="section-y bg-tint">
       <div className="wrap">
         <div className="mb-12 flex flex-col gap-[18px]">
           <Eyebrow>{activityDetailUi.otherEyebrow}</Eyebrow>
-          <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
+          <h2 className="h2-section">
             {activityDetailUi.otherTitle}
           </h2>
         </div>

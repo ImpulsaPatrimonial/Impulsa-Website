@@ -30,7 +30,7 @@ export default function Activities() {
       <section className="pb-12 pt-[72px]">
         <div className="wrap flex max-w-[720px] flex-col gap-[18px]">
           <Eyebrow>{activitiesListing.introEyebrow}</Eyebrow>
-          <p className="m-0 text-[17px] leading-[1.8] text-ink">
+          <p className="lead m-0 text-ink">
             {activitiesListing.intro}
           </p>
         </div>

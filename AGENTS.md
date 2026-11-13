@@ -10,15 +10,16 @@ El diseño aprobado está en `docs/design-reference/*.html` (exportado del canva
 
 ## Stack (no cambiar sin aprobación)
 
-- Vite 7 + React 19 + TypeScript 5.8 (strict). No actualizar a Vite 8 ni a TypeScript 7 sin aprobación (rompen la plantilla y typescript-eslint).
+- Vite 7 + React (18 o 19, la que instale la plantilla) + TypeScript 5 (strict)
 - Tailwind CSS 3 + shadcn/ui (Radix) — con `--radius: 0`
-- React Router 6 (`react-router-dom@6`, `createBrowserRouter`). No migrar a v7.
+- React Router 6 (`react-router-dom@6`, `createBrowserRouter`; no actualizar a la 7)
 - TanStack Query 5 para datos remotos
 - Supabase (Postgres, Auth, Storage, Edge Functions) + Resend para correos
 - React Hook Form + Zod para formularios
 - react-helmet-async para SEO
 - lucide-react para íconos de UI
 - Despliegue en Vercel
+- Supabase CLI como dependencia de desarrollo: siempre `npx supabase …`
 
 ## Reglas de diseño (obligatorias)
 
@@ -29,9 +30,10 @@ El diseño aprobado está en `docs/design-reference/*.html` (exportado del canva
 5. Tratamiento de **usted** en todos los textos. Español de México.
 6. Las etiquetas rosas/magenta (`.tag`, fondo `#FCE7F3`) y los textos en mayúsculas monoespaciadas `Foto sugerida · …` de los HTML de referencia son **anotaciones de diseño**: no se implementan.
 7. Respetar `prefers-reduced-motion` en todas las animaciones.
-8. Contenedor: `max-width: 1200px`, padding lateral 32px (16px en móvil ≤720px).
-9. Secciones con `padding-y` de 112px salvo que la referencia indique otra cosa.
+8. Contenedor: `max-width: 1200px`, padding lateral 20px en móvil y 32px desde `md` (768). Mobile-first con los breakpoints de Tailwind por defecto; ver `docs/09-responsive.md`.
+9. Secciones con `padding-y` de 72px (móvil) / 88px (`md`) / 112px (`xl`) salvo que la referencia indique otra cosa.
 10. No mostrar domicilios de oficinas: solo ciudades y "Atención en línea en todo México".
+11. Responsive: diseño base iPhone 13 (390 px). Inputs con texto de 16px, áreas táctiles ≥ 44px, `min(…, 100%)` en rejillas auto-fit, `svh` en lugar de `100vh` y `env(safe-area-inset-bottom)` en elementos fijos abajo. Los wireframes móviles están en `docs/design-reference/responsive/` (HTML con medidas + `capturas/` con el aspecto final). Opacidades de Tailwind solo de la escala por defecto o entre corchetes (`border-white/[.16]`).
 
 ## Reglas de código
 
@@ -40,18 +42,10 @@ El diseño aprobado está en `docs/design-reference/*.html` (exportado del canva
 - Contenido estático (servicios, metodología, sectores, etc.) en `src/content/*.ts`, nunca hardcodeado dentro del JSX de las páginas.
 - Contenido editable por el cliente (blog, actividades vulnerables, leads) viene de Supabase vía hooks en `src/hooks/queries/`.
 - Estilos con clases de Tailwind usando los tokens del `tailwind.config.ts`. Evitar valores arbitrarios repetidos: si se repite, crear token o componente.
-- Colores con transparencia: usar clases CSS con `rgba()` explícito o valores arbitrarios `bg-[rgba(...)]`; no usar modificadores `/NN` fuera de la escala de Tailwind.
 - Imágenes estáticas desde `src/assets/` con `import` (Vite genera hash). Siempre con `alt` descriptivo, `width`/`height` o `aspect-ratio`, y `loading="lazy"` salvo el hero.
 - Accesibilidad: HTML semántico, foco visible, `aria-*` en carrusel/acordeones/menú, contraste AA.
 - No instalar dependencias nuevas sin explicar por qué.
 - Variables de entorno solo con prefijo `VITE_` en el cliente; nunca exponer la service role key.
-- Zod 4: usar la API de v4 (`z.email()`, `error` en lugar de `message`/`errorMap`) junto con `@hookform/resolvers` v5+.
-
-## Entorno de desarrollo
-
-- Windows + **PowerShell**: todos los comandos que se den al usuario deben ser de PowerShell (sin `&&` ni `\` para continuar líneas; usar `;` y el acento grave `` ` ``).
-- Supabase CLI está instalado como dependencia de desarrollo del proyecto: siempre `npx supabase ...` (no hay instalación global).
-- Para generar tipos usar `npm run db:types` (evita que PowerShell guarde el archivo en UTF-16 con `>`).
 
 ## Cómo trabajar
 
@@ -71,4 +65,7 @@ El diseño aprobado está en `docs/design-reference/*.html` (exportado del canva
 | `docs/05-backend-supabase.md` | Esquema SQL, RLS, storage, edge functions, admin |
 | `docs/06-assets.md` | Inventario de imágenes y dónde se usa cada una |
 | `docs/07-seo-a11y-qa.md` | SEO, accesibilidad, rendimiento y checklist de QA |
-| `docs/design-reference/` | HTML del diseño aprobado (fuente de verdad visual) |
+| `docs/09-responsive.md` | Breakpoints, escala y decisiones móviles/tablet por sección |
+| `docs/10-responsive-prompts.md` | Prompts R0–R7 para implementar el responsive |
+| `docs/11-responsive-codigo.md` | Código de referencia: utilidades CSS, encuadres, menú móvil, FAB, carrusel, índice en chips, footer móvil |
+| `docs/design-reference/` | HTML del diseño aprobado (fuente de verdad visual); `responsive/` con los wireframes de 390 y 768 |

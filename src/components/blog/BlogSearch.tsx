@@ -33,7 +33,7 @@ export function BlogSearch({ value, onSearch, className }: BlogSearchProps) {
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         placeholder={blogListing.searchPlaceholder}
-        className="min-h-[52px] min-w-0 flex-1 border border-[#C9D6E4] border-r-0 bg-white px-[18px] text-[15px] text-navy outline-none placeholder:text-muted focus-visible:z-[1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+        className="min-h-[52px] min-w-0 flex-1 border border-[#C9D6E4] border-r-0 bg-white px-[18px] text-base text-navy outline-none placeholder:text-muted focus-visible:z-[1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
       />
       <button
         type="submit"
