@@ -11,7 +11,7 @@ export function DateRow({ date, text, isLast = false, className }: DateRowProps)
   return (
     <div
       className={cn(
-        'grid grid-cols-1 gap-5 border-t border-[rgba(255,255,255,0.18)] py-6 sm:grid-cols-[150px_1fr]',
+        'grid grid-cols-[96px_1fr] gap-5 border-t border-[rgba(255,255,255,0.18)] py-6 md:grid-cols-[150px_1fr]',
         isLast && 'border-b border-[rgba(255,255,255,0.18)]',
         className,
       )}

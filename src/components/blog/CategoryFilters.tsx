@@ -25,7 +25,7 @@ export function CategoryFilters({
       role="group"
       aria-label={blogListing.filtersAria}
       className={cn(
-        '-mx-4 flex gap-2.5 overflow-x-auto border-t border-line px-4 pt-7 scrollbar-none md:mx-0 md:flex-wrap md:overflow-visible md:px-0',
+        'no-scrollbar -mr-5 flex gap-2 overflow-x-auto border-t border-line pt-4 md:mr-0 md:flex-wrap md:gap-2.5 md:overflow-visible md:pt-7',
         className,
       )}
     >
@@ -38,7 +38,7 @@ export function CategoryFilters({
             aria-pressed={pressed}
             onClick={() => onSelect(pill.slug)}
             className={cn(
-              'min-h-11 shrink-0 border px-[18px] text-sm font-medium transition-colors',
+              'min-h-10 shrink-0 border px-3.5 text-[13px] font-medium transition-colors md:min-h-11 md:px-[18px] md:text-sm',
               pressed
                 ? 'border-navy bg-navy text-white'
                 : 'border-[#C9D6E4] bg-white text-navy hover:border-brand',
@@ -48,6 +48,8 @@ export function CategoryFilters({
           </button>
         )
       })}
+      {/* Espacio final para que el último chip no quede pegado al borde */}
+      <span className="w-1 shrink-0 md:hidden" aria-hidden="true" />
     </div>
   )
 }

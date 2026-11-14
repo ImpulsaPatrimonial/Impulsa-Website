@@ -13,16 +13,16 @@ export function ActivityObligations({ obligations }: ActivityObligationsProps) {
       id="obligaciones"
       title={activityDetailUi.sectionTitles.obligaciones}
     >
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-3">
+      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3">
         {obligations.map((text, index) => (
           <div
             key={text}
-            className="flex gap-3.5 border border-line p-5 text-[15px] text-navy"
+            className="flex gap-3.5 border border-line p-4 text-[15px] text-navy md:p-5"
           >
-            <b className="font-serif text-xl font-normal leading-[1.2] text-brand">
+            <b className="font-serif text-lg font-normal leading-[1.3] text-brand md:text-xl md:leading-[1.2]">
               {String(index + 1).padStart(2, '0')}
             </b>
-            <span>{text}</span>
+            <span className="leading-[1.5]">{text}</span>
           </div>
         ))}
       </div>

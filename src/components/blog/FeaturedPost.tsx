@@ -18,7 +18,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
       to={`/blog/${post.slug}`}
       className="grid grid-cols-1 bg-tint text-ink no-underline md:grid-cols-2"
     >
-      <span className="relative block min-h-[280px] md:min-h-[400px]">
+      <span className="relative block aspect-[16/10] md:aspect-auto md:min-h-[400px]">
         {post.coverImageUrl ? (
           <img
             src={post.coverImageUrl}
@@ -32,16 +32,18 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
           <ImagePlaceholder className="absolute inset-0 h-full w-full" />
         )}
       </span>
-      <span className="flex flex-col justify-center gap-[18px] p-8 md:p-12">
+      <span className="flex flex-col justify-center gap-3 p-6 md:gap-[18px] md:p-12">
         <Label>
           {blogListing.featuredPrefix}
           {categoryName ? ` · ${categoryName}` : ''}
         </Label>
-        <span className="font-serif text-[28px] leading-[1.2] text-navy md:text-[36px]">
+        <span className="font-serif text-2xl leading-[1.25] text-navy md:text-[36px] md:leading-[1.2]">
           {post.title}
         </span>
-        <span className="text-base leading-[1.75]">{post.excerpt}</span>
-        <span className="text-[13px] text-muted">
+        <span className="text-[15px] leading-[1.7] md:text-base md:leading-[1.75]">
+          {post.excerpt}
+        </span>
+        <span className="text-[13px] text-muted md:text-[13px]">
           {formatPostMeta(
             post.authorName,
             post.publishedAt,

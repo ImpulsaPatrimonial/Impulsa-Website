@@ -3,29 +3,32 @@ import { contactCopy } from '@/content/contact'
 import { site } from '@/content/site'
 import mapImage from '@/assets/images/mapa-mexico.webp'
 
+function capitalizeRegion(region: string): string {
+  if (!region) return region
+  return region.charAt(0).toUpperCase() + region.slice(1)
+}
+
 export function CoverageSection() {
   return (
-    <section id="cobertura" className="section-y scroll-mt-[100px] bg-tint">
+    <section id="cobertura" className="section-y scroll-mt-[76px] bg-tint md:scroll-mt-[82px] lg:scroll-mt-[100px]">
       <div className="wrap">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-7">
-          <div className="flex max-w-[640px] flex-col gap-[18px]">
+        <div className="mb-5 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-7">
+          <div className="flex max-w-[640px] flex-col gap-3.5 lg:gap-[18px]">
             <Eyebrow>{contactCopy.coverage.eyebrow}</Eyebrow>
-            <h2 className="h2-section">
-              {contactCopy.coverage.title}
-            </h2>
+            <h2 className="h2-section">{contactCopy.coverage.title}</h2>
           </div>
-          <div className="flex flex-col gap-2.5 text-sm">
-            <span className="flex items-center gap-3">
+          <div className="flex flex-col gap-2 text-[13px] lg:gap-2.5 lg:text-sm">
+            <span className="flex items-center gap-2.5 lg:gap-3">
               <span
                 aria-hidden="true"
-                className="block size-4 rounded-full border-4 border-brand bg-white"
+                className="block size-3.5 shrink-0 rounded-full border-[3px] border-brand bg-white lg:size-4 lg:border-4"
               />
               {contactCopy.coverage.legendOffice}
             </span>
-            <span className="flex items-center gap-3">
+            <span className="flex items-center gap-2.5 lg:gap-3">
               <span
                 aria-hidden="true"
-                className="block size-4 bg-[#3F5878]"
+                className="block size-3.5 shrink-0 bg-[#3F5878] lg:size-4"
               />
               {contactCopy.coverage.legendOnline}
             </span>
@@ -49,7 +52,7 @@ export function CoverageSection() {
               style={{ left: office.map.left, top: office.map.top }}
             >
               <span className="mk" />
-              {/* DECISIÓN: etiquetas ocultas en móvil (≤768 px); lista debajo. */}
+              {/* Etiquetas del mapa desde md */}
               <span
                 aria-hidden="true"
                 className="absolute hidden bg-white md:block"
@@ -66,30 +69,43 @@ export function CoverageSection() {
           ))}
         </div>
 
-        {/* Lista móvil de oficinas (sustituye etiquetas del mapa) */}
-        <ul className="mt-8 grid list-none grid-cols-1 gap-3 p-0 md:hidden">
+        {/* Lista móvil · ciudades + atención en línea (Movil-08) */}
+        <ul className="mt-5 list-none p-0 md:hidden">
           {site.offices.map((office) => (
             <li
               key={`mobile-${office.city}`}
-              className="flex items-center gap-3 border border-line bg-white px-4 py-3"
+              className="flex flex-col gap-1 border-t border-line py-4"
             >
-              <span
-                aria-hidden="true"
-                className="block size-3 shrink-0 rounded-full border-[3px] border-brand bg-white"
-              />
-              <span className="flex flex-col leading-tight">
-                <strong className="text-sm font-semibold text-navy">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="font-serif text-xl text-navy">
                   {office.city}
-                </strong>
-                <span className="text-xs text-muted">
+                </span>
+                <span className="shrink-0 text-xs font-semibold text-brand">
                   {contactCopy.coverage.markerSubLabel}
                 </span>
+              </div>
+              <span className="text-sm text-ink">
+                {capitalizeRegion(office.region)}.
               </span>
             </li>
           ))}
+          <li className="flex flex-col gap-1 border-t border-line py-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-serif text-xl text-navy">
+                {contactCopy.nationalCoverage.title}
+              </span>
+              <span className="shrink-0 text-xs font-semibold text-brand">
+                {contactCopy.coverageOnlineBadge}
+              </span>
+            </div>
+            <span className="text-sm text-ink">
+              {contactCopy.coverageOnlineBlurb}
+            </span>
+          </li>
         </ul>
 
-        <div className="mt-[72px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))]">
+        {/* Cards escritorio · desde md */}
+        <div className="mt-[72px] hidden gap-8 md:grid md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))]">
           {site.offices.map((office) => (
             <div key={`card-${office.city}`} className="flex flex-col gap-2.5">
               <span aria-hidden="true" className="block h-0.5 w-14 bg-brand" />

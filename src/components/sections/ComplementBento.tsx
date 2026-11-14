@@ -28,16 +28,12 @@ export function ComplementBento() {
       className="section-y scroll-mt-[100px] bg-navy text-[#C9D6E4]"
     >
       <div className="wrap">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-          <div className="flex max-w-[620px] flex-col gap-[18px]">
+        <div className="mb-8 flex flex-col gap-3.5 lg:mb-14 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-6">
+          <div className="flex max-w-[620px] flex-col gap-[14px] lg:gap-[18px]">
             <Eyebrow tone="dark">{data.eyebrow}</Eyebrow>
-            <h2 className="h2-section text-white">
-              {data.title}
-            </h2>
+            <h2 className="h2-section text-white">{data.title}</h2>
           </div>
-          <p className="lead m-0 max-w-[440px] text-[#C9D6E4]">
-            {data.text}
-          </p>
+          <p className="lead m-0 max-w-[440px] text-[#C9D6E4]">{data.text}</p>
         </div>
 
         <div className="complement-bento">
@@ -45,7 +41,10 @@ export function ComplementBento() {
             if (item.image) {
               const src = IMAGES[item.image]
               return (
-                <div key={item.title} className="complement-card complement-card-photo">
+                <div
+                  key={item.title}
+                  className="complement-card complement-card-photo"
+                >
                   <img
                     src={src}
                     alt={item.imageAlt ?? ''}
@@ -60,10 +59,10 @@ export function ComplementBento() {
                     className="absolute inset-0"
                     style={{ background: PHOTO_OVERLAY }}
                   />
-                  <h3 className="relative z-[1] m-0 font-serif text-[28px] font-medium leading-[1.2] text-white">
+                  <h3 className="relative z-[1] m-0 font-serif text-2xl font-medium leading-[1.2] text-white lg:text-[28px]">
                     {item.title}
                   </h3>
-                  <p className="relative z-[1] m-0 max-w-[440px] text-[15px] leading-[1.75] text-[#E3EAF2]">
+                  <p className="relative z-[1] m-0 max-w-[440px] text-[15px] leading-[1.7] text-[#E3EAF2] lg:leading-[1.75]">
                     {item.text}
                   </p>
                 </div>
@@ -73,22 +72,22 @@ export function ComplementBento() {
             const Icon = item.icon ? ICONS[item.icon] : null
             return (
               <div key={item.title} className="complement-card">
-                <div className="flex flex-col gap-7">
-                  {Icon ? (
-                    <span
-                      className="flex size-14 items-center justify-center bg-[rgba(255,255,255,0.10)] text-white"
-                      aria-hidden="true"
-                    >
-                      <Icon className="size-6" strokeWidth={1.6} />
-                    </span>
-                  ) : null}
-                  <h3 className="m-0 font-serif text-[28px] font-medium leading-[1.2] text-white">
+                {Icon ? (
+                  <span
+                    className="flex size-14 items-center justify-center bg-[rgba(255,255,255,0.10)] text-white"
+                    aria-hidden="true"
+                  >
+                    <Icon className="size-6" strokeWidth={1.6} />
+                  </span>
+                ) : null}
+                <div className="flex flex-col gap-3">
+                  <h3 className="m-0 font-serif text-2xl font-medium leading-[1.2] text-white lg:text-[28px]">
                     {item.title}
                   </h3>
+                  <p className="m-0 max-w-[440px] text-[15px] leading-[1.7] text-[#C9D6E4] lg:leading-[1.75]">
+                    {item.text}
+                  </p>
                 </div>
-                <p className="m-0 max-w-[440px] text-[15px] leading-[1.75] text-[#C9D6E4]">
-                  {item.text}
-                </p>
               </div>
             )
           })}

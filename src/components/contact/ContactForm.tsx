@@ -185,7 +185,7 @@ export function ContactForm() {
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-[22px]"
+      className="relative grid grid-cols-1 gap-[18px] md:grid-cols-2 md:gap-[22px]"
     >
       <label className="fld" htmlFor={`${formId}-fullName`}>
         {contactFieldLabels.fullName}
@@ -193,6 +193,7 @@ export function ContactForm() {
           id={`${formId}-fullName`}
           className="inp"
           type="text"
+          inputMode="text"
           autoComplete="name"
           disabled={disabled}
           aria-invalid={errors.fullName ? true : undefined}
@@ -213,6 +214,7 @@ export function ContactForm() {
           id={`${formId}-company`}
           className="inp"
           type="text"
+          inputMode="text"
           autoComplete="organization"
           disabled={disabled}
           aria-invalid={errors.company ? true : undefined}
@@ -233,6 +235,7 @@ export function ContactForm() {
           id={`${formId}-email`}
           className="inp"
           type="email"
+          inputMode="email"
           autoComplete="email"
           disabled={disabled}
           aria-invalid={errors.email ? true : undefined}
@@ -253,6 +256,7 @@ export function ContactForm() {
           id={`${formId}-phone`}
           className="inp"
           type="tel"
+          inputMode="tel"
           autoComplete="tel"
           disabled={disabled}
           aria-invalid={errors.phone ? true : undefined}
@@ -267,12 +271,13 @@ export function ContactForm() {
         />
       </label>
 
-      <label className="fld" htmlFor={`${formId}-activity`}>
+      <label className="fld md:col-span-2" htmlFor={`${formId}-activity`}>
         {contactFieldLabels.activity}
         <input
           id={`${formId}-activity`}
           className="inp"
           type="text"
+          inputMode="text"
           disabled={disabled}
           aria-invalid={errors.activity ? true : undefined}
           aria-describedby={
@@ -377,23 +382,29 @@ export function ContactForm() {
       </div>
 
       <label className="fld col-span-full" htmlFor={`${formId}-message`}>
-        <span className="flex items-baseline justify-between gap-3">
-          <span>{contactFieldLabels.message}</span>
-          <span className="font-normal text-muted">{messageLen}/2000</span>
-        </span>
+        {contactFieldLabels.message}
         <textarea
           id={`${formId}-message`}
           className="inp"
           rows={5}
+          inputMode="text"
           placeholder={contactCopy.messagePlaceholder}
           disabled={disabled}
           maxLength={2000}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={
-            errors.message ? `${formId}-message-error` : undefined
+            errors.message
+              ? `${formId}-message-error ${formId}-message-count`
+              : `${formId}-message-count`
           }
           {...register('message')}
         />
+        <span
+          id={`${formId}-message-count`}
+          className="self-end text-xs font-normal text-muted"
+        >
+          {messageLen}/2000
+        </span>
         <FieldError
           id={`${formId}-message-error`}
           message={errors.message?.message}
@@ -465,7 +476,7 @@ export function ContactForm() {
             type="submit"
             variant="primary"
             disabled={disabled}
-            className={cn('min-h-14 px-9')}
+            className={cn('h-[52px] min-h-[52px] w-full px-9 lg:w-auto')}
           >
             {disabled ? (
               <>

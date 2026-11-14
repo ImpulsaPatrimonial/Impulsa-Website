@@ -18,9 +18,47 @@ type PageHeroProps = {
   imageClassName?: string
   overlay?: string
   breadcrumbs?: Breadcrumb[]
+  /** Actividad: migas 12 px debajo del H1 (docs/09 · Movil-05). */
+  breadcrumbsBelowTitle?: boolean
   className?: string
   /** Artículo y legales: text-[30px] md:text-[40px] */
   titleClassName?: string
+}
+
+function BreadcrumbsNav({
+  breadcrumbs,
+  className,
+}: {
+  breadcrumbs: Breadcrumb[]
+  className?: string
+}) {
+  return (
+    <nav
+      aria-label="Miga de pan"
+      className={cn('text-[rgba(255,255,255,0.70)]', className)}
+    >
+      <ol className="flex flex-wrap items-center gap-2">
+        {breadcrumbs.map((crumb, index) => (
+          <li
+            key={`${crumb.label}-${index}`}
+            className="flex items-center gap-2"
+          >
+            {index > 0 ? <span aria-hidden="true">/</span> : null}
+            {crumb.href ? (
+              <Link
+                to={crumb.href}
+                className="text-[rgba(255,255,255,0.80)] no-underline hover:text-white"
+              >
+                {crumb.label}
+              </Link>
+            ) : (
+              <span className="text-white">{crumb.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
 }
 
 export function PageHero({
@@ -31,9 +69,12 @@ export function PageHero({
   imageClassName = 'object-center',
   overlay = pageHeroOverlay(),
   breadcrumbs,
+  breadcrumbsBelowTitle = false,
   className,
   titleClassName,
 }: PageHeroProps) {
+  const hasCrumbs = Boolean(breadcrumbs && breadcrumbs.length > 0)
+
   return (
     <section
       className={cn(
@@ -63,32 +104,11 @@ export function PageHero({
 
       <div className="wrap relative z-[1] flex w-full flex-col justify-end gap-3.5 pb-10 pt-[120px] lg:gap-5 lg:pb-16 lg:pt-[180px]">
         <div className="flex max-w-[900px] flex-col gap-3.5 lg:gap-5">
-          {breadcrumbs && breadcrumbs.length > 0 ? (
-            <nav
-              aria-label="Miga de pan"
-              className="text-sm text-[rgba(255,255,255,0.70)]"
-            >
-              <ol className="flex flex-wrap items-center gap-2">
-                {breadcrumbs.map((crumb, index) => (
-                  <li
-                    key={`${crumb.label}-${index}`}
-                    className="flex items-center gap-2"
-                  >
-                    {index > 0 ? <span aria-hidden="true">/</span> : null}
-                    {crumb.href ? (
-                      <Link
-                        to={crumb.href}
-                        className="text-[rgba(255,255,255,0.80)] no-underline hover:text-white"
-                      >
-                        {crumb.label}
-                      </Link>
-                    ) : (
-                      <span className="text-white">{crumb.label}</span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </nav>
+          {hasCrumbs && !breadcrumbsBelowTitle ? (
+            <BreadcrumbsNav
+              breadcrumbs={breadcrumbs!}
+              className="text-sm"
+            />
           ) : null}
 
           {badge ? (
@@ -106,6 +126,13 @@ export function PageHero({
           ) : null}
 
           <h1 className={cn('h1-page text-white', titleClassName)}>{title}</h1>
+
+          {hasCrumbs && breadcrumbsBelowTitle ? (
+            <BreadcrumbsNav
+              breadcrumbs={breadcrumbs!}
+              className="text-xs"
+            />
+          ) : null}
         </div>
       </div>
     </section>

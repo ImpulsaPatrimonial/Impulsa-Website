@@ -116,12 +116,13 @@ export default function ServiceDetail() {
         ]}
       />
 
-      <section className="border-b border-line py-[88px]">
-        <div className="wrap flex flex-wrap items-end justify-between gap-10">
-          <p className="m-0 max-w-[720px] font-serif text-[26px] leading-[1.4] text-navy md:text-[30px]">
+      {/* Propuesta · serif 24 base / 28 lg; botones .btn-group */}
+      <section className="border-b border-line py-12 md:py-16 lg:py-[88px]">
+        <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:flex-wrap md:items-end md:gap-10">
+          <p className="m-0 max-w-[720px] font-serif text-2xl leading-[1.4] text-navy lg:text-[28px]">
             {service.valueProposition}
           </p>
-          <div className="btn-group">
+          <div className="btn-group w-full md:w-auto">
             <Button asChild variant="primary">
               <Link to={contactHref}>
                 Solicitar asesoría en {service.shortName}

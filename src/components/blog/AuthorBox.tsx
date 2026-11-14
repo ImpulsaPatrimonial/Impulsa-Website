@@ -8,15 +8,15 @@ type AuthorBoxProps = {
 
 export function AuthorBox({ name, role, bio }: AuthorBoxProps) {
   return (
-    <div className="flex gap-5 border border-line p-7">
+    <div className="flex items-start gap-3.5 border border-line p-5 lg:gap-5 lg:p-7">
       {/* DECISIÓN: avatar circular explícito (rounded-full) como en 07-blog-articulo.html. */}
-      <ImagePlaceholder className="size-[72px] shrink-0 rounded-full" />
-      <div className="flex flex-col gap-1.5">
-        <strong className="font-serif text-xl font-medium text-navy">
+      <ImagePlaceholder className="size-14 shrink-0 rounded-full lg:size-[72px]" />
+      <div className="flex flex-col gap-1 lg:gap-1.5">
+        <strong className="font-serif text-lg font-medium text-navy lg:text-xl">
           {name}
         </strong>
-        <span className="text-sm text-muted">{role}</span>
-        <span className="text-[15px] text-ink">{bio}</span>
+        <span className="text-[13px] text-muted lg:text-sm">{role}</span>
+        <span className="text-sm text-ink lg:text-[15px]">{bio}</span>
       </div>
     </div>
   )

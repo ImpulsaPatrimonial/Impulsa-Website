@@ -43,18 +43,18 @@ export function ActivityFaqs({ faqs }: ActivityFaqsProps) {
             >
               <AccordionTrigger
                 className={cn(
-                  'gap-4 py-5 text-left font-semibold text-navy hover:no-underline [&_svg]:hidden',
+                  'min-h-[60px] gap-4 py-3.5 text-left text-[15px] font-semibold leading-[1.45] text-navy hover:no-underline lg:py-5 [&_svg]:hidden',
                 )}
               >
                 <span className="flex-1 pr-4">{faq.q}</span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-brand"
+                  className="shrink-0 text-xl text-brand"
                 >
                   {isOpen ? '−' : '+'}
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-5 text-[15px] leading-[1.8] text-ink">
+              <AccordionContent className="pb-[18px] text-[15px] leading-[1.7] text-ink lg:pb-5 lg:leading-[1.8]">
                 {faq.a}
               </AccordionContent>
             </AccordionItem>

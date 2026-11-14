@@ -1,3 +1,4 @@
+import { CardScroller } from '@/components/sections/CardScroller'
 import { PostCard } from '@/components/sections/PostCard'
 import { SectionHeader } from '@/components/sections/SectionHeader'
 import { TextLink } from '@/components/sections/TextLink'
@@ -43,7 +44,7 @@ export function BlogSection({
           className="mb-12"
           action={<TextLink to={linkHref}>{linkLabel}</TextLink>}
         />
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <CardScroller label="Artículos del blog">
           {isLoading
             ? Array.from({ length: limit }, (_, i) => (
                 <PostCardSkeleton key={i} />
@@ -63,7 +64,7 @@ export function BlogSection({
                   imageAlt={post.coverImageAlt ?? undefined}
                 />
               ))}
-        </div>
+        </CardScroller>
       </div>
     </section>
   )

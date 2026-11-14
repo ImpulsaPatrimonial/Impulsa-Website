@@ -69,12 +69,12 @@ export const heroes = {
   contact: {
     badge: 'Contacto',
     title: 'Cuéntenos sobre su empresa',
-    imageClassName: 'object-[center_40%]',
+    imageClassName: 'object-[center_40%] lg:object-[center_40%]',
     overlay: pageHeroOverlay(0.72, 0.35, 0.9),
   },
   legal: {
     badge: 'Información legal',
-    imageClassName: 'object-[center_40%]',
+    imageClassName: 'object-[center_40%] lg:object-[center_40%]',
     overlay: pageHeroOverlay(0.75, 0.45, 0.9),
   },
   notFound: {

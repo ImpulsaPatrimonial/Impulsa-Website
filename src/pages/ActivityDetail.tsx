@@ -13,6 +13,7 @@ import {
   ActivityToc,
   type ActivityTocItem,
 } from '@/components/activities/ActivityToc'
+import { ChipsToc } from '@/components/activities/ChipsToc'
 import { OtherActivities } from '@/components/activities/OtherActivities'
 import { PageHero } from '@/components/sections/PageHero'
 import { Seo } from '@/components/sections/Seo'
@@ -177,6 +178,7 @@ export default function ActivityDetail() {
         image={heroImage}
         imageClassName={activityHeroImageClass(activity.heroImagePosition)}
         overlay={heroes.activityDetail.overlay}
+        breadcrumbsBelowTitle
         breadcrumbs={[
           { label: 'Inicio', href: '/' },
           {
@@ -195,7 +197,9 @@ export default function ActivityDetail() {
         activityName={activity.name}
       />
 
-      <section className="pb-24 pt-16">
+      <ChipsToc sections={tocItems} />
+
+      <section className="pb-24 pt-10 lg:pt-16">
         <div className="wrap flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-[72px]">
           <ActivityToc items={tocItems} />
           <div className="flex min-w-0 flex-[999_1_560px] flex-col">

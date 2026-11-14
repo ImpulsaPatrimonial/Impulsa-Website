@@ -40,14 +40,14 @@ export function TimelineRow({
   return (
     <div
       className={cn(
-        'grid grid-cols-1 gap-3 border-t border-line py-7 sm:grid-cols-[110px_1fr] sm:gap-6',
+        'grid grid-cols-[72px_1fr] gap-3.5 border-t border-line py-5 sm:grid-cols-[110px_1fr] sm:gap-6 sm:py-7',
         isLast && 'border-b border-line',
       )}
     >
-      <span className="font-serif text-[30px] leading-none text-brand">
+      <span className="font-serif text-2xl leading-none text-brand sm:text-[30px]">
         {year}
       </span>
-      <span className="text-base leading-[1.7] text-ink">
+      <span className="text-[15px] leading-[1.6] text-ink sm:text-base sm:leading-[1.7]">
         {withEmphasis(text, emphasized)}
       </span>
     </div>

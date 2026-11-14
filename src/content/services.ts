@@ -150,7 +150,7 @@ export const services: Service[] = [
     heroPosition: 'center 42%',
     heroAlt: 'Abogado trabajando junto a una estatuilla de la justicia',
     cardImage: 'servicio-pld',
-    cardPosition: '88% center',
+    cardPosition: '85% center',
     cardAlt: 'Abogado trabajando junto a una estatuilla de la justicia',
     summary:
       'Diagnóstico, implementación y defensa para personas físicas y morales que realizan actividades vulnerables, conforme a la reforma 2025 y las Reglas de Carácter General 2026.',

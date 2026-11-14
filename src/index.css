@@ -227,18 +227,19 @@
   .fld {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    font-size: 13px;
+    gap: 6px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.02em;
     color: #16325b;
   }
 
+  /* Inputs 48 en base / 52 desde lg · texto 16 (evita zoom iOS) · R5c */
   .inp {
-    min-height: 52px;
+    min-height: 48px;
     width: 100%;
-    padding: 0 16px;
-    border: 1px solid #c9d6e4;
+    padding: 0 14px;
+    border: 1px solid #dde4ec;
     border-radius: 0;
     background: #fff;
     font: inherit;
@@ -263,10 +264,29 @@
   }
 
   textarea.inp {
-    min-height: 150px;
-    padding: 14px 16px;
-    line-height: 1.6;
+    min-height: 132px;
+    padding: 12px 14px;
+    line-height: 1.5;
     resize: vertical;
+  }
+
+  @media (min-width: 1024px) {
+    .fld {
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .inp {
+      min-height: 52px;
+      padding: 0 16px;
+      border-color: #c9d6e4;
+    }
+
+    textarea.inp {
+      min-height: 150px;
+      padding: 14px 16px;
+      line-height: 1.6;
+    }
   }
 
   /* Honeypot: oculto visualmente, no display:none */
@@ -336,36 +356,38 @@
     margin-top: 0;
   }
 
+  /* Prosa mobile-first · docs/09 §5 · R5b */
   .article-prose-chunk p {
-    font-size: 17px;
-    line-height: 1.9;
-    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 20px;
   }
 
   .article-prose-chunk h2 {
     font-family: 'Source Serif 4', Georgia, serif;
     font-weight: 400;
-    font-size: 34px;
+    font-size: 26px;
     line-height: 1.2;
     color: #16325b;
-    margin: 64px 0 20px;
-    scroll-margin-top: 120px;
+    margin: 48px 0 16px;
+    /* navbar scrolled 60 + 16 */
+    scroll-margin-top: 76px;
   }
 
   .article-prose-chunk h3 {
     font-family: 'Source Serif 4', Georgia, serif;
     font-weight: 400;
-    font-size: 24px;
+    font-size: 21px;
     line-height: 1.3;
     color: #16325b;
-    margin: 40px 0 14px;
-    scroll-margin-top: 120px;
+    margin: 32px 0 12px;
+    scroll-margin-top: 76px;
   }
 
   .article-prose-chunk ul,
   .article-prose-chunk ol {
-    margin: 0 0 28px;
-    padding-left: 22px;
+    margin: 0 0 24px;
+    padding-left: 20px;
     display: grid;
     gap: 10px;
   }
@@ -383,8 +405,8 @@
   }
 
   .article-prose-chunk li {
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.7;
   }
 
   .article-prose-chunk li > p {
@@ -408,12 +430,12 @@
   }
 
   .article-prose-chunk blockquote {
-    margin: 40px 0;
-    padding: 6px 0 6px 28px;
+    margin: 24px 0;
+    padding: 4px 0 4px 20px;
     border-left: 2px solid #16325b;
     font-family: 'Source Serif 4', Georgia, serif;
     font-style: italic;
-    font-size: 24px;
+    font-size: 20px;
     line-height: 1.5;
     color: #16325b;
   }
@@ -421,62 +443,107 @@
   .article-prose-chunk img {
     width: 100%;
     height: auto;
-    margin: 40px 0;
+    margin: 32px 0;
   }
 
   .article-prose .article-prose-cta {
-    margin: 48px 0;
+    margin: 32px 0;
   }
 
   .article-prose .article-prose-note {
-    margin-top: 56px;
+    margin-top: 32px;
   }
 
   .article-prose .article-prose-tags {
-    margin-top: 40px;
-    padding-top: 24px;
+    margin-top: 32px;
+    padding-top: 20px;
     border-top: 1px solid #dde4ec;
   }
 
   .article-prose .article-prose-author {
-    margin-top: 40px;
+    margin-top: 32px;
   }
 
-  @media (max-width: 767px) {
+  @media (min-width: 768px) {
     .article-prose-chunk h2 {
-      font-size: 28px;
-      margin-top: 48px;
+      font-size: 30px;
+      scroll-margin-top: 82px;
     }
 
     .article-prose-chunk h3 {
-      font-size: 21px;
-    }
-
-    .article-prose-chunk p,
-    .article-prose-chunk li {
-      font-size: 16px;
+      scroll-margin-top: 82px;
     }
   }
 
-  /* Servicios · bento complementarios */
+  @media (min-width: 1024px) {
+    .article-prose-chunk p {
+      font-size: 17px;
+      line-height: 1.9;
+      margin: 0 0 24px;
+    }
+
+    .article-prose-chunk h2 {
+      font-size: 34px;
+      margin: 64px 0 20px;
+      scroll-margin-top: 120px;
+    }
+
+    .article-prose-chunk h3 {
+      font-size: 24px;
+      margin: 40px 0 14px;
+      scroll-margin-top: 120px;
+    }
+
+    .article-prose-chunk ul,
+    .article-prose-chunk ol {
+      margin: 0 0 28px;
+      padding-left: 22px;
+    }
+
+    .article-prose-chunk li {
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .article-prose-chunk blockquote {
+      margin: 40px 0;
+      padding: 6px 0 6px 28px;
+      font-size: 24px;
+    }
+
+    .article-prose-chunk img {
+      margin: 40px 0;
+    }
+
+    .article-prose .article-prose-cta {
+      margin: 48px 0;
+    }
+
+    .article-prose .article-prose-note {
+      margin-top: 56px;
+    }
+
+    .article-prose .article-prose-tags {
+      margin-top: 40px;
+      padding-top: 24px;
+    }
+
+    .article-prose .article-prose-author {
+      margin-top: 40px;
+    }
+  }
+
+  /* Servicios · bento complementarios (docs/09 §5 · docs/11 §12 · R4) */
   .complement-bento {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .complement-bento > :nth-child(-n + 3) {
-    grid-column: span 2;
-  }
-
-  .complement-bento > :nth-child(n + 4) {
-    grid-column: span 3;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
   .complement-card {
     position: relative;
-    min-height: 400px;
-    padding: 40px;
+    min-height: 320px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -490,46 +557,79 @@
     border: 0;
   }
 
-  @media (max-width: 1023px) {
+  @media (min-width: 768px) {
     .complement-bento {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
 
-    .complement-bento > * {
-      grid-column: auto !important;
+    .complement-bento > .complement-card-photo {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .complement-bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .complement-bento > :nth-child(-n + 3) {
+      grid-column: span 2;
+    }
+
+    .complement-bento > :nth-child(n + 4) {
+      grid-column: span 3;
     }
 
     .complement-card {
-      min-height: 320px;
+      min-height: 400px;
+      padding: 40px;
     }
   }
 
-  /* Quiénes somos · La firma (stats) */
+  /* Quiénes somos · La firma (docs/09 §5 · R3) */
   .about-firm {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 80px;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'eyebrow'
+      'title'
+      'photo'
+      'body';
+    gap: 0;
+    align-items: start;
   }
 
-  .about-firm-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
+  .about-firm-eyebrow {
+    grid-area: eyebrow;
+  }
+
+  .about-firm-title {
+    grid-area: title;
+    margin-top: 16px;
+  }
+
+  .about-firm-photo {
+    grid-area: photo;
+    margin: 28px 0 0;
+  }
+
+  .about-firm-body {
+    grid-area: body;
+    margin-top: 28px;
   }
 
   .about-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 64px;
+    margin-top: 40px;
   }
 
   .about-stat {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 0 28px;
+    gap: 6px;
+    padding: 0 0 0 12px;
     border-left: 1px solid #dde4ec;
   }
 
@@ -540,7 +640,7 @@
 
   .about-stat-n {
     font-family: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
-    font-size: 64px;
+    font-size: 40px;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     background: linear-gradient(135deg, #16325b 0%, #005e9d 100%);
@@ -550,11 +650,79 @@
   }
 
   .about-stat-l {
-    font-size: 15px;
+    font-size: 13px;
+    line-height: 1.4;
     color: #16325b;
   }
 
-  /* Quiénes somos · Principios (docs/04 §8) */
+  @media (min-width: 768px) {
+    .about-firm {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'eyebrow title'
+        'photo body';
+      gap: 40px 48px;
+      align-items: stretch;
+    }
+
+    .about-firm-title {
+      margin-top: 0;
+    }
+
+    .about-firm-photo {
+      margin: 0;
+      align-self: end;
+    }
+
+    .about-firm-body {
+      margin-top: 0;
+    }
+
+    .about-stats {
+      margin-top: 48px;
+    }
+
+    .about-stat {
+      gap: 8px;
+      padding: 0 20px;
+    }
+
+    .about-stat:first-child {
+      padding-left: 0;
+    }
+
+    .about-stat-l {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-firm {
+      gap: 48px 80px;
+    }
+
+    .about-stats {
+      margin-top: 64px;
+    }
+
+    .about-stat {
+      gap: 10px;
+      padding: 0 28px;
+    }
+
+    .about-stat-n {
+      font-size: 64px;
+    }
+
+    .about-stat-l {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+  }
+
+  /* Quiénes somos · Principios (docs/04 §8 · docs/09 §5) */
   .about-principles {
     position: relative;
     overflow: clip;
@@ -595,55 +763,56 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 80px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
-    padding-top: 140px;
-    padding-bottom: 140px;
+    padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .about-principles-copy {
-    position: sticky;
-    top: 140px;
+    position: static;
   }
 
   .about-value-card {
     background: #f1f5f9;
-    padding: 44px;
-    min-height: 320px;
+    padding: 28px;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 40px;
+    gap: 22px;
   }
 
-  @media (max-width: 1023px) {
-    .about-firm,
+  @media (min-width: 768px) {
     .about-principles-in {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 48px;
+      padding-top: 88px;
+      padding-bottom: 88px;
     }
 
     .about-principles-copy {
-      position: static;
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-principles-in {
+      gap: 80px;
+      padding-top: 140px;
+      padding-bottom: 140px;
     }
 
-    .about-stats {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
-    .about-stat {
-      padding: 0;
-      border-left: 0;
-    }
-
-    .about-stat-n {
-      font-size: 52px;
+    .about-principles-copy {
+      top: 140px;
     }
 
     .about-value-card {
-      min-height: 0;
+      padding: 44px;
+      min-height: 320px;
+      gap: 40px;
     }
   }
 

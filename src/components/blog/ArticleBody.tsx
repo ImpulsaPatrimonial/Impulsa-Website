@@ -46,7 +46,7 @@ export function ArticleBody({ post, beforeHtml, afterHtml }: ArticleBodyProps) {
             <Link
               key={tag}
               to={`/blog?etiqueta=${encodeURIComponent(tag)}`}
-              className="bg-tint px-3 py-1.5 text-[13px] text-navy no-underline hover:text-brand"
+              className="relative inline-flex items-center bg-tint px-3 py-1.5 text-[13px] text-navy no-underline before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] hover:text-brand"
             >
               #{tag}
             </Link>

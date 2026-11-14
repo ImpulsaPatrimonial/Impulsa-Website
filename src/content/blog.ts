@@ -10,6 +10,7 @@ export const blogListing = {
   emptyTitle: 'No encontramos artículos con esos criterios.',
   clearFilters: 'Limpiar filtros',
   tagsLabel: 'Etiquetas',
+  prevPage: '← Anterior',
   nextPage: 'Siguiente →',
   paginationAria: 'Paginación',
   cta: {

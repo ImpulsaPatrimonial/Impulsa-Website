@@ -18,8 +18,8 @@ export function ServiceFaq({ faqs }: ServiceFaqProps) {
 
   return (
     <section id="faq" className="scroll-mt-[100px] pb-28 pt-14">
-      <div className="wrap grid grid-cols-1 items-start gap-16 lg:grid-cols-2">
-        <div className="flex flex-col gap-[18px]">
+      <div className="wrap grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className="flex flex-col gap-[14px] lg:gap-[18px]">
           <Eyebrow>Preguntas frecuentes</Eyebrow>
           <h2 className="text-[30px] leading-[1.15] md:text-[40px]">
             Lo que más nos preguntan
@@ -44,18 +44,18 @@ export function ServiceFaq({ faqs }: ServiceFaqProps) {
               >
                 <AccordionTrigger
                   className={cn(
-                    'gap-4 py-[22px] text-left text-[17px] font-medium text-navy hover:no-underline [&_svg]:hidden',
+                    'min-h-[60px] gap-4 py-3.5 text-left text-[15px] font-semibold text-navy hover:no-underline lg:py-[22px] lg:text-[17px] lg:font-medium [&_svg]:hidden',
                   )}
                 >
-                  <span className="flex-1 pr-4">{faq.q}</span>
+                  <span className="flex-1 pr-4 leading-[1.45]">{faq.q}</span>
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-2xl font-normal text-brand"
+                    className="shrink-0 text-xl font-normal text-brand lg:text-2xl"
                   >
                     {isOpen ? '−' : '+'}
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="max-w-[620px] pb-[22px] text-[15px] leading-[1.8] text-ink">
+                <AccordionContent className="max-w-[620px] pb-[18px] text-[15px] leading-[1.7] text-ink lg:pb-[22px] lg:leading-[1.8]">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>

@@ -4,8 +4,11 @@ import { useParams } from 'react-router-dom'
 import { ArticleBody } from '@/components/blog/ArticleBody'
 import { ArticleToc } from '@/components/blog/ArticleToc'
 import { PostCardSkeleton } from '@/components/blog/PostCardSkeleton'
+import { ShareButtons } from '@/components/blog/ShareButtons'
+import { CardScroller } from '@/components/sections/CardScroller'
 import { CtaSection } from '@/components/sections/CtaSection'
 import { ImagePlaceholder } from '@/components/sections/ImagePlaceholder'
+import { Label } from '@/components/sections/Label'
 import { PageHero } from '@/components/sections/PageHero'
 import { PostCard } from '@/components/sections/PostCard'
 import { SectionHeader } from '@/components/sections/SectionHeader'
@@ -48,7 +51,7 @@ export default function BlogPost() {
           image={heroImage}
           imageClassName={heroes.blogPost.imageClassName}
           overlay={heroes.blogPost.overlay}
-          titleClassName="text-[30px] md:text-[40px]"
+          titleClassName="text-[30px] md:text-[40px] lg:text-[52px] xl:text-[52px]"
         />
         <section className="wrap py-20">
           <div className="flex flex-col gap-6">
@@ -136,31 +139,35 @@ export default function BlogPost() {
         image={heroImage}
         imageClassName={heroes.blogPost.imageClassName}
         overlay={heroes.blogPost.overlay}
-        titleClassName="text-[30px] md:text-[40px]"
+        titleClassName="text-[30px] md:text-[40px] lg:text-[52px] xl:text-[52px]"
       />
 
-      <section className="pb-12 pt-[72px]">
-        <div className="mx-auto flex max-w-[940px] flex-col gap-7 px-4 md:px-8">
-          <p className="m-0 font-serif text-[22px] leading-[1.5] text-navy md:text-[26px]">
+      {/* Entradilla + autor; compartir en fila bajo lg */}
+      <section className="py-10 lg:pb-12 lg:pt-[72px]">
+        <div className="mx-auto flex max-w-[940px] flex-col gap-6 px-5 md:px-8 lg:gap-7">
+          <p className="m-0 font-serif text-xl leading-[1.5] text-navy lg:text-[26px]">
             {post.excerpt}
           </p>
-          <div className="flex flex-wrap items-center gap-4 border-y border-line py-[18px] text-sm text-muted">
+          <div className="flex flex-wrap items-center gap-3 border-y border-line py-[18px] text-[13px] text-muted lg:gap-4 lg:text-sm">
             {/* DECISIÓN: avatar circular explícito (rounded-full) como en el HTML. */}
-            <ImagePlaceholder className="size-12 shrink-0 rounded-full" />
-            <span className="leading-[1.4]">
-              <strong className="text-navy">{post.authorName}</strong>
+            <ImagePlaceholder className="size-11 shrink-0 rounded-full lg:size-12" />
+            <span className="leading-[1.5]">
+              <strong className="text-sm text-navy lg:text-[15px]">
+                {post.authorName}
+              </strong>
               <br />
-              {post.authorRole}
+              {post.authorRole} · {formatLongDate(post.publishedAt)} ·{' '}
+              {post.readingMinutes} min
             </span>
-            <span className="ml-auto">
-              {formatLongDate(post.publishedAt)} · {post.readingMinutes} min de
-              lectura
-            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 lg:hidden">
+            <Label className="mr-1.5">{blogArticle.shareLabel}</Label>
+            <ShareButtons title={post.title} path={path} />
           </div>
         </div>
       </section>
 
-      <section className="pb-[72px]">
+      <section className="pb-7 lg:pb-[72px]">
         <div className="wrap max-w-[1140px]">
           <div className="relative aspect-video w-full overflow-hidden">
             {post.coverImageUrl ? (
@@ -178,8 +185,8 @@ export default function BlogPost() {
         </div>
       </section>
 
-      <section className="pb-24">
-        <div className="wrap flex max-w-[1140px] flex-wrap items-start gap-[72px]">
+      <section className="pb-16 lg:pb-24">
+        <div className="wrap flex max-w-[1140px] flex-col items-start gap-0 lg:flex-row lg:flex-wrap lg:gap-[72px]">
           <ArticleToc
             items={processed.toc}
             title={post.title}
@@ -199,12 +206,12 @@ export default function BlogPost() {
           <SectionHeader
             eyebrow={blogArticle.relatedEyebrow}
             title={blogArticle.relatedTitle}
-            className="mb-12"
+            className="mb-8 lg:mb-12"
             action={
               <TextLink to="/blog">{blogArticle.relatedLink}</TextLink>
             }
           />
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <CardScroller label={blogArticle.relatedTitle}>
             {loadingRelated
               ? Array.from({ length: 3 }, (_, i) => (
                   <PostCardSkeleton key={i} />
@@ -224,7 +231,7 @@ export default function BlogPost() {
                     imageAlt={item.coverImageAlt ?? undefined}
                   />
                 ))}
-          </div>
+          </CardScroller>
         </div>
       </section>
 

@@ -10,6 +10,9 @@ import heroPoster from '@/assets/video/hero-inicio-poster.jpg'
 const OVERLAY =
   'linear-gradient(180deg, rgba(12,28,52,.78) 0%, rgba(12,28,52,.38) 36%, rgba(12,28,52,.55) 62%, rgba(12,28,52,.94) 100%), linear-gradient(90deg, rgba(14,35,66,.55) 0%, rgba(14,35,66,.15) 60%, rgba(14,35,66,.35) 100%)'
 
+const MEDIA_CLASS =
+  'absolute inset-0 h-full w-full object-cover object-[64%_center] lg:object-[center_40%]'
+
 export function HomeHero() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const reducedMotion = useReducedMotion()
@@ -46,21 +49,21 @@ export function HomeHero() {
   return (
     <section
       data-hide-fab
-      className="relative flex min-h-[820px] overflow-hidden text-white"
+      className="hero-home relative flex overflow-hidden text-white"
     >
       {reducedMotion ? (
         <img
           src={heroPoster}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
+          className={MEDIA_CLASS}
           width={1920}
           height={1080}
         />
       ) : (
         <video
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
+          className={MEDIA_CLASS}
           src={heroVideo}
           poster={heroPoster}
           autoPlay
@@ -71,10 +74,14 @@ export function HomeHero() {
           aria-hidden="true"
         />
       )}
-      <div aria-hidden="true" className="absolute inset-0" style={{ background: OVERLAY }} />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ background: OVERLAY }}
+      />
 
-      <div className="wrap relative z-[2] flex w-full flex-wrap items-end justify-between gap-12 pb-24 pt-[200px]">
-        <div className="flex max-w-[740px] flex-[1_1_560px] flex-col gap-6">
+      <div className="wrap relative z-[2] flex w-full flex-col justify-end gap-6 pb-10 pt-[100px] md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-12 md:pb-16 md:pt-[120px] lg:pb-24 lg:pt-[200px]">
+        <div className="flex max-w-[740px] flex-col gap-4 md:gap-6 md:flex-[1_1_560px]">
           <span className="flex items-center gap-3.5 text-xs font-semibold uppercase tracking-eyebrow text-[rgba(255,255,255,0.88)]">
             <span
               aria-hidden="true"
@@ -82,19 +89,19 @@ export function HomeHero() {
             />
             Asesoría legal y fiscal desde 2012
           </span>
-          <h1 className="text-[40px] leading-[1.06] text-white md:text-[64px]">
+          <h1 className="h1-hero text-white">
             Cumplimiento con certeza jurídica y patrimonial
           </h1>
-          <p className="m-0 max-w-[560px] text-lg leading-[1.7] text-[rgba(255,255,255,0.86)]">
+          <p className="lead m-0 max-w-[560px] text-[rgba(255,255,255,0.86)]">
             Prevención de Lavado de Dinero, Precios de Transferencia y Legal
             Corporativo para empresas y personas físicas con actividad
             empresarial en todo México.
           </p>
         </div>
 
-        <div className="flex min-w-[300px] flex-col items-stretch gap-[18px]">
-          <div className="flex items-center gap-[18px] border border-[rgba(255,255,255,0.22)] bg-[rgba(255,255,255,0.08)] px-[22px] py-[18px] backdrop-blur-[10px]">
-            <span className="font-serif text-[48px] leading-none text-white">
+        <div className="flex min-w-0 w-full flex-col items-stretch gap-3 md:w-auto md:flex-row md:items-stretch md:gap-[18px]">
+          <div className="flex w-full items-center gap-4 border border-[rgba(255,255,255,0.22)] bg-[rgba(255,255,255,0.08)] px-5 py-4 backdrop-blur-[10px] md:w-auto md:gap-[18px] md:px-[22px] md:py-[18px]">
+            <span className="font-serif text-[40px] leading-none text-white md:text-[48px]">
               14
             </span>
             <span className="text-[13px] leading-[1.5] text-[rgba(255,255,255,0.88)]">
@@ -103,7 +110,7 @@ export function HomeHero() {
               en México y el extranjero
             </span>
           </div>
-          <Button asChild variant="white" className="min-h-14">
+          <Button asChild variant="white" className="min-h-12 w-full md:min-h-14 md:w-auto">
             <Link to="/contacto">
               Solicitar asesoría
               <ArrowUpRight aria-hidden="true" />

@@ -114,10 +114,11 @@ export default function Blog() {
         overlay={overlay}
       />
 
-      <section className="pb-12 pt-[72px]">
-        <div className="wrap flex flex-col gap-7">
-          <div className="flex flex-wrap items-end justify-between gap-7">
-            <p className="m-0 max-w-[620px] font-serif text-2xl leading-[1.45] text-navy">
+      {/* Intro + buscador + filtros · padding 40 en base */}
+      <section className="py-10 lg:pb-12 lg:pt-[72px]">
+        <div className="wrap flex flex-col gap-5 lg:gap-7">
+          <div className="flex flex-col gap-5 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-7">
+            <p className="m-0 max-w-[620px] text-base leading-[1.7] text-ink lg:font-serif lg:text-2xl lg:leading-[1.45] lg:text-navy">
               {blogListing.intro}
             </p>
             <BlogSearch
@@ -136,9 +137,12 @@ export default function Blog() {
               }
             />
           ) : (
-            <div className="flex gap-2.5 border-t border-line pt-7" aria-hidden>
+            <div
+              className="no-scrollbar -mr-5 flex gap-2 overflow-x-auto border-t border-line pt-4 md:mr-0"
+              aria-hidden
+            >
               {Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="h-11 w-36 animate-pulse bg-tint" />
+                <div key={i} className="h-10 w-36 shrink-0 animate-pulse bg-tint" />
               ))}
             </div>
           )}
@@ -146,7 +150,7 @@ export default function Blog() {
       </section>
 
       {showFeatured ? (
-        <section className="pb-[72px]">
+        <section className="pb-12 lg:pb-[72px]">
           <div className="wrap">
             {loadingFeatured ? (
               <FeaturedPostSkeleton />
@@ -157,7 +161,7 @@ export default function Blog() {
         </section>
       ) : null}
 
-      <section className="pb-20">
+      <section className="pb-10 lg:pb-20">
         <div className="wrap">
           {isEmpty ? (
             <BlogEmptyState
@@ -166,7 +170,7 @@ export default function Blog() {
               }}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-y-12 gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-y-10 gap-x-8 md:grid-cols-2 md:gap-y-12 lg:grid-cols-3">
               {loadingPosts
                 ? Array.from({ length: skeletonCount }, (_, i) => (
                     <PostCardSkeleton key={i} />
@@ -191,8 +195,8 @@ export default function Blog() {
         </div>
       </section>
 
-      <section className="pb-[104px]">
-        <div className="wrap flex flex-col gap-10">
+      <section className="pb-[72px] lg:pb-[104px]">
+        <div className="wrap flex flex-col gap-8 lg:gap-10">
           <BlogPagination
             page={pagina}
             totalPages={totalPages}

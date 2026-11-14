@@ -35,17 +35,18 @@ export default function Services() {
         overlay={overlay}
       />
 
-      <section className="pb-[72px] pt-[104px]">
-        <div className="wrap grid grid-cols-1 items-start gap-[72px] lg:grid-cols-2">
-          <Eyebrow className="pt-3">{servicesListing.introEyebrow}</Eyebrow>
-          <p className="m-0 font-serif text-[28px] leading-[1.45] text-navy">
+      {/* Intro · padding 56 base; texto 17; lg conserva composición */}
+      <section className="py-14 lg:pb-[72px] lg:pt-[104px]">
+        <div className="wrap grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-[72px]">
+          <Eyebrow className="lg:pt-3">{servicesListing.introEyebrow}</Eyebrow>
+          <p className="m-0 text-[17px] leading-[1.75] text-navy lg:font-serif lg:text-[28px] lg:leading-[1.45]">
             {servicesListing.intro}
           </p>
         </div>
       </section>
 
-      <section className="pb-28">
-        <div className="wrap flex flex-col gap-8">
+      <section className="pb-[72px] lg:pb-28">
+        <div className="wrap flex flex-col gap-5 lg:gap-8">
           {services.map((service) => (
             <PracticeBlock
               key={service.slug}

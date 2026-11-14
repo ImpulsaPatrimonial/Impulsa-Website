@@ -11,14 +11,14 @@ type ServiceCtaBlockProps = {
 
 export function ServiceCtaBlock({ label, href }: ServiceCtaBlockProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-5 border border-line border-l-2 border-l-brand px-8 py-7">
+    <div className="flex flex-col gap-3.5 border border-line border-l-2 border-l-brand px-[22px] py-[22px] md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-5 md:px-8 md:py-7">
       <div className="flex max-w-[420px] flex-col gap-1.5">
         <Label>{label}</Label>
-        <span className="font-serif text-[21px] leading-[1.35] text-navy">
+        <span className="font-serif text-xl leading-[1.35] text-navy md:text-[21px]">
           {blogArticle.serviceCtaTitle}
         </span>
       </div>
-      <Button asChild variant="primary">
+      <Button asChild variant="primary" className="w-full md:w-auto">
         <Link to={href}>{blogArticle.serviceCtaButton}</Link>
       </Button>
     </div>

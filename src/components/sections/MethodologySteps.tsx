@@ -30,10 +30,36 @@ type MethodologyStepsProps = {
 
 export function MethodologySteps({ className }: MethodologyStepsProps) {
   const reducedMotion = useReducedMotion()
-  // Estado "in" en React (docs/04 §6): no usar classList manual.
+  // Estado "in" en React (docs/04 §6): animación escalonada de altura solo en lg+.
   const [inAnim, setInAnim] = useState(false)
+  const [mobileInView, setMobileInView] = useState(false)
   const gridRef = useRef<HTMLDivElement>(null)
   const timerRef = useRef<number>(0)
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setMobileInView(true)
+      return
+    }
+
+    const el = gridRef.current
+    if (!el || !('IntersectionObserver' in window)) {
+      setMobileInView(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setMobileInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [reducedMotion])
 
   useEffect(() => {
     if (reducedMotion) {
@@ -82,9 +108,7 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
         <div className="relative">
           <div className="mb-10 flex flex-col gap-[18px] max-lg:static lg:absolute lg:left-0 lg:top-0 lg:z-[1] lg:mb-0 lg:w-[calc(50%-10px)]">
             <Eyebrow>{methodologyIntro.eyebrow}</Eyebrow>
-            <h2 className="h2-section">
-              {methodologyIntro.title}
-            </h2>
+            <h2 className="h2-section">{methodologyIntro.title}</h2>
             <p className="lead m-0 max-w-[480px] text-ink">
               {methodologyIntro.description}
             </p>
@@ -93,17 +117,28 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
           <div
             ref={gridRef}
             className={cn(
-              'met grid grid-cols-1 items-end gap-5 lg:min-h-[520px] lg:grid-cols-4',
+              'met grid grid-cols-1 items-end gap-5 md:grid-cols-2 lg:min-h-[520px] lg:grid-cols-4',
               inAnim && 'met-in',
             )}
           >
-            {methodologySteps.map((step) => (
+            {methodologySteps.map((step, i) => (
               <div
                 key={step.number}
                 className={cn(
                   'mc flex flex-col justify-between gap-5 overflow-hidden p-8',
                   TONE_BG[step.tone],
+                  'max-lg:transition-[opacity,transform] max-lg:duration-500 max-lg:ease-out motion-reduce:max-lg:transition-none',
+                  !reducedMotion &&
+                    !mobileInView &&
+                    'max-lg:translate-y-3 max-lg:opacity-0',
+                  (reducedMotion || mobileInView) &&
+                    'max-lg:translate-y-0 max-lg:opacity-100',
                 )}
+                style={
+                  reducedMotion
+                    ? undefined
+                    : { transitionDelay: `${i * 120}ms` }
+                }
               >
                 <span
                   className={cn(

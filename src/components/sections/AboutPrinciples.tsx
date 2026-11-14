@@ -37,7 +37,7 @@ export function AboutPrinciples() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-4 md:gap-6 lg:gap-10">
           {data.cards.map((card) => (
             <ValueCard
               key={card.number}

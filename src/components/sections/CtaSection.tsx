@@ -29,7 +29,7 @@ export function CtaSection({
           <p className="lead m-0 max-w-[680px] text-ink">
             {text}
           </p>
-          <div className="btn-group mt-2 justify-center">
+          <div className="btn-group mt-2 w-full justify-center sm:w-auto">
             <Button asChild variant="primary">
               <Link to={primaryHref}>
                 {primaryLabel}

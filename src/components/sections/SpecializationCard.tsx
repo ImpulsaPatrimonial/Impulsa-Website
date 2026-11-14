@@ -19,10 +19,10 @@ export function SpecializationCard({
   return (
     <Link
       to={href}
-      className="group flex flex-col gap-3.5 border border-line p-9 text-ink no-underline transition-colors hover:border-brand"
+      className="group flex flex-col gap-2.5 border border-line p-6 text-ink no-underline transition-colors hover:border-brand lg:gap-3.5 lg:p-9"
     >
       <Label>{number}</Label>
-      <span className="font-serif text-[26px] leading-[1.2] text-navy transition-colors group-hover:text-brand">
+      <span className="font-serif text-2xl leading-[1.2] text-navy transition-colors group-hover:text-brand lg:text-[26px]">
         {title}
       </span>
       <span className="text-[15px] leading-[1.7]">{description}</span>

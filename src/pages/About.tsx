@@ -41,28 +41,27 @@ export default function About() {
         overlay={overlay}
       />
 
-      {/* La firma */}
-      <section className="py-[120px]">
+      {/* La firma · base: título → foto → párrafos → cifras; lg: 2 col */}
+      <section className="py-[72px] md:py-[88px] lg:py-[120px]">
         <div className="wrap about-firm">
-          <div className="about-firm-left">
-            <Eyebrow>{aboutFirm.eyebrow}</Eyebrow>
-            <div className="relative h-[440px] overflow-hidden">
-              <img
-                src={firmaImg}
-                alt={aboutFirm.imageAlt}
-                className="absolute inset-0 h-full w-full object-cover object-[42%_center]"
-                width={640}
-                height={440}
-                loading="lazy"
-              />
-            </div>
+          <Eyebrow className="about-firm-eyebrow">
+            {aboutFirm.eyebrow}
+          </Eyebrow>
+          <h2 className="about-firm-title h2-section xl:text-[52px]">
+            {aboutFirm.title}
+          </h2>
+          <div className="about-firm-photo relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[440px]">
+            <img
+              src={firmaImg}
+              alt={aboutFirm.imageAlt}
+              className="absolute inset-0 h-full w-full object-cover object-[42%_center]"
+              width={640}
+              height={440}
+              loading="lazy"
+            />
           </div>
-
-          <div>
-            <h2 className="h2-section xl:text-[52px]">
-              {aboutFirm.title}
-            </h2>
-            <div className="lead mt-9 flex flex-col gap-5 text-ink">
+          <div className="about-firm-body">
+            <div className="lead mt-0 flex flex-col gap-[18px] text-ink lg:mt-9 lg:gap-5">
               {aboutFirm.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)} className="m-0">
                   {paragraph}
@@ -78,13 +77,11 @@ export default function About() {
 
       {/* Trayectoria */}
       <section className="section-y">
-        <div className="wrap grid grid-cols-1 items-start gap-[72px] lg:grid-cols-2">
-          <div className="flex flex-col gap-[22px]">
+        <div className="wrap grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-[72px]">
+          <div className="flex flex-col gap-[14px] lg:gap-[22px]">
             <Eyebrow>{aboutTrajectory.eyebrow}</Eyebrow>
-            <h2 className="h2-section">
-              {aboutTrajectory.title}
-            </h2>
-            <div className="relative mt-3 h-[340px] overflow-hidden">
+            <h2 className="h2-section">{aboutTrajectory.title}</h2>
+            <div className="relative mt-3 aspect-[4/3] overflow-hidden lg:mt-3 lg:aspect-auto lg:h-[340px]">
               <img
                 src={trayectoriaImg}
                 alt={aboutTrajectory.imageAlt}
@@ -111,16 +108,14 @@ export default function About() {
         </div>
       </section>
 
-      {/* Especialización */}
+      {/* Especialización · 1 col base, 3 col desde md */}
       <section className="section-y">
         <div className="wrap">
-          <div className="mb-12 flex flex-col gap-[18px]">
+          <div className="mb-6 flex flex-col gap-[14px] lg:mb-12 lg:gap-[18px]">
             <Eyebrow>{aboutSpecialization.eyebrow}</Eyebrow>
-            <h2 className="h2-section">
-              {aboutSpecialization.title}
-            </h2>
+            <h2 className="h2-section">{aboutSpecialization.title}</h2>
           </div>
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-7">
             {aboutSpecialization.cards.map((card) => (
               <SpecializationCard
                 key={card.href}

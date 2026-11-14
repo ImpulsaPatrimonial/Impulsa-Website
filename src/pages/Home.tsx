@@ -49,12 +49,19 @@ export default function Home() {
     .map((activity) => {
       const image = resolveActivityImage(activity.cardImageUrl)
       if (!image) return null
+      const position = activity.heroImagePosition
+      const imageClassName =
+        position === '45% center'
+          ? 'object-[45%_center]'
+          : position === 'center 55%'
+            ? 'object-[center_55%]'
+            : 'object-center'
       return {
         slug: activity.slug,
         name: activity.name,
         image,
         imageAlt: activity.heroImageAlt ?? activity.name,
-        imagePosition: activity.heroImagePosition,
+        imageClassName,
       }
     })
     .filter((slide): slide is NonNullable<typeof slide> => slide !== null)
@@ -67,9 +74,9 @@ export default function Home() {
 
       {/* La firma */}
       <section className="py-[120px]">
-        <div className="wrap grid grid-cols-1 items-center gap-[88px] lg:grid-cols-2">
+        <div className="wrap grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-[88px]">
           <PhotoFrame offset="bottom-right">
-            <div className="relative h-[560px]">
+            <div className="relative aspect-[4/5] lg:aspect-auto lg:h-[560px]">
               <img
                 src={firmaImg}
                 alt={firmSection.imageAlt}
@@ -82,12 +89,8 @@ export default function Home() {
           </PhotoFrame>
           <div className="flex max-w-[520px] flex-col gap-[26px]">
             <Eyebrow>{firmSection.eyebrow}</Eyebrow>
-            <h2 className="h2-section">
-              {firmSection.title}
-            </h2>
-            <p className="lead m-0 text-ink">
-              {firmSection.text}
-            </p>
+            <h2 className="h2-section">{firmSection.title}</h2>
+            <p className="lead m-0 text-ink">{firmSection.text}</p>
             <TextLink
               to={firmSection.linkHref}
               underlined
@@ -121,7 +124,7 @@ export default function Home() {
                 description={pld.description}
                 image={practiceImages[pld.image as keyof typeof practiceImages]}
                 imageAlt={pld.imageAlt}
-                imagePosition={pld.imagePosition}
+                imageClassName="object-[70%_center]"
               />
               <PracticeCard
                 href={pt.href}
@@ -130,7 +133,7 @@ export default function Home() {
                 description={pt.description}
                 image={practiceImages[pt.image as keyof typeof practiceImages]}
                 imageAlt={pt.imageAlt}
-                imagePosition={pt.imagePosition}
+                imageClassName="object-[center_65%]"
               />
             </div>
           ) : null}
@@ -145,7 +148,7 @@ export default function Home() {
                   practiceImages[legal.image as keyof typeof practiceImages]
                 }
                 imageAlt={legal.imageAlt}
-                imagePosition={legal.imagePosition}
+                imageClassName="object-[60%_center]"
               />
               <ComplementCard />
             </div>

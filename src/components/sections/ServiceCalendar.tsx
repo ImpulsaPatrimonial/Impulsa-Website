@@ -9,8 +9,8 @@ export function ServiceCalendar({ stages }: ServiceCalendarProps) {
   return (
     <section className="section-y bg-navy text-on-dark">
       <div className="wrap">
-        <div className="mb-12 grid grid-cols-1 items-end gap-12 lg:grid-cols-2">
-          <div className="flex flex-col gap-[18px]">
+        <div className="mb-8 grid grid-cols-1 items-end gap-6 lg:mb-12 lg:grid-cols-2 lg:gap-12">
+          <div className="flex flex-col gap-[14px] lg:gap-[18px]">
             <Eyebrow tone="dark">Calendario de exigibilidad</Eyebrow>
             <h2 className="h2-section text-white">
               Aplicación gradual de las nuevas obligaciones
@@ -41,11 +41,13 @@ export function ServiceCalendar({ stages }: ServiceCalendarProps) {
                 return (
                   <div
                     key={`${row.date}-${index}`}
-                    className={`grid grid-cols-1 gap-3 border-t border-[rgba(255,255,255,0.18)] py-[18px] sm:grid-cols-[160px_1fr] sm:gap-6 ${
+                    className={`grid grid-cols-1 gap-1 border-t border-[rgba(255,255,255,0.18)] py-3.5 md:grid-cols-[140px_1fr] md:gap-6 md:py-[18px] lg:grid-cols-[160px_1fr] ${
                       isLast ? 'border-b border-[rgba(255,255,255,0.18)]' : ''
                     }`}
                   >
-                    <strong className="text-white">{row.date}</strong>
+                    <strong className="text-sm text-white md:text-[15px]">
+                      {row.date}
+                    </strong>
                     <span>{row.text}</span>
                   </div>
                 )

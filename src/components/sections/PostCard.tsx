@@ -27,11 +27,11 @@ export function PostCard({
     <Link
       to={href}
       className={cn(
-        'group flex flex-col gap-3.5 text-ink no-underline',
+        'group flex flex-col gap-2.5 text-ink no-underline md:gap-3.5',
         className,
       )}
     >
-      <span className="relative block h-[230px] overflow-hidden">
+      <span className="relative block aspect-[16/10] overflow-hidden lg:aspect-auto lg:h-[230px]">
         {image ? (
           <img
             src={image}
@@ -46,7 +46,7 @@ export function PostCard({
         )}
       </span>
       <Label>{category}</Label>
-      <span className="font-serif text-2xl leading-[1.3] text-navy transition-colors group-hover:text-brand">
+      <span className="font-serif text-[21px] leading-[1.3] text-navy transition-colors group-hover:text-brand md:text-2xl">
         {title}
       </span>
       <span className="text-[13px] text-muted">{meta}</span>

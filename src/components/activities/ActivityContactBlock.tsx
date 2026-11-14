@@ -20,14 +20,14 @@ export function ActivityContactBlock({
       title={activityDetailUi.sectionTitles.contacto}
       className="[&>h2]:sr-only"
     >
-      <div className="flex flex-wrap items-center justify-between gap-7 bg-navy p-11 text-[#D5DEE9]">
+      <div className="flex flex-col gap-3.5 bg-navy p-7 text-[#D5DEE9] md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-7 md:p-11">
         <div className="flex max-w-[520px] flex-col gap-2">
-          <span className="font-serif text-[28px] leading-[1.25] text-white">
+          <span className="font-serif text-2xl leading-[1.25] text-white md:text-[28px]">
             {activityDetailUi.contactTitle}
           </span>
           <span>{activityDetailUi.contactText}</span>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="btn-group w-full md:w-auto">
           <Button asChild variant="white">
             <Link to={contactHref}>{activityDetailUi.contactFormLabel}</Link>
           </Button>

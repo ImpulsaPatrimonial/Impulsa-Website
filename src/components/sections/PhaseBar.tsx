@@ -29,7 +29,7 @@ export function PhaseBar({
 
   return (
     <>
-      {/* Escritorio */}
+      {/* md+: barra proporcional / columnas */}
       <div
         className={cn('hidden gap-1 md:grid', className)}
         style={{ gridTemplateColumns: columns }}
@@ -55,25 +55,24 @@ export function PhaseBar({
         ))}
       </div>
 
-      {/* Móvil: lista vertical fase + rango */}
+      {/* Base: lista · cuadro 10 px + nombre + rango */}
       <ul
-        className={cn('flex flex-col gap-2 md:hidden', className)}
+        className={cn('flex flex-col md:hidden', className)}
         aria-label="Fases del servicio"
       >
-        {phases.map((phase, index) => (
+        {phases.map((phase) => (
           <li
             key={phase.label}
-            className={cn(
-              'flex items-baseline justify-between gap-3 px-3.5 py-2.5 text-xs font-semibold uppercase',
-              TONES[index] ?? TONES[0],
-            )}
+            className="flex items-center gap-3 border-t border-line py-2.5 text-[13px]"
           >
-            <span>{phase.label}</span>
-            {showRange ? (
-              <span className="text-[11px] tracking-[0.08em] opacity-90">
-                {phase.range}
-              </span>
-            ) : null}
+            <span
+              className="size-2.5 shrink-0 bg-brand"
+              aria-hidden="true"
+            />
+            <span className="flex-1 font-semibold text-navy">
+              {phase.label}
+            </span>
+            <span className="text-muted">{phase.range}</span>
           </li>
         ))}
       </ul>

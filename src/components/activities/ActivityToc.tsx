@@ -1,11 +1,5 @@
 import { useEffect, useState } from 'react'
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
 import { Label } from '@/components/sections/Label'
 import { activityDetailUi } from '@/content/activities'
 import { cn } from '@/lib/utils'
@@ -44,6 +38,7 @@ function TocLinks({
   )
 }
 
+/** Aside sticky solo desde lg; el índice móvil es ChipsToc. */
 export function ActivityToc({ items }: ActivityTocProps) {
   const [activeId, setActiveId] = useState<string | null>(items[0]?.id ?? null)
 
@@ -74,25 +69,9 @@ export function ActivityToc({ items }: ActivityTocProps) {
   if (items.length === 0) return null
 
   return (
-    <>
-      {/* DECISIÓN: en ≤1024 px el índice lateral pasa a acordeón arriba del contenido. */}
-      <div className="mb-10 w-full lg:hidden">
-        <Accordion type="single" collapsible className="border border-line">
-          <AccordionItem value="toc" className="border-0 px-4">
-            <AccordionTrigger className="py-4 text-sm font-semibold uppercase tracking-label text-brand hover:no-underline">
-              {activityDetailUi.tocLabel}
-            </AccordionTrigger>
-            <AccordionContent className="pb-4">
-              <TocLinks items={items} activeId={activeId} />
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
-
-      <aside className="sticky top-[120px] hidden w-full max-w-[270px] shrink-0 flex-col gap-1 lg:flex">
-        <Label className="mb-3">{activityDetailUi.tocLabel}</Label>
-        <TocLinks items={items} activeId={activeId} />
-      </aside>
-    </>
+    <aside className="sticky top-[120px] hidden w-full max-w-[270px] shrink-0 flex-col gap-1 lg:flex">
+      <Label className="mb-3">{activityDetailUi.tocLabel}</Label>
+      <TocLinks items={items} activeId={activeId} />
+    </aside>
   )
 }

@@ -10,7 +10,8 @@ type PracticeCardWideProps = {
   description: string
   image: string
   imageAlt: string
-  imagePosition?: string
+  /** Clases completas de encuadre (docs/11 §4). */
+  imageClassName?: string
   className?: string
 }
 
@@ -21,7 +22,7 @@ export function PracticeCardWide({
   description,
   image,
   imageAlt,
-  imagePosition = 'center',
+  imageClassName = 'object-center',
   className,
 }: PracticeCardWideProps) {
   return (
@@ -32,18 +33,20 @@ export function PracticeCardWide({
         className,
       )}
     >
-      <span className="relative block min-h-[220px] overflow-hidden">
+      <span className="relative block min-h-[200px] overflow-hidden md:min-h-[220px]">
         <img
           src={image}
           alt={imageAlt}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-600 group-hover:scale-[1.03]"
-          style={{ objectPosition: imagePosition }}
+          className={cn(
+            'absolute inset-0 h-full w-full object-cover transition-transform duration-600 group-hover:scale-[1.03]',
+            imageClassName,
+          )}
           width={800}
           height={440}
           loading="lazy"
         />
       </span>
-      <span className="flex flex-col gap-3 p-8">
+      <span className="flex flex-col gap-3 p-6 lg:p-8">
         <Label>{label}</Label>
         <span className="font-serif text-[26px] leading-[1.2] text-navy transition-colors group-hover:text-brand">
           {title}

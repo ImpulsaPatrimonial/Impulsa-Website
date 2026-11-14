@@ -44,7 +44,10 @@ export default function Activities() {
               aria-hidden
             >
               {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="h-[420px] animate-pulse bg-tint" />
+                <div
+                  key={i}
+                  className="h-[280px] animate-pulse bg-tint lg:h-[420px]"
+                />
               ))}
             </div>
           ) : (
