@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Actividades vulnerables — Impulsa Patrimonial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;family=Montserrat:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#005E9D}a:hover{color:#16325B}
+.wf{font-family:'Montserrat',system-ui,sans-serif;color:#3A4552;background:#fff;font-size:16px;line-height:1.7}
+.wf *{box-sizing:border-box}
+.wf h1,.wf h2,.wf h3{font-family:'Source Serif 4',Georgia,serif;font-weight:400;color:#16325B;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+.eb{display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#005E9D}
+.eb::before{content:"";width:32px;height:1px;background:currentColor;display:block}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#005E9D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:#16325B;color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid #16325B}
+.btn:hover{color:#fff;background:#005E9D;border-color:#005E9D}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:transparent;color:#16325B;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid rgba(22,50,91,.35)}
+.btn2:hover{color:#16325B;border-color:#16325B}
+.btnw{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:#fff;color:#16325B;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid #fff}
+.btnw:hover{color:#16325B;background:#E8EEF5}
+.btno{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.55)}
+.btno:hover{color:#fff;background:rgba(255,255,255,.14)}
+.lnk{display:inline-flex;align-items:center;gap:8px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none}
+.lnk:hover{color:#16325B}
+.hero-img{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.72) 0%,rgba(12,28,52,.22) 38%,rgba(12,28,52,.9) 100%),repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 26px),linear-gradient(125deg,#3A6496 0%,#1D4070 45%,#0E2342 100%)}
+.hcap{position:absolute;right:32px;top:116px;z-index:2;max-width:320px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.hbadge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 16px 8px 14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.navl{color:rgba(255,255,255,.86);text-decoration:none;font-weight:500}
+.navl:hover{color:#fff}
+.navon{color:#fff;text-decoration:none;font-weight:600;box-shadow:inset 0 -1px 0 #fff;padding-bottom:4px}
+.navon:hover{color:#fff}
+.navd{color:#16325B;text-decoration:none;font-weight:500}
+.navd:hover{color:#005E9D}
+.navdon{color:#005E9D;text-decoration:none;font-weight:600;box-shadow:inset 0 -1px 0 #005E9D;padding-bottom:4px}
+.navdon:hover{color:#005E9D}
+.toc{padding:10px 0 10px 16px;border-left:2px solid #DDE4EC;text-decoration:none;color:#3A4552;font-size:14px}
+.toc:hover{color:#005E9D}
+.blk{display:flex;flex-direction:column;gap:18px;padding:48px 0;border-top:1px solid #DDE4EC;scroll-margin-top:100px}
+.ln{height:10px;background:#E3E9F0}
+.ob{display:flex;gap:14px;padding:20px;border:1px solid #DDE4EC;font-size:15px;color:#16325B}
+.ob b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:20px;color:#005E9D;line-height:1.2}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid #DDE4EC;font-size:15px}
+th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacing:.04em}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #C9D6E4;background:#fff;color:#16325B;font-size:14px;font-weight:500;text-decoration:none}
+.pill:hover{border-color:#005E9D;color:#005E9D}
+.fimg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,35,66,.985),rgba(12,28,52,.97)),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 24px),linear-gradient(125deg,#3A6496,#0E2342)}
+.fh{color:#fff;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.fl{color:#B9C6D6;text-decoration:none}
+.fl:hover{color:#fff}
+.soc{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
+.soc:hover{color:#fff;background:rgba(255,255,255,.1)}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9B1C6C;background:#FCE7F3;display:inline-block;padding:4px 8px;line-height:1.4}
+.ph{position:relative;overflow:hidden;background:linear-gradient(140deg,#2C5283 0%,#16325B 55%,#0E2342 100%)}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.phc{position:absolute;left:16px;right:16px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.45;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.s1{background:linear-gradient(140deg,#2C5283 0%,#16325B 55%,#0E2342 100%)}
+.s2{background:linear-gradient(200deg,#35608F 0%,#1A3A66 50%,#0E2342 100%)}
+.s3{background:linear-gradient(110deg,#264A78 0%,#16325B 60%,#102849 100%)}
+.s4{background:linear-gradient(170deg,#3A6496 0%,#1D4070 48%,#0E2342 100%)}
+.s5{background:linear-gradient(80deg,#2A5085 0%,#16325B 52%,#0C1F3B 100%)}
+.avc{display:block;height:420px;text-decoration:none}
+.avc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,0) 40%,rgba(12,28,52,.88) 100%);transition:background .3s ease}
+.avc:hover::after{background:linear-gradient(180deg,rgba(12,28,52,.1) 20%,rgba(12,28,52,.92) 100%)}
+.avn{position:absolute;left:32px;right:32px;bottom:28px;z-index:1;font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.25;color:#fff}
+.avc:hover .avn{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.avc:focus-visible{outline:2px solid #005E9D;outline-offset:3px}
+.no-notes .tag,.no-notes .phc,.no-notes .hcap{display:none}
+@media (max-width:720px){.wrap{padding-left:16px;padding-right:16px}.wf h1{font-size:40px!important}.wf h2{font-size:30px!important}.hcap{display:none}}
+@media (max-width:640px){.fcols{grid-template-columns:1fr!important}}
+
+/* ===== Interacciones v2 (botones, enlaces, nav, tarjetas, entrada) ===== */
+.wf{--ease-ui:cubic-bezier(.22,1,.36,1);--ease-line:cubic-bezier(.65,0,.35,1);--ease-rv:cubic-bezier(.25,0,.25,1)}
+/* Botón principal: texto que rueda + flecha diagonal que sale y entra; el relleno se vuelve transparente */
+.ix{position:relative;overflow:hidden;cursor:pointer;transition:background-color .45s var(--ease-ui),color .45s var(--ease-ui),border-color .45s var(--ease-ui)}
+.ix .bt{display:block;position:relative;overflow:hidden;height:20px;line-height:20px}
+.ix .bt>span{display:block;text-shadow:0 20px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.ix .ba{position:relative;display:block;flex:none;width:14px;height:14px;overflow:hidden}
+.ix .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.ix .ba svg+svg{transform:translate(-120%,120%)}
+.ix:hover .bt>span,.ix:focus-visible .bt>span{transform:translateY(-20px)}
+.ix:hover .ba svg:first-child,.ix:focus-visible .ba svg:first-child{transform:translate(120%,-120%)}
+.ix:hover .ba svg+svg,.ix:focus-visible .ba svg+svg{transform:none}
+.btn.ix{background:#16325B;color:#fff;border-color:#16325B}
+.btn.ix:hover,.btn.ix:focus-visible{background:transparent;color:#16325B;border-color:#16325B}
+.btnw.ix{background:#fff;color:#16325B;border-color:#fff}
+.btnw.ix:hover,.btnw.ix:focus-visible{background:transparent;color:#fff;border-color:#fff}
+/* Botón secundario: contorno; en hover solo se rellena (sin flecha) */
+.ix2{transition:background-color .35s var(--ease-ui),color .35s var(--ease-ui),border-color .35s var(--ease-ui)}
+.btn2.ix2:hover,.btn2.ix2:focus-visible{background:#16325B;color:#fff;border-color:#16325B}
+.btno.ix2:hover,.btno.ix2:focus-visible{background:#fff;color:#16325B;border-color:#fff}
+/* Enlace de sección: flecha recta + subrayado que se retira hacia la derecha */
+.lnku{position:relative;display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:10px;padding-bottom:8px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none;transition:color .3s var(--ease-ui)}
+.lnku::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left center;transition:transform .5s var(--ease-line)}
+.lnku svg{flex:none;transition:transform .35s var(--ease-ui)}
+.lnku:hover,.lnku:focus-visible{color:#16325B}
+.lnku:hover::after,.lnku:focus-visible::after{transform-origin:right center;transform:scaleX(0)}
+.lnku:hover svg,.lnku:focus-visible svg{transform:translateX(4px)}
+.lnku.dn:hover svg,.lnku.dn:focus-visible svg{transform:translateY(3px)}
+.lnku.lt{color:#fff}.lnku.lt:hover,.lnku.lt:focus-visible{color:#8FB8E0}
+/* Enlace de tarjeta: sin subrayado; texto que rueda + flecha recta que sale y entra (también al pasar por la tarjeta) */
+.lnkc{display:inline-flex;align-items:center;gap:10px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none}
+.lnkc.lt{color:#fff}
+.lnkc .bt{display:block;position:relative;overflow:hidden;height:22px;line-height:22px}
+.lnkc .bt>span{display:block;text-shadow:0 22px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.lnkc .ba{position:relative;display:block;flex:none;width:16px;height:16px;overflow:hidden}
+.lnkc .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.lnkc .ba svg+svg{transform:translateX(-120%)}
+.lnkc:hover .bt>span,.lnkc:focus-visible .bt>span,.ixcard:hover .lnkc .bt>span{transform:translateY(-22px)}
+.lnkc:hover .ba svg:first-child,.lnkc:focus-visible .ba svg:first-child,.ixcard:hover .lnkc .ba svg:first-child{transform:translateX(120%)}
+.lnkc:hover .ba svg+svg,.lnkc:focus-visible .ba svg+svg,.ixcard:hover .lnkc .ba svg+svg{transform:none}
+/* Navegación: la línea del estado activo crece de izquierda a derecha en hover */
+.navl,.navd{position:relative}
+.navl::after,.navd::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .45s var(--ease-line)}
+.navl:hover::after,.navd:hover::after,.navl:focus-visible::after,.navd:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+/* Animaciones de entrada (al cargar y al hacer scroll) */
+.rv{opacity:0;transform:translate3d(0,var(--ry,40px),0);transition:opacity .9s var(--ease-rv) var(--rd,0ms),transform .9s var(--ease-rv) var(--rd,0ms)}
+.rv.rv-card{--ry:64px}
+.rv.rv-hero{transition-duration:1s}
+.rv.rv-nav{--ry:-24px;transition-duration:.8s}
+.rv.in{opacity:1;transform:none}
+.rv-bg{opacity:0;transform:scale(1.12);transition:opacity 1.4s cubic-bezier(.25,.1,.25,1),transform 2s cubic-bezier(.25,.1,.25,1)}
+.rv-bg.in{opacity:1;transform:none}
+@media (max-width:767px){.rv{--ry:24px;transition-duration:.7s}.rv.rv-card{--ry:40px}.rv.rv-hero{transition-duration:.8s}}
+@media (prefers-reduced-motion:reduce){.rv,.rv-bg{opacity:1!important;transform:none!important;transition:none!important}.ix .bt>span,.ix .ba svg,.lnkc .bt>span,.lnkc .ba svg,.lnku svg,.lnku::after,.navl::after,.navd::after{transition:none!important}}
+
+/* Blog en Inicio (estilo News & Insights) */
+.bgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px}
+.bfeat{position:relative;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none;color:#fff;background:#16325B}
+.bfeat img,.bhi img,.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-ui)}
+.bfeat:hover img,.bh:hover .bhi img,.vth:hover img,.vit:hover .vth img{transform:scale(1.04)}
+.bfo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.05) 20%,rgba(12,28,52,.55) 55%,rgba(12,28,52,.94) 100%)}
+.bfc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:40px}
+.bft{font-family:'Source Serif 4',Georgia,serif;font-size:32px;line-height:1.2;color:#fff;max-width:540px}
+.bmeta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:#5B6873}
+.bmeta b{font-weight:600;color:#16325B}
+.bmeta i{width:1px;height:12px;background:currentColor;opacity:.45;display:block}
+.bmeta.lt{color:rgba(255,255,255,.8)}.bmeta.lt b{color:#fff}
+.bside{display:flex;flex-direction:column;gap:32px}
+.bh{flex:1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;text-decoration:none;color:#3A4552}
+.bhi{position:relative;min-height:254px;overflow:hidden;display:block;background:#16325B}
+.bhc{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.bht{font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.25;color:#16325B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bhx{font-size:15px;line-height:1.65;color:#5B6873;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Video (miniatura ligera: el reproductor de YouTube se carga al hacer clic) */
+.vth{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0E2342;text-decoration:none}
+.vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,0) 50%,rgba(12,28,52,.55) 100%)}
+.vpl{position:absolute;left:50%;top:50%;z-index:1;width:72px;height:72px;margin:-36px 0 0 -36px;display:flex;align-items:center;justify-content:center;background:#fff;color:#16325B;transition:transform .4s var(--ease-ui),background-color .4s var(--ease-ui),color .4s var(--ease-ui)}
+.vth:hover .vpl,.vit:hover .vpl{transform:scale(1.08);background:#16325B;color:#fff}
+.vpl.sm{width:52px;height:52px;margin:-26px 0 0 -26px}
+.vdu{position:absolute;right:14px;bottom:12px;z-index:1;padding:3px 8px;background:rgba(12,28,52,.85);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.vit{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center;text-decoration:none;color:#C9D6E4}
+.vtt{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#fff}
+
+/* Especialización: tarjetas con foto; en hover sube el título y aparecen descripción y enlace */
+.espg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.esp{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:540px;overflow:hidden;background:#16325B;color:#fff;text-decoration:none}
+.esp>img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-ui)}
+.esp .espo{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(12,28,52,.5) 0%,rgba(12,28,52,0) 22%,rgba(12,28,52,0) 40%,rgba(12,28,52,.9) 100%)}
+.esp::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(12,28,52,.38);opacity:0;transition:opacity .5s var(--ease-ui)}
+.esp .espn{position:absolute;top:28px;left:32px;color:#8FB8E0;font-size:15px;letter-spacing:.16em}
+.esp .espc{display:flex;flex-direction:column;padding:32px}
+.esp .espt{font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.2;color:#fff;transition:color .45s var(--ease-ui)}
+.esp .espx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--ease-ui),opacity .4s var(--ease-ui)}
+.esp .espx>div{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
+.esp .espx p{margin:14px 0 0;font-size:15px;line-height:1.7;color:#D5DEE9;min-height:calc(1.7em * 3)}
+.esp .espx .lnkc{margin-top:18px}
+.esp:hover::after,.esp:focus-visible::after{opacity:1}
+.esp:hover>img,.esp:focus-visible>img{transform:scale(1.05)}
+.esp:hover .espt,.esp:focus-visible .espt{color:#8FB8E0}
+.esp:hover .espx,.esp:focus-visible .espx{grid-template-rows:1fr;opacity:1}
+.esp.open .espx{grid-template-rows:1fr;opacity:1}
+@media (hover:none){.esp .espx{grid-template-rows:1fr;opacity:1}}
+@media (prefers-reduced-motion:reduce){.esp>img,.esp .espx,.esp::after,.esp .espt{transition:none}}
+
+/* CTA de cierre oscuro con patrón de columnas */
+.colx{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
+.colx::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(var(--cw,80px) * 14);transform:translateX(-50%);background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.065) var(--cw,80px))}
+.ctad{position:relative;overflow:hidden;background:#0E2342;color:#C9D6E4}
+.ctad>*:not(.colx){position:relative;z-index:1}
+.ctad .eb{color:#8FB8E0}.ctad h2{color:#fff}.ctad p{color:#C9D6E4}
+
+/* Navbar · menú desplegable de Servicios */
+.navdd{display:inline-flex}
+.ddtrig{display:inline-flex;align-items:center;gap:6px}
+.ddtrig .chev{display:block;transition:transform .35s var(--ease-ui)}
+.navdd:hover .chev,.navdd:focus-within .chev{transform:rotate(180deg)}
+.ddp{position:absolute;left:0;right:0;top:100%;z-index:60;padding-top:12px;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s var(--ease-ui),transform .35s var(--ease-ui),visibility 0s linear .25s}
+.ddp::before{content:"";position:absolute;left:0;right:0;top:-34px;height:46px}
+.navdd:hover .ddp,.navdd:focus-within .ddp{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
+.ddc{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;padding:40px;background:#fff;border:1px solid #DDE4EC;box-shadow:0 24px 60px rgba(12,28,52,.14);text-align:left;letter-spacing:0;color:#3A4552}
+.ddl{display:flex;flex-direction:column;gap:22px}
+.ddt{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.2;color:#16325B;text-decoration:none;transition:color .35s var(--ease-ui)}
+.ddt .bt{display:block;position:relative;overflow:hidden;height:36px;line-height:36px}
+.ddt .bt>span{display:block;text-shadow:0 36px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.ddt .ba{position:relative;display:block;flex:none;width:20px;height:20px;overflow:hidden}
+.ddt .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.ddt .ba svg+svg{transform:translateX(-120%)}
+.ddt:hover,.ddt:focus-visible{color:#005E9D}
+.ddt:hover .bt>span,.ddt:focus-visible .bt>span{transform:translateY(-36px)}
+.ddt:hover .ba svg:first-child,.ddt:focus-visible .ba svg:first-child{transform:translateX(120%)}
+.ddt:hover .ba svg+svg,.ddt:focus-visible .ba svg+svg{transform:none}
+.ddi{display:flex;flex-direction:column;gap:6px;padding:18px 22px;border-left:2px solid #005E9D;text-decoration:none;transition:background-color .3s var(--ease-ui),border-color .3s var(--ease-ui)}
+.ddi strong{font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:400;line-height:1.25;color:#16325B;transition:color .3s var(--ease-ui)}
+.ddi span{font-size:14px;line-height:1.6;color:#5B6873}
+.ddi:hover,.ddi:focus-visible{background:#F1F5F9;border-left-color:#005E9D}
+.ddi:hover strong,.ddi:focus-visible strong{color:#005E9D}
+.ddimg{position:relative;overflow:hidden;min-height:340px;background:#16325B}
+.ddimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% center;display:block}
+@media (prefers-reduced-motion:reduce){.ddp,.ddtrig .chev,.ddt,.ddt .bt>span,.ddt .ba svg,.ddi{transition:none}}
+
+/* Página general de actividades vulnerables */
+.avmos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#0E2342}
+.avmos img{width:100%;height:100%;object-fit:cover;display:block}
+.avbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.avchip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid #C9D6E4;background:#fff;color:#16325B;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .3s var(--ease-ui),border-color .3s var(--ease-ui),color .3s var(--ease-ui)}
+.avchip b{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:400;color:#5B6873;transition:color .3s var(--ease-ui)}
+.avchip:hover{border-color:#005E9D;color:#005E9D}
+.avchip:focus-visible{outline:2px solid #005E9D;outline-offset:2px}
+.avchip.on{background:#16325B;border-color:#16325B;color:#fff}
+.avchip.on b{color:#8FB8E0}
+.avcount{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6873}
+.avg{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.avg .esp{min-height:440px}
+.avg .esp .espc{padding:28px}
+.avg .esp .espt{font-size:24px}
+.avg .esp .espn{left:28px;top:24px}
+.avg.f-bienes .esp:not([data-cat="bienes"]),.avg.f-inm .esp:not([data-cat="inm"]),.avg.f-fin .esp:not([data-cat="fin"]),.avg.f-serv .esp:not([data-cat="serv"]){display:none}
+.esp>.esppl{position:absolute;inset:0;z-index:-3;display:flex;justify-content:center;align-items:flex-start;padding-top:96px;background:linear-gradient(140deg,#2C5283 0%,#16325B 55%,#0E2342 100%);transition:transform .8s var(--ease-ui)}
+.esp>.esppl::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.esp:hover>.esppl,.esp:focus-visible>.esppl{transform:scale(1.05)}
+.esp .espn.phl{font-size:11px;letter-spacing:.08em}
+.no-notes .esp .espn.phl{display:none}
+@media (prefers-reduced-motion:reduce){.esp>.esppl,.avchip,.avchip b{transition:none}}
+</style>
+</helmet>
+<div class="wf {{notesClass}}">
+
+<div style="position:sticky;top:0;z-index:50;height:0">
+<sc-if value="{{navTop}}" hint-placeholder-val="{{true}}">
+<header style="position: absolute; top: 0; left: 0; right: 0; border-bottom: 1px solid rgba(255,255,255,.14); border-style: none">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px">
+<a href="01-inicio.html" aria-label="Impulsa Patrimonial, ir a Inicio" style="display:block;line-height:0"><img src="../../src/assets/brand/logo-horizontal-blanco.png" alt="Impulsa Patrimonial · Asesoría legal y fiscal" style="height:42px;width:auto;display:block"></a>
+<nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:32px;font-size:14px;letter-spacing:.02em">
+<a class="navl" href="01-inicio.html">Inicio</a>
+<a class="navl" href="02-quienes-somos.html">Quiénes somos</a>
+<span class="navdd"><a class="navl ddtrig" href="03-servicios.html" aria-haspopup="true">Servicios<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="ddp" role="region" aria-label="Servicios"><div class="wrap"><div class="ddc"><div class="ddl"><span class="eb">Áreas de práctica</span><a class="ddt" href="03-servicios.html"><span class="bt"><span>Explora nuestros servicios</span></span><span class="ba" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></a><div style="display:flex;flex-direction:column;gap:10px"><a class="ddi" href="04-servicio-pld.html"><strong>Prevención de Lavado de Dinero</strong><span>Actividades vulnerables y sector financiero</span></a><a class="ddi" href="04b-servicio-pt.html"><strong>Precios de Transferencia</strong><span>Operaciones con partes relacionadas</span></a><a class="ddi" href="04c-servicio-legal.html"><strong>Legal Corporativo</strong><span>Constitución, operación y reorganización de empresas</span></a></div></div><div class="ddimg"><img src="../../src/assets/images/menu-servicios.jpg" alt="Asesor revisando un documento con una clienta"></div></div></div></div></span>
+<a class="navon" href="05-actividad-vulnerable.html">Actividades vulnerables</a>
+<a class="navl" href="06-blog.html">Blog</a>
+</nav>
+<a class="btnw ix" href="08-contacto.html" style="min-height:46px;padding:0 22px"><span class="bt"><span>Contactar</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+</div>
+</header>
+</sc-if>
+<sc-if value="{{navScrolled}}" hint-placeholder-val="{{false}}">
+<header style="position:absolute;top:0;left:0;right:0;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,50,91,.08);box-shadow:0 8px 30px rgba(12,28,52,.08)">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px">
+<a href="01-inicio.html" aria-label="Impulsa Patrimonial, ir a Inicio" style="display:block;line-height:0"><img src="../../src/assets/brand/logo-horizontal-color.png" alt="Impulsa Patrimonial · Asesoría legal y fiscal" style="height:38px;width:auto;display:block"></a>
+<nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:32px;font-size:14px;letter-spacing:.02em">
+<a class="navd" href="01-inicio.html">Inicio</a>
+<a class="navd" href="02-quienes-somos.html">Quiénes somos</a>
+<span class="navdd"><a class="navd ddtrig" href="03-servicios.html" aria-haspopup="true">Servicios<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="ddp" role="region" aria-label="Servicios"><div class="wrap"><div class="ddc"><div class="ddl"><span class="eb">Áreas de práctica</span><a class="ddt" href="03-servicios.html"><span class="bt"><span>Explora nuestros servicios</span></span><span class="ba" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></a><div style="display:flex;flex-direction:column;gap:10px"><a class="ddi" href="04-servicio-pld.html"><strong>Prevención de Lavado de Dinero</strong><span>Actividades vulnerables y sector financiero</span></a><a class="ddi" href="04b-servicio-pt.html"><strong>Precios de Transferencia</strong><span>Operaciones con partes relacionadas</span></a><a class="ddi" href="04c-servicio-legal.html"><strong>Legal Corporativo</strong><span>Constitución, operación y reorganización de empresas</span></a></div></div><div class="ddimg"><img src="../../src/assets/images/menu-servicios.jpg" alt="Asesor revisando un documento con una clienta"></div></div></div></div></span>
+<a class="navdon" href="05-actividad-vulnerable.html">Actividades vulnerables</a>
+<a class="navd" href="06-blog.html">Blog</a>
+</nav>
+<a class="btn ix" href="08-contacto.html" style="min-height:44px;padding:0 22px"><span class="bt"><span>Contactar</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+</div>
+</header>
+</sc-if>
+</div>
+
+<!-- 01 Hero interior -->
+<section style="position:relative;min-height:560px;display:flex;color:#fff;overflow:hidden;background:#0E2342">
+<div class="avmos" aria-hidden="true"><img src="../../src/assets/images/av-joyeria-metales.jpg" alt="" style="object-position:45% center"><img src="../../src/assets/images/av-comercializacion-vehiculos.jpg" alt="" style="object-position:center 55%"><img src="../../src/assets/images/av-compraventa-inmuebles.jpg" alt="" style="object-position:center"><img src="../../src/assets/images/av-activos-virtuales.jpg" alt="" style="object-position:center"><img src="../../src/assets/images/av-juegos-apuestas.jpg" alt="" style="object-position:center"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.8) 0%,rgba(12,28,52,.5) 40%,rgba(12,28,52,.93) 100%)"></div>
+<div class="wrap" style="position:relative;z-index:2;width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:180px;padding-bottom:64px">
+<div style="display:flex;flex-direction:column;gap:20px;max-width:820px">
+<span class="hbadge"><span style="width:6px;height:6px;background:#8FB8E0;display:block"></span>Prevención de Lavado de Dinero</span>
+<h1 style="font-size:56px;line-height:1.08;color:#fff">Actividades vulnerables</h1>
+<p style="margin:0;max-width:640px;font-size:18px;line-height:1.7;color:#D5DEE9">Consulte qué establece la ley para cada actividad: identificación de clientes, avisos, umbrales, plazos y sanciones.</p>
+</div>
+<nav aria-label="Migas de pan" style="font-size:13px;color:rgba(255,255,255,.75)"><a href="01-inicio.html" style="color:rgba(255,255,255,.9);text-decoration:none">Inicio</a> / <a href="04-servicio-pld.html" style="color:rgba(255,255,255,.9);text-decoration:none">PLD</a> / Actividades vulnerables</nav>
+</div>
+</section>
+
+<!-- 02 Catálogo de actividades -->
+<section id="catalogo" style="padding-top:104px;padding-bottom:112px">
+<div class="wrap">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:48px">
+<div style="display:flex;flex-direction:column;gap:18px"><span class="eb">Catálogo</span><h2 style="font-size:44px;line-height:1.15">Encuentre su actividad</h2></div>
+<p style="margin:0;max-width:560px;font-size:17px;line-height:1.8">La Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita señala las actividades que deben identificar a sus clientes, presentar avisos y conservar información. Elija la suya para ver qué le aplica.</p>
+</div>
+<div class="avbar" role="group" aria-label="Filtrar actividades por categoría"><button type="button" class="avchip {{cAll}}" onClick="{{fAll}}" aria-pressed="{{pAll}}">Todas<b>16</b></button><button type="button" class="avchip {{c_bienes}}" onClick="{{f_bienes}}" aria-pressed="{{p_bienes}}">Bienes de alto valor<b>4</b></button><button type="button" class="avchip {{c_inm}}" onClick="{{f_inm}}" aria-pressed="{{p_inm}}">Inmuebles<b>2</b></button><button type="button" class="avchip {{c_fin}}" onClick="{{f_fin}}" aria-pressed="{{p_fin}}">Financieras y de pago<b>5</b></button><button type="button" class="avchip {{c_serv}}" onClick="{{f_serv}}" aria-pressed="{{p_serv}}">Servicios y otras<b>5</b></button><span class="avcount" aria-live="polite">{{countTxt}}</span></div>
+<div class="tag" style="margin:20px 0 16px">Filtro por categoría (un clic, sin recargar) · 4 columnas · tarjetas tipo Especialización sin número, 440 alto · hover: sube el título y aparecen descripción y "Conocer más" · 11 actividades sin foto todavía (fondo navy + ícono) · lista a validar con el despacho</div>
+<div class="espg avg {{gridCls}}"><a class="esp" data-cat="bienes" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-joyeria-metales.jpg" alt="Anillos con piedras preciosas en vitrina" style="object-position:45% center"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Joyería y metales preciosos</span><span class="espx"><div><p>Comercialización o intermediación de metales y piedras preciosos, joyas y relojes.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="bienes" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Obras de arte</span><span class="espx"><div><p>Subasta o comercialización habitual de obras de arte.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="bienes" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-comercializacion-vehiculos.jpg" alt="Apretón de manos frente a un automóvil en agencia" style="object-position:center 55%"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Comercialización de vehículos</span><span class="espx"><div><p>Distribución y venta de vehículos terrestres, aéreos y marítimos, nuevos o usados.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="bienes" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Blindaje</span><span class="espx"><div><p>Servicios de blindaje de vehículos terrestres y de inmuebles.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="inm" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-compraventa-inmuebles.jpg" alt="Asesora inmobiliaria con carpeta, planos y llaves" style="object-position:center"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Compraventa de inmuebles</span><span class="espx"><div><p>Construcción, desarrollo o intermediación en la transmisión de la propiedad de inmuebles.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="inm" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16.5 6.5l3 3M14 9l2.5 2.5"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Arrendamiento de inmuebles</span><span class="espx"><div><p>Constitución de derechos de uso o goce sobre inmuebles a cambio de una renta.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="fin" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14"/><path d="M2.5 10h19M6 15h4"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Tarjetas, vales y monederos</span><span class="espx"><div><p>Emisión o comercialización de tarjetas de servicios, de crédito o prepagadas, vales y cupones.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="fin" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Cheques de viajero</span><span class="espx"><div><p>Emisión o comercialización habitual de cheques de viajero.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="fin" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Préstamos y créditos</span><span class="espx"><div><p>Otorgamiento habitual de préstamos o créditos, con o sin garantía, fuera del sistema financiero.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="fin" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Traslado y custodia de valores</span><span class="espx"><div><p>Servicios de traslado o custodia de dinero, documentos o valores.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="fin" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-activos-virtuales.jpg" alt="Monedas de criptoactivos frente a una gráfica de operaciones" style="object-position:center"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Activos virtuales</span><span class="espx"><div><p>Intercambio, transferencia o custodia de activos virtuales.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="serv" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-juegos-apuestas.jpg" alt="Mesa de ruleta con fichas de apuesta" style="object-position:center"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Juegos con apuesta y sorteos</span><span class="espx"><div><p>Juegos con apuesta, concursos o sorteos, y la entrega de sus premios.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="serv" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13"/><path d="M8.5 7V4h7v3M3 12.5h18"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Servicios profesionales</span><span class="espx"><div><p>Profesionistas que, a nombre de un cliente, operan inmuebles, administran recursos o constituyen sociedades.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="serv" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5v5.5l3.5 3.5v3H6v-3l3.5-3.5z"/><path d="M5 20h14"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Fe pública</span><span class="espx"><div><p>Notarios y corredores públicos en los actos que señala la ley.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="serv" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Donativos</span><span class="espx"><div><p>Recepción de donativos por asociaciones y sociedades sin fines de lucro.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" data-cat="serv" href="05-actividad-vulnerable.html"><span class="esppl" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(143,184,224,.7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18l-2.5 6h-13z"/><path d="M6 14V9h12v5M9.5 9V5h5v4"/></svg></span><span class="espo" aria-hidden="true"></span><span class="lbl espn phl">Foto por definir</span><span class="espc"><span class="espt">Comercio exterior</span><span class="espx"><div><p>Agentes y apoderados aduanales en el despacho de ciertas mercancías.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a></div>
+</div>
+</section>
+
+<!-- CTA de cierre -->
+<section class="ctad" style="padding-top:112px;padding-bottom:112px">
+<div class="colx" aria-hidden="true"></div>
+<div class="wrap" style="max-width:860px;text-align:center;display:flex;flex-direction:column;gap:22px;align-items:center">
+<span class="eb">Contacto</span>
+<h2 style="font-size:44px;line-height:1.15">¿Realiza alguna actividad vulnerable?</h2>
+<p style="margin:0;font-size:17px;line-height:1.8;max-width:680px">Le ayudamos a identificar sus obligaciones, presentar sus avisos y prepararse para una visita de verificación. Atendemos en todo México en línea y con reuniones presenciales bajo cita.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a class="btnw ix" href="08-contacto.html"><span class="bt"><span>Solicitar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="btno ix2" href="https://wa.me/523339079868">Escribir por WhatsApp</a></div>
+</div>
+</section>
+
+<footer style="position:relative;overflow:hidden;background:#0E2342;color:#B9C6D6;font-size:14px">
+<div class="fimg" aria-hidden="true"></div>
+<div class="wrap" style="position:relative;z-index:1;padding-top:104px;padding-bottom:40px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:64px">
+<div style="flex:1 1 340px;max-width:440px;display:flex;flex-direction:column;gap:30px;align-items:flex-start">
+<img src="../../src/assets/brand/logo-horizontal-blanco.png" alt="Impulsa Patrimonial · Asesoría legal y fiscal" style="height:60px;width:auto;display:block">
+<p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.3;color:#fff">Impulsamos el crecimiento de las empresas con seguridad jurídica y patrimonial.</p>
+<a class="btnw ix" href="08-contacto.html"><span class="bt"><span>Agendar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+</div>
+<div class="fcols" style="flex:1 1 520px;max-width:600px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px">
+<div style="display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-direction:column;gap:12px"><span class="fh">Sitio</span><a class="fl" href="01-inicio.html">Inicio</a><a class="fl" href="02-quienes-somos.html">Quiénes somos</a><a class="fl" href="03-servicios.html">Servicios</a><a class="fl" href="05-actividades-vulnerables.html">Actividades vulnerables</a><a class="fl" href="06-blog.html">Blog</a><a class="fl" href="08-contacto.html">Contacto</a></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="fh">Servicios</span><a class="fl" href="04-servicio-pld.html">Prevención de Lavado de Dinero</a><a class="fl" href="04-servicio-pld.html">Precios de Transferencia</a><a class="fl" href="04-servicio-pld.html">Legal Corporativo</a><a class="fl" href="03-servicios.html">Complementarios</a></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-direction:column;gap:12px"><span class="fh">Oficinas</span><span>Ciudad de México</span><span>Guadalajara</span><span>Morelia</span><span>Querétaro</span><span style="color:#fff;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)">Atención en línea en todo México</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="fh">Contacto</span><a class="fl" href="https://wa.me/523339079868">+52 33 3907 9868</a><a class="fl" href="mailto:contacto@impulsapatrimonial.com" style="overflow-wrap:anywhere">contacto@impulsapatrimonial.com</a>
+<div style="display:flex;gap:10px;margin-top:8px">
+<a class="soc" href="https://www.instagram.com/" aria-label="Instagram de Impulsa Patrimonial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8"></circle></svg></a>
+<a class="soc" href="https://www.linkedin.com/" aria-label="LinkedIn de Impulsa Patrimonial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"></path></svg></a>
+<a class="soc" href="https://wa.me/523339079868" aria-label="WhatsApp de Impulsa Patrimonial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path><path d="M9 9.5c.3 1.8 1.7 3.4 3.5 4l1.2-1.2 2 1-.4 1.6c-3.6.3-7.2-3.1-7.1-6.6L9.8 8l1 2z"></path></svg></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.16);margin-top:80px;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px">
+<span>© 2026 Impulsa Patrimonial · Diseñado por <a href="https://docabyte.com" style="color:#fff;font-weight:600;text-decoration:none">Docabyte</a></span>
+<span style="display:flex;flex-wrap:wrap;gap:24px"><a class="fl" href="09-legales.html">Aviso de privacidad</a><a class="fl" href="09-legales.html">Términos de uso</a><a class="fl" href="09-legales.html">Política de cookies</a><a class="fl" href="09-legales.html">Descargo de responsabilidad</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"anotaciones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { scrolled: false, cat: 'all' };
+}
+_ixInit() {
+try {
+const root = document.querySelector('.wf');
+if (!root || root.__ix) return;
+root.__ix = true;
+let reduce = false;
+try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+root.querySelectorAll('.lnkc').forEach((l) => { const c = l.closest('a[href]:not(.lnkc), .cx, [data-card]') || l.parentElement; if (c && c !== root) c.classList.add('ixcard'); });
+if (reduce) return;
+const SKIP = '.met,.mq,.meth,.tag,.hcap,.phc,.an,.ana,.fold,.fab,script,style';
+const kids = (box) => { const out = []; for (const c of box.children) { if (c.matches(SKIP)) continue; if (c.tagName.indexOf('SC-') === 0 || c.querySelector(':scope > .met, :scope > .mq')) { kids(c).forEach((k) => out.push(k)); continue; } out.push(c); } return out; };
+const gridLike = (el) => { const cs = getComputedStyle(el); const k = kids(el); return k.length >= 2 && (cs.display.indexOf('grid') > -1 || (cs.display.indexOf('flex') > -1 && cs.flexWrap === 'wrap' && cs.flexDirection.indexOf('row') === 0)); };
+const items = [];
+const mark = (el, type, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); if (type) el.classList.add(type); el.style.setProperty('--rd', Math.min(i, 6) * 80 + 'ms'); items.push(el); };
+const hdr = root.querySelector('header');
+if (hdr) hdr.classList.add('rv', 'rv-nav');
+const secs = [...root.querySelectorAll('section, footer')].filter((s) => !s.parentElement.closest('section, footer'));
+secs.forEach((sec, si) => {
+const wrap = sec.querySelector(':scope > .wrap') || sec;
+if (si === 0) {
+sec.querySelectorAll(':scope > img, :scope > video').forEach((m) => m.classList.add('rv-bg'));
+const parts = [];
+kids(wrap).forEach((c) => { if (c.tagName === 'HEADER' || c.tagName === 'IMG' || c.tagName === 'VIDEO' || (c.style && c.style.position === 'absolute')) return; const k = kids(c); if (c.tagName === 'DIV' && k.length > 1) k.forEach((x) => parts.push(x)); else parts.push(c); });
+parts.forEach((p, i) => mark(p, 'rv-hero', i + 2));
+return;
+}
+let n = 0;
+let list = kids(wrap);
+if (list.length === 1 && list[0].tagName === 'DIV') list = kids(list[0]);
+list.forEach((c) => { if (gridLike(c)) kids(c).forEach((k, j) => mark(k, 'rv-card', j)); else mark(c, '', n++); });
+});
+const show = (el) => { el.classList.add('in'); const done = (e) => { if (e.target !== el || e.propertyName !== 'transform') return; el.classList.remove('rv', 'rv-card', 'rv-hero', 'rv-nav', 'in'); el.style.removeProperty('--rd'); el.removeEventListener('transitionend', done); }; el.addEventListener('transitionend', done); };
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px 64px 0px', threshold: 0 }) : null;
+this._ixIO = io;
+const tail = () => { const d = document.documentElement; if (window.innerHeight + window.scrollY >= d.scrollHeight - 4) { root.querySelectorAll('.rv:not(.in)').forEach((el) => show(el)); window.removeEventListener('scroll', tail); } };
+window.addEventListener('scroll', tail, { passive: true });
+requestAnimationFrame(() => requestAnimationFrame(() => {
+root.querySelectorAll('.rv-bg').forEach((m) => m.classList.add('in'));
+if (hdr) show(hdr);
+items.forEach((el) => { if (!io || el.classList.contains('rv-hero')) show(el); else io.observe(el); });
+}));
+} catch (e) {}
+}
+componentDidMount() {
+this._ixInit();
+this._onScroll = () => {
+const y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+const s = y > 48;
+if (s !== this.state.scrolled) this.setState({ scrolled: s });
+};
+window.addEventListener('scroll', this._onScroll, { passive: true });
+this._onScroll();
+}
+componentWillUnmount() {
+window.removeEventListener('scroll', this._onScroll);
+}
+renderVals() {
+const show = this.props.anotaciones ?? true;
+const cat = this.state.cat;
+const total = 16;
+const counts = {"bienes": 4, "inm": 2, "fin": 5, "serv": 5};
+const v = { notesClass: show ? '' : 'no-notes', navTop: !this.state.scrolled, navScrolled: this.state.scrolled };
+v.cAll = cat === 'all' ? 'on' : '';
+v.pAll = cat === 'all' ? 'true' : 'false';
+v.fAll = () => this.setState({ cat: 'all' });
+["bienes", "inm", "fin", "serv"].forEach((k) => {
+v['c_' + k] = cat === k ? 'on' : '';
+v['p_' + k] = cat === k ? 'true' : 'false';
+v['f_' + k] = () => this.setState({ cat: cat === k ? 'all' : k });
+});
+v.gridCls = cat === 'all' ? '' : 'f-' + cat;
+v.countTxt = cat === 'all' ? total + ' actividades' : counts[cat] + ' de ' + total + ' actividades';
+return v;
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Interacciones — Impulsa Patrimonial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;family=Montserrat:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+
+body{margin:0;background:#fff}
+a{color:#005E9D}a:hover{color:#16325B}
+.wf{font-family:'Montserrat',system-ui,sans-serif;color:#3A4552;background:#fff;font-size:16px;line-height:1.7}
+.wf *{box-sizing:border-box}
+.wf h1,.wf h2,.wf h3{font-family:'Source Serif 4',Georgia,serif;font-weight:400;color:#16325B;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+.eb{display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#005E9D}
+.eb::before{content:"";width:32px;height:1px;background:currentColor;display:block}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#005E9D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:#16325B;color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid #16325B}
+.btn:hover{color:#fff;background:#005E9D;border-color:#005E9D}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:transparent;color:#16325B;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid rgba(22,50,91,.35)}
+.btn2:hover{color:#16325B;border-color:#16325B}
+.btnw{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:#fff;color:#16325B;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid #fff}
+.btnw:hover{color:#16325B;background:#E8EEF5}
+.btno{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.55)}
+.btno:hover{color:#fff;background:rgba(255,255,255,.14)}
+.lnk{display:inline-flex;align-items:center;gap:8px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none}
+.lnk:hover{color:#16325B}
+.ph{position:relative;overflow:hidden;background:linear-gradient(140deg,#2C5283 0%,#16325B 55%,#0E2342 100%)}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.phc{position:absolute;left:16px;right:16px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.45;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.hero-img{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.72) 0%,rgba(12,28,52,.22) 38%,rgba(12,28,52,.9) 100%),repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 26px),linear-gradient(125deg,#3A6496 0%,#1D4070 45%,#0E2342 100%)}
+.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.hov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.78) 0%,rgba(12,28,52,.38) 36%,rgba(12,28,52,.55) 62%,rgba(12,28,52,.94) 100%),linear-gradient(90deg,rgba(14,35,66,.55) 0%,rgba(14,35,66,.15) 60%,rgba(14,35,66,.35) 100%)}
+.hcap{position:absolute;right:32px;top:116px;z-index:2;max-width:320px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.hbadge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 16px 8px 14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.navl{color:rgba(255,255,255,.86);text-decoration:none;font-weight:500}
+.navl:hover{color:#fff}
+.navon{color:#fff;text-decoration:none;font-weight:600;box-shadow:inset 0 -1px 0 #fff;padding-bottom:4px}
+.navon:hover{color:#fff}
+.navd{color:#16325B;text-decoration:none;font-weight:500}
+.navd:hover{color:#005E9D}
+.navdon{color:#005E9D;text-decoration:none;font-weight:600;box-shadow:inset 0 -1px 0 #005E9D;padding-bottom:4px}
+.navdon:hover{color:#005E9D}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #C9D6E4;background:#fff;color:#16325B;font-size:14px;font-weight:500;text-decoration:none}
+.pill:hover{border-color:#005E9D;color:#005E9D}
+.fimg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,35,66,.985),rgba(12,28,52,.97)),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 24px),linear-gradient(125deg,#3A6496,#0E2342)}
+.fh{color:#fff;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.fl{color:#B9C6D6;text-decoration:none}
+.fl:hover{color:#fff}
+.soc{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
+.soc:hover{color:#fff;background:rgba(255,255,255,.1)}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9B1C6C;background:#FCE7F3;display:inline-block;padding:4px 8px;line-height:1.4}
+.no-notes .tag,.no-notes .phc,.no-notes .hcap{display:none}
+.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.slide.on{opacity:1}
+.s1{background:linear-gradient(140deg,#2C5283 0%,#16325B 55%,#0E2342 100%)}
+.s2{background:linear-gradient(200deg,#35608F 0%,#1A3A66 50%,#0E2342 100%)}
+.s3{background:linear-gradient(110deg,#264A78 0%,#16325B 60%,#102849 100%)}
+.s4{background:linear-gradient(170deg,#3A6496 0%,#1D4070 48%,#0E2342 100%)}
+.s5{background:linear-gradient(80deg,#2A5085 0%,#16325B 52%,#0C1F3B 100%)}
+.dot{width:30px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center}
+.dot span{display:block;width:100%;height:2px;background:rgba(255,255,255,.4)}
+.dot.on span{background:#fff}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-track{display:flex;align-items:center;gap:56px;width:max-content;animation:mq 80s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-i{font-family:'Source Serif 4',Georgia,serif;font-size:64px;line-height:1.1;color:#16325B;white-space:nowrap}
+.mq-s{width:30px;height:auto;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.metw{position:relative}
+.meth{position:absolute;top:0;left:0;width:calc(50% - 10px);display:flex;flex-direction:column;gap:18px;z-index:1}
+.met{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:end;min-height:520px}
+.mc{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:32px;overflow:hidden;height:150px;transition:height 1.1s cubic-bezier(.22,1,.36,1)}
+.mcx{display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .6s ease .5s,transform .6s ease .5s}
+.met .mc:nth-child(2){transition-delay:.25s}.met .mc:nth-child(2) .mcx{transition-delay:.75s}
+.met .mc:nth-child(3){transition-delay:.5s}.met .mc:nth-child(3) .mcx{transition-delay:1s}
+.met .mc:nth-child(4){transition-delay:.75s}.met .mc:nth-child(4) .mcx{transition-delay:1.25s}
+.met.in .mc:nth-child(1){height:270px}
+.met.in .mc:nth-child(2){height:320px}
+.met.in .mc:nth-child(3){height:420px}
+.met.in .mc:nth-child(4){height:520px}
+.met.in .mcx{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mc,.mcx,.slide{transition:none}}
+@media (max-width:900px){.meth{position:static;width:auto;margin-bottom:40px}.met{grid-template-columns:1fr}.met{min-height:0}.met .mc,.met.in .mc{height:auto!important;min-height:220px}.mcx{opacity:1;transform:none}.mq-i{font-size:40px}}
+@media (max-width:720px){.wrap{padding-left:16px;padding-right:16px}.wf h1{font-size:40px!important}.wf h2{font-size:30px!important}.hcap{display:none}}
+@media (max-width:640px){.fcols{grid-template-columns:1fr!important}}
+
+.ph{position:relative;overflow:hidden;background:linear-gradient(140deg,#2C5283 0%,#16325B 55%,#0E2342 100%)}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.cxg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.cxg>:nth-child(-n+3){grid-column:span 2}
+.cxg>:nth-child(n+4){grid-column:span 3}
+.cx{min-height:400px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.cxim{border:0}
+.cxim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.72) 0%,rgba(12,28,52,.3) 42%,rgba(12,28,52,.9) 100%)}
+.cxi{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff}
+.cxp{margin:0;font-size:15px;line-height:1.75;color:#C9D6E4;max-width:440px}
+
+/* ===== Interacciones v2 (botones, enlaces, nav, tarjetas, entrada) ===== */
+.wf{--ease-ui:cubic-bezier(.22,1,.36,1);--ease-line:cubic-bezier(.65,0,.35,1);--ease-rv:cubic-bezier(.25,0,.25,1)}
+/* Botón principal: texto que rueda + flecha diagonal que sale y entra; el relleno se vuelve transparente */
+.ix{position:relative;overflow:hidden;cursor:pointer;transition:background-color .45s var(--ease-ui),color .45s var(--ease-ui),border-color .45s var(--ease-ui)}
+.ix .bt{display:block;position:relative;overflow:hidden;height:20px;line-height:20px}
+.ix .bt>span{display:block;text-shadow:0 20px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.ix .ba{position:relative;display:block;flex:none;width:14px;height:14px;overflow:hidden}
+.ix .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.ix .ba svg+svg{transform:translate(-120%,120%)}
+.ix:hover .bt>span,.ix:focus-visible .bt>span{transform:translateY(-20px)}
+.ix:hover .ba svg:first-child,.ix:focus-visible .ba svg:first-child{transform:translate(120%,-120%)}
+.ix:hover .ba svg+svg,.ix:focus-visible .ba svg+svg{transform:none}
+.btn.ix{background:#16325B;color:#fff;border-color:#16325B}
+.btn.ix:hover,.btn.ix:focus-visible{background:transparent;color:#16325B;border-color:#16325B}
+.btnw.ix{background:#fff;color:#16325B;border-color:#fff}
+.btnw.ix:hover,.btnw.ix:focus-visible{background:transparent;color:#fff;border-color:#fff}
+/* Botón secundario: contorno; en hover solo se rellena (sin flecha) */
+.ix2{transition:background-color .35s var(--ease-ui),color .35s var(--ease-ui),border-color .35s var(--ease-ui)}
+.btn2.ix2:hover,.btn2.ix2:focus-visible{background:#16325B;color:#fff;border-color:#16325B}
+.btno.ix2:hover,.btno.ix2:focus-visible{background:#fff;color:#16325B;border-color:#fff}
+/* Enlace de sección: flecha recta + subrayado que se retira hacia la derecha */
+.lnku{position:relative;display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:10px;padding-bottom:8px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none;transition:color .3s var(--ease-ui)}
+.lnku::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left center;transition:transform .5s var(--ease-line)}
+.lnku svg{flex:none;transition:transform .35s var(--ease-ui)}
+.lnku:hover,.lnku:focus-visible{color:#16325B}
+.lnku:hover::after,.lnku:focus-visible::after{transform-origin:right center;transform:scaleX(0)}
+.lnku:hover svg,.lnku:focus-visible svg{transform:translateX(4px)}
+.lnku.dn:hover svg,.lnku.dn:focus-visible svg{transform:translateY(3px)}
+.lnku.lt{color:#fff}.lnku.lt:hover,.lnku.lt:focus-visible{color:#8FB8E0}
+/* Enlace de tarjeta: sin subrayado; texto que rueda + flecha recta que sale y entra (también al pasar por la tarjeta) */
+.lnkc{display:inline-flex;align-items:center;gap:10px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none}
+.lnkc.lt{color:#fff}
+.lnkc .bt{display:block;position:relative;overflow:hidden;height:22px;line-height:22px}
+.lnkc .bt>span{display:block;text-shadow:0 22px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.lnkc .ba{position:relative;display:block;flex:none;width:16px;height:16px;overflow:hidden}
+.lnkc .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.lnkc .ba svg+svg{transform:translateX(-120%)}
+.lnkc:hover .bt>span,.lnkc:focus-visible .bt>span,.ixcard:hover .lnkc .bt>span{transform:translateY(-22px)}
+.lnkc:hover .ba svg:first-child,.lnkc:focus-visible .ba svg:first-child,.ixcard:hover .lnkc .ba svg:first-child{transform:translateX(120%)}
+.lnkc:hover .ba svg+svg,.lnkc:focus-visible .ba svg+svg,.ixcard:hover .lnkc .ba svg+svg{transform:none}
+/* Navegación: la línea del estado activo crece de izquierda a derecha en hover */
+.navl,.navd{position:relative}
+.navl::after,.navd::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .45s var(--ease-line)}
+.navl:hover::after,.navd:hover::after,.navl:focus-visible::after,.navd:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+/* Animaciones de entrada (al cargar y al hacer scroll) */
+.rv{opacity:0;transform:translate3d(0,var(--ry,40px),0);transition:opacity .9s var(--ease-rv) var(--rd,0ms),transform .9s var(--ease-rv) var(--rd,0ms)}
+.rv.rv-card{--ry:64px}
+.rv.rv-hero{transition-duration:1s}
+.rv.rv-nav{--ry:-24px;transition-duration:.8s}
+.rv.in{opacity:1;transform:none}
+.rv-bg{opacity:0;transform:scale(1.12);transition:opacity 1.4s cubic-bezier(.25,.1,.25,1),transform 2s cubic-bezier(.25,.1,.25,1)}
+.rv-bg.in{opacity:1;transform:none}
+@media (max-width:767px){.rv{--ry:24px;transition-duration:.7s}.rv.rv-card{--ry:40px}.rv.rv-hero{transition-duration:.8s}}
+@media (prefers-reduced-motion:reduce){.rv,.rv-bg{opacity:1!important;transform:none!important;transition:none!important}.ix .bt>span,.ix .ba svg,.lnkc .bt>span,.lnkc .ba svg,.lnku svg,.lnku::after,.navl::after,.navd::after{transition:none!important}}
+
+
+/* Bento de complementarios: hover tipo "Pilares" */
+.cx{transition:transform .35s var(--ease-ui),background-color .35s var(--ease-ui),border-color .35s var(--ease-ui),box-shadow .35s var(--ease-ui)}
+.cx:not(.cxim):hover{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}
+.cxim:hover{transform:translateY(-4px);box-shadow:0 24px 48px -18px rgba(4,12,26,.6)}
+.cxim img{transition:transform .6s var(--ease-ui)}
+.cxim:hover img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.cx,.cxim img{transition:none!important}.cx:hover,.cxim:hover img{transform:none!important}}
+
+
+.demo .rvd{opacity:0;transform:translate3d(0,40px,0)}
+.demo .rvd.rvc{transform:translate3d(0,64px,0)}
+.demo.go .rvd{animation:rvIn 1s var(--ease-rv) forwards;animation-delay:calc(var(--i) * 80ms + 120ms)}
+@keyframes rvIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.demo .rvd{opacity:1;transform:none;animation:none}}
+
+.ddtrig{display:inline-flex;align-items:center;gap:6px}.ddtrig .chev{display:block;transition:transform .35s var(--ease-ui)}.ddtrig:hover .chev{transform:rotate(180deg)}
+</style>
+</helmet>
+<div class="wf" style="width:1440px;padding:56px;background:#F6F8FB">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px">
+<div style="display:flex;flex-direction:column;gap:12px"><span class="eb">Sistema de interacción</span><h2 style="font-size:40px;line-height:1.1">Botones, enlaces, hovers y animaciones de entrada</h2></div>
+<p style="margin:0;max-width:440px;font-size:14px;color:#5B6873">Pasa el mouse sobre cada ejemplo. La regla aplica en todo el sitio; en móvil los hovers no se activan, las animaciones de entrada sí.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:12px"><span class="lbl" style="color:#9B1C6C">01</span><strong style="font-size:15px;color:#16325B">Botón principal · flecha diagonal</strong></div>
+<div style="background:#fff;border:1px solid #DDE4EC;padding:32px;min-height:150px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center"><div style="display:flex;gap:16px;align-items:center"><a class="btn ix" href="#" onClick="{{noop}}"><span class="bt"><span>Ver todos los servicios</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div><div style="background:#16325B;padding:22px;display:flex"><a class="btnw ix" href="#" onClick="{{noop}}"><span class="bt"><span>Solicitar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div></div>
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#5B6873">Fondo claro: relleno navy, texto blanco. Fondo oscuro: relleno blanco, texto navy. <b>Hover 450 ms · cubic-bezier(.22,1,.36,1)</b>: el texto rueda hacia arriba, la flecha sale por la esquina superior derecha y entra otra desde la inferior izquierda; el relleno pasa a transparente y quedan el contorno y el texto en el color que tenía el relleno.</p></div><div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:12px"><span class="lbl" style="color:#9B1C6C">02</span><strong style="font-size:15px;color:#16325B">Botón secundario · contorno, sin flecha</strong></div>
+<div style="background:#fff;border:1px solid #DDE4EC;padding:32px;min-height:150px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center"><a class="btn2 ix2" href="#" onClick="{{noop}}">Escribir por WhatsApp</a><div style="background:#16325B;padding:22px;display:flex"><a class="btno ix2" href="#" onClick="{{noop}}">WhatsApp</a></div></div>
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#5B6873">Contorno navy 35 % (claro) o blanco 55 % (oscuro). <b>Hover 350 ms</b>: solo se rellena (navy con texto blanco, o blanco con texto navy). Sin flecha ni rodado de texto.</p></div><div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:12px"><span class="lbl" style="color:#9B1C6C">03</span><strong style="font-size:15px;color:#16325B">Enlace de sección · flecha recta + subrayado</strong></div>
+<div style="background:#fff;border:1px solid #DDE4EC;padding:32px;min-height:150px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center"><a class="lnku" href="#" onClick="{{noop}}">Conozca la firma<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a><div style="background:#16325B;padding:22px 26px;display:flex"><a class="lnku lt" href="#" onClick="{{noop}}">Ver todas las actividades<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a></div></div>
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#5B6873">Al final de bloques de texto. Flecha recta 16 px, trazo 2 (mismo peso que la diagonal). Subrayado 1 px a 8 px del texto. <b>Hover</b>: el subrayado se retira de izquierda a derecha (500 ms · cubic-bezier(.65,0,.35,1)), la flecha avanza 4 px (350 ms) y el color pasa a navy. Al salir, la línea vuelve a crecer desde la izquierda.</p></div><div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:12px"><span class="lbl" style="color:#9B1C6C">04</span><strong style="font-size:15px;color:#16325B">Enlace de tarjeta · sin subrayado</strong></div>
+<div style="background:#fff;border:1px solid #DDE4EC;padding:32px;min-height:150px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center"><a href="#" onClick="{{noop}}" style="flex:1 1 220px;display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid #DDE4EC;text-decoration:none;color:#3A4552"><span class="lbl">01 · Práctica principal</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.2;color:#16325B">Prevención de Lavado de Dinero</span><span class="lnkc"><span class="bt"><span>Conocer el servicio</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></a>
+<a href="#" onClick="{{noop}}" style="flex:1 1 200px;display:flex;flex-direction:column;gap:12px;padding:24px;background:#16325B;text-decoration:none;color:#C9D6E4"><span class="lbl" style="color:#8FB8E0">Soluciones complementarias</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.2;color:#fff">Una atención integral</span><span class="lnkc lt"><span class="bt"><span>Ver servicios</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></a></div>
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#5B6873">Dentro de tarjetas (servicios, blog, metodología). Sin línea. <b>Hover de la tarjeta completa o del enlace, 450 ms</b>: el texto rueda hacia arriba y la flecha recta sale por la derecha y entra desde la izquierda. Color sin cambio.</p></div><div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:12px"><span class="lbl" style="color:#9B1C6C">05</span><strong style="font-size:15px;color:#16325B">Links del navbar</strong></div>
+<div style="background:#fff;border:1px solid #DDE4EC;padding:32px;min-height:150px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center"><div style="background:linear-gradient(125deg,#3A6496,#0E2342);padding:22px 26px;display:flex;gap:28px;font-size:14px;letter-spacing:.02em;flex:1 1 100%"><a class="navon" href="#" onClick="{{noop}}">Inicio</a><a class="navl" href="#" onClick="{{noop}}">Quiénes somos</a><a class="navl ddtrig" href="#" onClick="{{noop}}">Servicios<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><a class="navl" href="#" onClick="{{noop}}">Blog</a></div><div style="background:#fff;border:1px solid #DDE4EC;padding:18px 26px;display:flex;gap:28px;font-size:14px;letter-spacing:.02em;flex:1 1 100%"><a class="navdon" href="#" onClick="{{noop}}">Inicio</a><a class="navd" href="#" onClick="{{noop}}">Quiénes somos</a><a class="navd ddtrig" href="#" onClick="{{noop}}">Servicios<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><a class="navd" href="#" onClick="{{noop}}">Blog</a></div></div>
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#5B6873">Además del cambio de color actual, <b>la línea de 1 px del estado activo crece de izquierda a derecha (450 ms · cubic-bezier(.65,0,.35,1))</b>, a 4 px del texto. Al salir se retira hacia la derecha. El link activo conserva su línea fija.</p></div><div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:12px"><span class="lbl" style="color:#9B1C6C">06</span><strong style="font-size:15px;color:#16325B">Tarjetas del bento · Soluciones complementarias</strong></div>
+<div style="background:#16325B;color:#C9D6E4;padding:32px;min-height:150px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center"><div class="cx cxim ph" style="flex:1 1 220px;min-height:230px;padding:26px;position:relative;overflow:hidden"><img src="../../src/assets/images/complementarios-fiscales.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% center;display:block"><h3 class="cxh" style="position:relative;z-index:1;font-size:22px;color:#fff">Soluciones fiscales</h3><p class="cxp" style="position:relative;z-index:1;color:#E3EAF2;font-size:13px">Cumplimiento nacional e internacional.</p></div>
+<div class="cx" style="flex:1 1 220px;min-height:230px;padding:26px"><span class="cxi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8M4 7h16M4 7l-2.5 6a2.5 2.5 0 0 0 5 0zM20 7l-2.5 6a2.5 2.5 0 0 0 5 0z"></path></svg></span><div><h3 class="cxh" style="font-size:22px;color:#fff">Litigio fiscal y defensa</h3><p class="cxp" style="font-size:13px;margin-top:8px">Medios de defensa ante SAT e IMSS.</p></div></div></div>
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#5B6873"><b>Con foto</b>: sube 4 px, sombra suave y la foto hace zoom al 105 % (600 ms). <b>Con ícono</b>: sube 4 px, fondo blanco 6 → 10 % y borde blanco 14 → 26 % (350 ms). Solo con mouse; en táctil no se activa.</p></div>
+</div>
+<div style="margin-top:36px"><div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:12px"><span class="lbl" style="color:#9B1C6C">07</span><strong style="font-size:15px;color:#16325B">Animación de entrada · carga y scroll</strong></div>
+<div style="background:#fff;border:1px solid #DDE4EC;padding:32px;min-height:150px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center"><div class="demo {{demoCls}}" style="flex:1 1 100%;display:flex;gap:32px;align-items:flex-start"><div style="flex:1 1 300px;display:flex;flex-direction:column;gap:10px"><div class="rvd" style="--i:0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#005E9D">Eyebrow</div><div class="rvd" style="--i:1;font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.15;color:#16325B">Título de la sección</div><div class="rvd" style="--i:2;font-size:14px;color:#5B6873;max-width:380px">Párrafo introductorio que acompaña al título.</div></div><div style="flex:1 1 300px;display:flex;gap:12px"><div class="rvd rvc" style="--i:2;flex:1 1 90px;height:84px;background:#F1F5F9;border:1px solid #DDE4EC"></div><div class="rvd rvc" style="--i:3;flex:1 1 90px;height:84px;background:#F1F5F9;border:1px solid #DDE4EC"></div><div class="rvd rvc" style="--i:4;flex:1 1 90px;height:84px;background:#F1F5F9;border:1px solid #DDE4EC"></div></div></div>
+<button type="button" class="btn2 ix2" onClick="{{replay}}" style="min-height:44px;padding:0 20px;cursor:pointer;font:inherit;font-size:13px;font-weight:600">Reproducir animación</button></div>
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#5B6873"><b>Al cargar cada página</b>: el fondo del hero pasa de escala 1.12 a 1 y aparece (1.4–2 s); el navbar baja 24 px (0.8 s); eyebrow, título, párrafo y botones suben 40 px y aparecen (1 s), escalonados 80 ms. <b>Al hacer scroll</b>: encabezados y bloques suben 40 px, tarjetas 64 px (0.9 s · cubic-bezier(.25,0,.25,1)), escalonados 80 ms, una sola vez, justo cuando el bloque entra en pantalla. <b>Móvil</b>: 24 / 40 px y 0.7 s. Con "reducir movimiento": sin animación.</p></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { go: true };
+}
+renderVals() {
+return {
+demoCls: this.state.go ? 'go' : '',
+noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+replay: () => { this.setState({ go: false }); setTimeout(() => this.setState({ go: true }), 60); }
+};
+}
+}
+</script>
+</body>
+</html>

@@ -29,8 +29,8 @@ El diseño aprobado está en `docs/design-reference/*.html` (exportado del canva
 4. Paleta: azul marino `#16325B`, azul `#005E9D`, gris `#6B7A83`, tinte `#F1F5F9`, borde `#DDE4EC`, azul claro `#8FB8E0`. Ver `docs/02-design-system.md`.
 5. Tratamiento de **usted** en todos los textos. Español de México.
 6. Las etiquetas rosas/magenta (`.tag`, fondo `#FCE7F3`) y los textos en mayúsculas monoespaciadas `Foto sugerida · …` de los HTML de referencia son **anotaciones de diseño**: no se implementan.
-7. Respetar `prefers-reduced-motion` en todas las animaciones.
-8. Contenedor: `max-width: 1200px`, padding lateral 20px en móvil y 32px desde `md` (768). Mobile-first con los breakpoints de Tailwind por defecto; ver `docs/09-responsive.md`.
+7. Respetar `prefers-reduced-motion` en todas las animaciones. Botones, enlaces y animaciones de entrada siguen `docs/12-interacciones-v2.md` (regla de clasificación §2): CTA de título = botón relleno con flecha ↗; secundario = contorno sin flecha; final de sección = `SectionLink`; dentro de tarjeta = `CardLink`.
+8. Contenedor (`.wrap`): ancho de contenido 1200px hasta 1535px de viewport y `min(82vw, 1760px)` desde 1536px (pantallas grandes); padding lateral 20px en móvil y 32px desde `md` (768). Mobile-first con los breakpoints de Tailwind por defecto; ver `docs/09-responsive.md`.
 9. Secciones con `padding-y` de 72px (móvil) / 88px (`md`) / 112px (`xl`) salvo que la referencia indique otra cosa.
 10. No mostrar domicilios de oficinas: solo ciudades y "Atención en línea en todo México".
 11. Responsive: diseño base iPhone 13 (390 px). Inputs con texto de 16px, áreas táctiles ≥ 44px, `min(…, 100%)` en rejillas auto-fit, `svh` en lugar de `100vh` y `env(safe-area-inset-bottom)` en elementos fijos abajo. Los wireframes móviles están en `docs/design-reference/responsive/` (HTML con medidas + `capturas/` con el aspecto final). Opacidades de Tailwind solo de la escala por defecto o entre corchetes (`border-white/[.16]`).
@@ -62,6 +62,13 @@ El diseño aprobado está en `docs/design-reference/*.html` (exportado del canva
 | `docs/02-design-system.md` | Tokens, tipografía, componentes base y sus variantes |
 | `docs/03-paginas.md` | Especificación sección por sección de cada página, con textos |
 | `docs/04-interacciones.md` | Navbar, carrusel, cintilla, animaciones, contadores, acordeones |
+| `docs/12-interacciones-v2.md` | **Manda sobre 04** en botones, enlaces, hover de cards y animaciones de entrada; blog de Inicio, tipo de publicación, video y Medios |
+| `docs/13-interacciones-prompts.md` | Prompts I1–I8 (implementan 12) y O1–O3 (orden de Inicio, docs/14) |
+| `docs/18-actividades-vulnerables.md` | Página general de actividades vulnerables (filtros, lista móvil, Supabase), puente en PLD y texto de afiliaciones. **Manda sobre 03 §5.1** |
+| `docs/17-videos-afiliaciones.md` | Video en "¿A quién aplica?" de cada servicio y mini cintilla de afiliaciones |
+| `docs/16-navbar-servicios.md` | Menú desplegable de Servicios (escritorio) y menú móvil |
+| `docs/15-servicios-cta-v4.md` | CTA oscuro en todo el sitio, Servicios con Metodología y Sectores, Actividad y Blog, propuesta de servicio y contenido de PT y Legal Corporativo |
+| `docs/14-inicio-qs-v3.md` | Fondos de Inicio, CTA oscuro con patrón, footer, Trayectoria animada, tarjetas de Especialización y orden de Quiénes somos |
 | `docs/05-backend-supabase.md` | Esquema SQL, RLS, storage, edge functions, admin |
 | `docs/06-assets.md` | Inventario de imágenes y dónde se usa cada una |
 | `docs/07-seo-a11y-qa.md` | SEO, accesibilidad, rendimiento y checklist de QA |

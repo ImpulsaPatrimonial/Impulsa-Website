@@ -6,10 +6,14 @@ HTML exportados del canvas de diseño aprobado (escritorio, 1440 px). Son la **f
 |---|---|
 | `00-mapa-del-sitio.html` | Arquitectura de información |
 | `00-navbar-estados.html` | Navbar: estado inicial y con scroll |
+| `00-interacciones.html` | Botones, enlaces, navbar, bento y animación de entrada (interactivo: pasa el cursor) |
 | `01-inicio.html` | Inicio |
 | `02-quienes-somos.html` | Quiénes somos |
 | `03-servicios.html` | Servicios (general) |
+| `04b-servicio-pt.html` | Servicio individual · Precios de Transferencia (textos propuestos) |
+| `04c-servicio-legal.html` | Servicio individual · Legal Corporativo (textos propuestos) |
 | `04-servicio-pld.html` | Servicio individual (plantilla para PLD, PT y Legal Corporativo) |
+| `05-actividades-vulnerables.html` | Actividades vulnerables · página general con filtros (docs/18) |
 | `05-actividad-vulnerable.html` | Actividad vulnerable (plantilla duplicable) |
 | `06-blog.html` | Blog |
 | `07-blog-articulo.html` | Artículo |
@@ -40,6 +44,7 @@ Wireframes móviles y de tablet con medidas. Son HTML estáticos (sin `{{}}` ni 
 | `Movil-02-quienes-somos.html` | Quiénes somos | 390 |
 | `Movil-03-servicios.html` | Servicios | 390 |
 | `Movil-04-servicio.html` | Servicio individual (PLD) | 390 |
+| `Movil-05a-actividades.html` | Actividades vulnerables · general (buscador, chips y lista) | 390 |
 | `Movil-05-actividad.html` | Actividad vulnerable | 390 |
 | `Movil-06-blog.html` | Blog | 390 |
 | `Movil-07-articulo.html` | Artículo | 390 |

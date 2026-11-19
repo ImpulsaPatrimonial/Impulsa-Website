@@ -22,24 +22,26 @@ Los HTML traen las medidas en etiquetas magenta; las capturas muestran el aspect
 | `sm` | 640 | Celular horizontal, tablet chica | Algunas rejillas a 2 col, botones en fila |
 | `md` | 768 | iPad vertical (744–834) | 2 col, footer 2 × 2, "Contactar" visible en el navbar, tablas en lugar de tarjetas |
 | `lg` | 1024 | iPad horizontal, laptop | Menú completo, layout de escritorio, metodología escalonada, carrusel en 2 col |
-| `xl` | 1280 | Escritorio | Diseño del canvas tal cual (contenedor máx. 1200) |
+| `xl` | 1280 | Escritorio | Diseño del canvas (contenedor `--content-max: 1200px`) |
+| `2xl` | 1536 | Monitor grande | Contenido al 82 % del viewport (`min(82vw, 1760px)`) |
 
-Probar en: 360, 375, 390, 430, 768, 820, 1024, 1180 y 1440.
+Probar en: 360, 375, 390, 430, 768, 820, 1024, 1180, 1440, 1600, 1920 y 2560.
 
 ## 3. Tokens que cambian por viewport
 
-| Token | Base (390) | md (768) | xl (1280+) |
-|---|---|---|---|
-| Padding lateral del contenedor | 20 px | 32 px | 32 px |
-| Padding vertical de sección | 72 px | 88 px | 112 px |
-| H1 hero Inicio | 40 / 1.1 | 52 / 1.08 | 64 / 1.06 |
-| H1 hero interior | 34 / 1.12 | 44 / 1.1 | 56 / 1.08 |
-| H2 de sección | 30 / 1.2 | 36 / 1.15 | 44 / 1.15 (52 en los grandes) |
-| Párrafo / lead | 16 / 1.75 | 17 | 17–18 |
-| Navbar (inicial → con scroll) | 64 → 60 | 72 → 66 | 86 → 66 |
-| Botones | 48 alto, 100 % en grupos | 48, auto | 52, auto |
-| Tamaño mínimo táctil | 44 × 44 | 44 × 44 | — |
-| Texto en inputs | **16 px** (evita zoom en iOS) | 16 px | 16 px |
+| Token | Base (390) | md (768) | xl (1280+) | 2xl (1536+) |
+|---|---|---|---|---|
+| `--content-max` / `.wrap` | 1200 px | 1200 px | 1200 px | `min(82vw, 1760px)` |
+| Padding lateral del contenedor | 20 px | 32 px | 32 px | 32 px |
+| Padding vertical de sección | 72 px | 88 px | 112 px | = |
+| H1 hero Inicio | 40 / 1.1 | 52 / 1.08 | 64 / 1.06 | = |
+| H1 hero interior | 34 / 1.12 | 44 / 1.1 | 56 / 1.08 | = |
+| H2 de sección | 30 / 1.2 | 36 / 1.15 | 44 / 1.15 (52 en los grandes) | = |
+| Párrafo / lead | 16 / 1.75 | 17 | 17–18 | = |
+| Navbar (inicial → con scroll) | 64 → 60 | 72 → 66 | 86 → 66 | = |
+| Botones | 48 alto, 100 % en grupos | 48, auto | 52, auto | = |
+| Tamaño mínimo táctil | 44 × 44 | 44 × 44 | — | — |
+| Texto en inputs | **16 px** (evita zoom en iOS) | 16 px | 16 px | 16 px |
 
 Implementación: utilidades en `index.css` (`.h1-hero`, `.h1-page`, `.h2-section`, `.section-y`) con `clamp()` o con prefijos de Tailwind, pero **una sola definición** reutilizada en todas las páginas.
 
@@ -85,7 +87,7 @@ Solo en móvil; tablet y escritorio quedan igual.
 ### Inicio
 | Sección | Base | md | lg+ |
 |---|---|---|---|
-| Hero | `min-h-[100svh]` (pantalla completa), contenido abajo, cuadro "14 años" y botón apilados 100 %; video y poster con `object-position: 64% center` (se ve el edificio de Citi a la derecha) | 720, cuadro y botón en fila | 820 (diseño, encuadre actual) |
+| Hero | `min-h-[100svh]` (pantalla completa en todos los anchos), contenido abajo, cuadro "14 años" y botón apilados 100 %; video/poster `object-position: 64% center` | 100svh, cuadro y botón en fila | 100svh, card arriba del CTA; título en 2 renglones |
 | Franja | Grid 2 + 1 (IMCP · COPARMEX a todo el ancho), cifras 32 | 3 col, cifras 36 | Diseño |
 | La firma | Foto 4:5 arriba (marco 16), texto debajo | 2 col, marco 20 | Diseño |
 | Áreas | 1 col, foto 200, padding 24; Legal vertical | 2 × 2, foto 220 | Diseño |
@@ -158,13 +160,13 @@ La tabla completa de `object-position` por imagen y breakpoint está en `docs/11
 
 ## 7. Checklist rápido
 
-- [ ] Sin scroll horizontal en 360–1440.
-- [ ] Ningún texto de input < 16 px.
-- [ ] Todos los botones y enlaces táctiles ≥ 44 px.
-- [ ] Hero no queda tapado por la barra del navegador (svh).
-- [ ] Banner de cookies y FAB respetan la zona segura.
-- [ ] Menú móvil: abre, bloquea scroll, Esc/cierre devuelve el foco.
-- [ ] Chips del índice siguen la lectura y no se ocultan bajo el navbar.
-- [ ] Encuadres de foto correctos en 390 y 768 (docs/11 §4).
-- [ ] Cada página en 390 coincide con sus capturas (`capturas/`).
-- [ ] Reduced motion: todo legible y estático.
+- [x] Sin scroll horizontal en 360–1440. *(R7 · `npm run qa:responsive`)*
+- [x] Ningún texto de input < 16 px.
+- [x] Todos los botones y enlaces táctiles ≥ 44 px. *(navbar desktop ≥ lg: excepción aceptada)*
+- [x] Hero no queda tapado por la barra del navegador (svh).
+- [x] Banner de cookies y FAB respetan la zona segura.
+- [x] Menú móvil: abre, bloquea scroll, Esc/cierre devuelve el foco.
+- [x] Chips del índice siguen la lectura y no se ocultan bajo el navbar.
+- [x] Encuadres de foto correctos en 390 y 768 (docs/11 §4).
+- [x] Cada página en 390 coincide con sus capturas (`capturas/`).
+- [x] Reduced motion: todo legible y estático.

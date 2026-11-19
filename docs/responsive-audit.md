@@ -4,7 +4,7 @@ Fecha: 2026-11-13 · Referencia: `docs/09-responsive.md` · Alcance: sitio públ
 
 Severidades: **alta** (rompe layout/zoom/a11y táctil en móvil), **media** (desvía de docs/09 pero usable), **baja** (detalle o deuda menor).
 
-Bloques de corrección: **R1** sistema/globales · **R2** Inicio · **✅ R3** Quiénes somos · **✅ R4** Servicios · **✅ R5a** Actividad · **✅ R5b** Blog/Artículo · **✅ R5c** Contacto · **✅ R6** Legales/cookies.
+Bloques de corrección: **✅ R1** sistema/globales · **✅ R2** Inicio · **✅ R3** Quiénes somos · **✅ R4** Servicios · **✅ R5a** Actividad · **✅ R5b** Blog/Artículo · **✅ R5c** Contacto · **✅ R6** Legales/cookies · **✅ R7** QA final.
 
 ---
 
@@ -14,7 +14,7 @@ Bloques de corrección: **R1** sistema/globales · **R2** Inicio · **✅ R3** Q
 
 | Prefijo / query | Uso actual | ¿Coincide con docs/09 §2? |
 |---|---|---|
-| base | Estilos por defecto (escritorio-first en la práctica) | Parcial: el sitio **no** es mobile-first real |
+| base | Estilos mobile-first + utilidades `.section-y` / `.h1-*` / `.hero-*` | Sí (✅ R1–R7) |
 | `sm:` (640) | Footer 2 col, Trust/Date/Timeline grids, Coverage cards, Blog featured | Sí |
 | `md:` (768) | Tipografía H2, PageHero H1, wrap padding, grids 2–3 col | Sí |
 | `lg:` (1024) | TOC aside, Coverage labels, Activities grid 3 col, Contact aside | Sí |
@@ -38,7 +38,7 @@ Bloques de corrección: **R1** sistema/globales · **R2** Inicio · **✅ R3** Q
 | `ActivityToc` / `ArticleToc` | `lg:` aside vs acordeón (✅ R5a / ✅ R5b) |
 | `CoverageSection` | `md:` etiquetas mapa; `sm:`/`lg:` cards |
 | `Contact.tsx` / `ContactChannels` | intro apilada; WA shortcut `<md`; canales md 2 col; `lg:` aside (✅ R5c) |
-| Resto de páginas | mezcla `sm`/`md`/`lg` sin utilidades `.section-y` / `.h1-*` |
+| Resto de páginas | `sm`/`md`/`lg` + utilidades tipográficas compartidas (✅ R1–R7) |
 
 ### Hallazgos
 
@@ -49,7 +49,7 @@ Bloques de corrección: **R1** sistema/globales · **R2** Inicio · **✅ R3** Q
 | ✅ R5b article-prose mobile-first (H2 26/30/34, p 16→17, scroll-mt 76/82/120) | `index.css` | media | R5b |
 | ✅ R1a Utilidades `.section-y` / `.h1-hero` / `.h1-page` / `.h2-section` / `.lead` / `.hero-*` / `.bottom-safe` / `.pb-safe` / `.no-scrollbar` / `.btn-group` | `index.css` | alta | R1 |
 | ✅ R1a `.wrap` base `px-5` (20); `md:px-8` | `index.css` | media | R1 |
-| Enfoque efectivo escritorio-first (alturas/tipografía de canvas en base) | varios | alta | R1–R5 |
+| ✅ R1–R7 Enfoque mobile-first (alturas/tipografía base → md → lg/xl) | varios | alta | R1–R7 |
 
 ---
 
@@ -144,7 +144,7 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 | ✅ R5b Tags blog área táctil 44 (`before:-inset-y-2`) | `TagCloud.tsx:31`, `ArticleBody.tsx:49` | media | R5b |
 | ShareButtons `size-11` = 44 OK | `ShareButtons.tsx:34+` | — | — |
 | ✅ R1b Footer social móvil **48×48**; escritorio sigue 44 | `Footer.tsx` FooterSocialMobile | baja | R1 |
-| Navbar links desktop sin min 44 (solo ≥ lg) | `Navbar.tsx` | baja | R1 |
+| ✅ R7 Navbar links desktop sin min 44 (aceptable: solo ≥ lg, puntero) | `Navbar.tsx` | baja | R7 |
 | MobileMenu trigger `size-11` OK | `MobileMenu.tsx` | — | — |
 | ✅ R1b Links menú móvil filas ≥ 60 + acordeón Servicios | `MobileMenu.tsx` | media | R1 |
 | ✅ R4 Puente actividades filas `min-h-12` (48); md chips | `ActivitiesBridge.tsx` | baja | R4 |
@@ -170,7 +170,7 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 | ✅ R5a ActivityBlock `scroll-mt-[136px]` / md 142 / lg 110 | `ActivityBlock.tsx` | media | R5a |
 | ✅ R5b article H2/H3 `scroll-mt` 76 / 82 md / 120 lg | `index.css` article-prose | media | R5b |
 | ✅ R5c Cobertura `scroll-mt` 76 / 82 md / 100 lg | `CoverageSection.tsx` | baja | R5c |
-| `scroll-margin-top` resto (FAQ servicio, etc.) aún 100 | varios | baja | R6 |
+| ✅ R7 `scroll-mt` FAQ servicio / bento / cobertura alineados 76 / 82 / 100 | `ServiceFaq`, `ComplementBento`, `CoverageSection` | baja | R7 |
 
 ---
 
@@ -182,8 +182,8 @@ Docs §3: H1 Inicio 40→52→64 · H1 interior 34→44→56 · H2 30→36→44 
 | ✅ R2 / R1b Heros con `svh` (`.hero-home` / `.hero-page`) | `HomeHero.tsx`, `PageHero.tsx` | alta | R1 / R2 |
 | ✅ R1a `future.hoverOnlyWhenSupported = true` | `tailwind.config.ts` | alta | R1 |
 | ✅ R2 Marquee pausa hover solo con puntero fino (flag + overflow-x-clip) | `SectorsMarquee.tsx` | media | R2 |
-| `prefers-reduced-motion` global en `html` + metodología + ActivityCard/spinner | `index.css` | — (parcial OK) | — |
-| Carrusel / marquee / count-up: reducen motion vía hooks en varios, no en todos los hover-scale de cards | `PostCard` / `PracticeCard` `group-hover:scale` | media | R1 |
+| ✅ R7 `prefers-reduced-motion` en `html` + piezas con motion (carrusel, marquee, count-up, metodología) | `index.css` + hooks | — | R7 |
+| ✅ R7 Hover-scale en cards solo con `@media (hover: hover)` (flag Tailwind); decorative, no bloquea lectura | `PostCard` / `PracticeCard` | baja | R7 |
 | ✅ R1a Metodología escalonada solo desde `lg` (1024) | `index.css` + `MethodologySteps` | media | R2 |
 
 ---
@@ -225,7 +225,7 @@ Método: emulación CDP 390×844; `history.pushState` + medición de `document.d
 | Hallazgo | Archivo:línea | Sev. | Bloque |
 |---|---|---|---|
 | ✅ R2 Inicio: scrollWidth = clientWidth (marquee clip) | `SectorsMarquee.tsx` | media | R2 |
-| Riesgo latente: `min-w-[560px]` / `min-w-[260px]` / `whitespace-nowrap` en cifras | ver §§2–3 | media | R5 |
+| ✅ R7 Sin `min-w` peligrosos en documento; umbrales/tabla y TrustStrip/BlogSearch ya mobile-first | ver §§2–3 | media | R7 |
 
 ---
 
@@ -240,5 +240,31 @@ Método: emulación CDP 390×844; `history.pushState` + medición de `document.d
 7. ✅ R1a/R1b/R6: viewport-fit + FAB + safe-area + CookieBanner.  
 8. ✅ R1a/R1b/R2: hover-only + `svh` en heros + marquee clip.  
 9. ✅ R1b: menú móvil navy / serif 26 / acordeón Servicios / Contactar+WhatsApp.  
-10. ✅ R2–R6: sitio público responsive + CookieBanner; **✅ R6**.  
-Auditoría responsive de bloques R1–R6 cerrada.
+10. ✅ R2–R7: sitio público responsive + CookieBanner + QA Playwright; **✅ R7**.
+
+---
+
+## Resultado final (R7)
+
+Fecha QA: 2026-11-16 · Script: `npm run qa:responsive` (`scripts/responsive-check.ts`) · Capturas: `.qa/<ancho>/` (gitignored).
+
+### Corregido en R7
+
+- Script Playwright multi-ancho (360–1440) con captura full-page, consentimiento descartado y fallo si hay scroll horizontal.
+- Detalle de servicio: sin migas en el hero; bloque propuesta en **2 columnas desde md** (texto | botones apilados), alineado a Tablet-04.
+- Actividad vulnerable: chips del índice con labels cortos (`Descripción`, `Obligaciones`, `FAQ`…).
+- `scroll-mt` de FAQ de servicio y ComplementBento alineados a 76 / 82 / 100.
+- Checklist docs/09 §7 recorrido; menú móvil ≤ 1023 y escritorio ≥ 1024 verificado.
+- Sin desborde documental en ninguna ruta pública × 12 anchos.
+
+### Pendiente (deuda baja aceptable)
+
+- Links del navbar de escritorio sin área táctil 44 px (solo ≥ lg, uso con puntero).
+- `group-hover:scale` decorativo en algunas cards (ya limitado por `hoverOnlyWhenSupported`).
+
+### Depende del contenido del cliente
+
+- Textos definitivos de avisos legales, política de cookies y descargo (hoy hay placeholders `[pendiente]`).
+- Artículos y actividades reales en Supabase (fotos, umbrales, FAQ); el QA usa mocks / datos seed cuando no hay CMS.
+- Copy fino y fotos finales si el cliente ajusta textos o reemplaza assets tras el diseño aprobado.
+- ID de GA4 (`VITE_GA_MEASUREMENT_ID`) en el entorno de producción para que el consentimiento active analítica real.

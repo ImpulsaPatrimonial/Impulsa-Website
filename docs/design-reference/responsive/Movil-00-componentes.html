@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Responsive · Componentes (390)</title>
+<script src="../support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -47,6 +48,119 @@ a{color:#005E9D;text-decoration:none}
 .fl{color:#B9C6D6}
 .fh{color:#fff;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .no-notes .an,.no-notes .fold{display:none}
+
+/* ===== Interacciones v2 (botones, enlaces, nav, tarjetas, entrada) ===== */
+.wf{--ease-ui:cubic-bezier(.22,1,.36,1);--ease-line:cubic-bezier(.65,0,.35,1);--ease-rv:cubic-bezier(.25,0,.25,1)}
+/* Botón principal: texto que rueda + flecha diagonal que sale y entra; el relleno se vuelve transparente */
+.ix{position:relative;overflow:hidden;cursor:pointer;transition:background-color .45s var(--ease-ui),color .45s var(--ease-ui),border-color .45s var(--ease-ui)}
+.ix .bt{display:block;position:relative;overflow:hidden;height:20px;line-height:20px}
+.ix .bt>span{display:block;text-shadow:0 20px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.ix .ba{position:relative;display:block;flex:none;width:14px;height:14px;overflow:hidden}
+.ix .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.ix .ba svg+svg{transform:translate(-120%,120%)}
+.ix:hover .bt>span,.ix:focus-visible .bt>span{transform:translateY(-20px)}
+.ix:hover .ba svg:first-child,.ix:focus-visible .ba svg:first-child{transform:translate(120%,-120%)}
+.ix:hover .ba svg+svg,.ix:focus-visible .ba svg+svg{transform:none}
+.btn.ix{background:#16325B;color:#fff;border-color:#16325B}
+.btn.ix:hover,.btn.ix:focus-visible{background:transparent;color:#16325B;border-color:#16325B}
+.btnw.ix{background:#fff;color:#16325B;border-color:#fff}
+.btnw.ix:hover,.btnw.ix:focus-visible{background:transparent;color:#fff;border-color:#fff}
+/* Botón secundario: contorno; en hover solo se rellena (sin flecha) */
+.ix2{transition:background-color .35s var(--ease-ui),color .35s var(--ease-ui),border-color .35s var(--ease-ui)}
+.btn2.ix2:hover,.btn2.ix2:focus-visible{background:#16325B;color:#fff;border-color:#16325B}
+.btno.ix2:hover,.btno.ix2:focus-visible{background:#fff;color:#16325B;border-color:#fff}
+/* Enlace de sección: flecha recta + subrayado que se retira hacia la derecha */
+.lnku{position:relative;display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:10px;padding-bottom:8px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none;transition:color .3s var(--ease-ui)}
+.lnku::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left center;transition:transform .5s var(--ease-line)}
+.lnku svg{flex:none;transition:transform .35s var(--ease-ui)}
+.lnku:hover,.lnku:focus-visible{color:#16325B}
+.lnku:hover::after,.lnku:focus-visible::after{transform-origin:right center;transform:scaleX(0)}
+.lnku:hover svg,.lnku:focus-visible svg{transform:translateX(4px)}
+.lnku.dn:hover svg,.lnku.dn:focus-visible svg{transform:translateY(3px)}
+.lnku.lt{color:#fff}.lnku.lt:hover,.lnku.lt:focus-visible{color:#8FB8E0}
+/* Enlace de tarjeta: sin subrayado; texto que rueda + flecha recta que sale y entra (también al pasar por la tarjeta) */
+.lnkc{display:inline-flex;align-items:center;gap:10px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none}
+.lnkc.lt{color:#fff}
+.lnkc .bt{display:block;position:relative;overflow:hidden;height:22px;line-height:22px}
+.lnkc .bt>span{display:block;text-shadow:0 22px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.lnkc .ba{position:relative;display:block;flex:none;width:16px;height:16px;overflow:hidden}
+.lnkc .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.lnkc .ba svg+svg{transform:translateX(-120%)}
+.lnkc:hover .bt>span,.lnkc:focus-visible .bt>span,.ixcard:hover .lnkc .bt>span{transform:translateY(-22px)}
+.lnkc:hover .ba svg:first-child,.lnkc:focus-visible .ba svg:first-child,.ixcard:hover .lnkc .ba svg:first-child{transform:translateX(120%)}
+.lnkc:hover .ba svg+svg,.lnkc:focus-visible .ba svg+svg,.ixcard:hover .lnkc .ba svg+svg{transform:none}
+/* Navegación: la línea del estado activo crece de izquierda a derecha en hover */
+.navl,.navd{position:relative}
+.navl::after,.navd::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .45s var(--ease-line)}
+.navl:hover::after,.navd:hover::after,.navl:focus-visible::after,.navd:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+/* Animaciones de entrada (al cargar y al hacer scroll) */
+.rv{opacity:0;transform:translate3d(0,var(--ry,40px),0);transition:opacity .9s var(--ease-rv) var(--rd,0ms),transform .9s var(--ease-rv) var(--rd,0ms)}
+.rv.rv-card{--ry:64px}
+.rv.rv-hero{transition-duration:1s}
+.rv.rv-nav{--ry:-24px;transition-duration:.8s}
+.rv.in{opacity:1;transform:none}
+.rv-bg{opacity:0;transform:scale(1.12);transition:opacity 1.4s cubic-bezier(.25,.1,.25,1),transform 2s cubic-bezier(.25,.1,.25,1)}
+.rv-bg.in{opacity:1;transform:none}
+@media (max-width:767px){.rv{--ry:24px;transition-duration:.7s}.rv.rv-card{--ry:40px}.rv.rv-hero{transition-duration:.8s}}
+@media (prefers-reduced-motion:reduce){.rv,.rv-bg{opacity:1!important;transform:none!important;transition:none!important}.ix .bt>span,.ix .ba svg,.lnkc .bt>span,.lnkc .ba svg,.lnku svg,.lnku::after,.navl::after,.navd::after{transition:none!important}}
+
+
+/* Blog en Inicio (estilo News & Insights) */
+.bgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px}
+.bfeat{position:relative;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none;color:#fff;background:#16325B}
+.bfeat img,.bhi img,.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-ui)}
+.bfeat:hover img,.bh:hover .bhi img,.vth:hover img,.vit:hover .vth img{transform:scale(1.04)}
+.bfo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.05) 20%,rgba(12,28,52,.55) 55%,rgba(12,28,52,.94) 100%)}
+.bfc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:40px}
+.bft{font-family:'Source Serif 4',Georgia,serif;font-size:32px;line-height:1.2;color:#fff;max-width:540px}
+.bmeta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:#5B6873}
+.bmeta b{font-weight:600;color:#16325B}
+.bmeta i{width:1px;height:12px;background:currentColor;opacity:.45;display:block}
+.bmeta.lt{color:rgba(255,255,255,.8)}.bmeta.lt b{color:#fff}
+.bside{display:flex;flex-direction:column;gap:32px}
+.bh{flex:1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;text-decoration:none;color:#3A4552}
+.bhi{position:relative;min-height:254px;overflow:hidden;display:block;background:#16325B}
+.bhc{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.bht{font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.25;color:#16325B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bhx{font-size:15px;line-height:1.65;color:#5B6873;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Video (miniatura ligera: el reproductor de YouTube se carga al hacer clic) */
+.vth{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0E2342;text-decoration:none}
+.vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,0) 50%,rgba(12,28,52,.55) 100%)}
+.vpl{position:absolute;left:50%;top:50%;z-index:1;width:72px;height:72px;margin:-36px 0 0 -36px;display:flex;align-items:center;justify-content:center;background:#fff;color:#16325B;transition:transform .4s var(--ease-ui),background-color .4s var(--ease-ui),color .4s var(--ease-ui)}
+.vth:hover .vpl,.vit:hover .vpl{transform:scale(1.08);background:#16325B;color:#fff}
+.vpl.sm{width:52px;height:52px;margin:-26px 0 0 -26px}
+.vdu{position:absolute;right:14px;bottom:12px;z-index:1;padding:3px 8px;background:rgba(12,28,52,.85);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.vit{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center;text-decoration:none;color:#C9D6E4}
+.vtt{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#fff}
+
+
+.mrow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;text-decoration:none;color:#3A4552;align-items:start}
+.mrow .bhi{min-height:0;aspect-ratio:1/1}
+.mrow .bht{font-size:18px;line-height:1.3}
+.bfeat.m{min-height:440px}.bfeat.m .bfc{padding:24px}.bfeat.m .bft{font-size:24px}
+.vit.m{grid-template-columns:140px minmax(0,1fr);gap:16px}.vit.m .vtt{font-size:17px}
+.vpl.xs{width:40px;height:40px;margin:-20px 0 0 -20px}.vpl.xs svg{width:16px;height:16px}
+.lnku,.lnkc{align-self:flex-start}
+
+
+/* CTA de cierre oscuro con patrón de columnas */
+.colx{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
+.colx::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(var(--cw,80px) * 14);transform:translateX(-50%);background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.065) var(--cw,80px))}
+.ctad{position:relative;overflow:hidden;background:#0E2342;color:#C9D6E4}
+.ctad>*:not(.colx){position:relative;z-index:1}
+.ctad .eb{color:#8FB8E0}.ctad h2{color:#fff}.ctad p{color:#C9D6E4}
+
+
+/* Menú móvil · Servicios con + / − animado */
+.mtog{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;padding:0;background:none;border:0;cursor:pointer;text-align:left}
+.pm{position:relative;width:18px;height:18px;flex:none}
+.pm i{position:absolute;left:0;top:50%;width:18px;height:1.5px;margin-top:-.75px;background:#fff;transition:transform .3s var(--ease-ui),opacity .3s var(--ease-ui)}
+.pm i+i{transform:rotate(90deg)}
+.svc-open .pm i+i{transform:rotate(180deg);opacity:0}
+.msub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease-ui)}
+.msub>div{min-height:0;overflow:hidden}
+.svc-open .msub{grid-template-rows:1fr}
+@media (prefers-reduced-motion:reduce){.pm i,.msub{transition:none}}
 </style>
 </helmet>
 <div class="wf " style="width:390px">
@@ -61,18 +175,20 @@ a{color:#005E9D;text-decoration:none}
 <section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Menú móvil abierto</span><div style="position:relative;height:844px;background:#16325B;color:#D5DEE9" class="col">
 <div class="row w" style="height:64px;justify-content:space-between"><img src="../../../src/assets/brand/logo-horizontal-blanco.png" alt="" style="height:32px;width:auto"><span class="ham" style="font-size:22px;color:#fff;gap:0">×</span></div>
 <div class="w col" style="padding-top:16px;flex:1">
-<span class="an" style="margin-bottom:10px">Panel a pantalla completa · links serif 26 · filas ≥ 60 px · bloquea scroll del body</span>
+<span class="an" style="margin-bottom:10px">Panel a pantalla completa · links serif 26 · filas ≥ 60 px · bloquea scroll del body · Servicios: toque para abrir/cerrar (+ → −, 300 ms) · abajo: Contactar + iconos de redes y correo centrados</span>
 <div class="row" style="justify-content:space-between;min-height:60px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#fff">Inicio</span></div><div class="row" style="justify-content:space-between;min-height:60px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#fff">Quiénes somos</span></div>
-<div class="col" style="border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:14px"><div class="row" style="justify-content:space-between;min-height:60px"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#fff">Servicios</span><span style="color:#fff;font-size:20px">−</span></div><div class="col" style="gap:4px"><span style="padding:10px 0 10px 14px;border-left:2px solid #8FB8E0;color:#D5DEE9;font-size:15px">Prevención de Lavado de Dinero</span><span style="padding:10px 0 10px 14px;border-left:2px solid #8FB8E0;color:#D5DEE9;font-size:15px">Precios de Transferencia</span><span style="padding:10px 0 10px 14px;border-left:2px solid rgba(255,255,255,.2);color:#D5DEE9;font-size:15px">Legal Corporativo</span><span style="padding:10px 0 10px 14px;border-left:2px solid rgba(255,255,255,.2);color:#D5DEE9;font-size:15px">Soluciones complementarias</span><span class="lnk" style="color:#8FB8E0;margin-top:8px;padding-left:16px">Ver todos los servicios →</span></div></div>
+<div class="col " style="border-bottom:1px solid rgba(255,255,255,.14)"><button type="button" class="mtog" onClick="" aria-expanded=""><span style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#fff">Servicios</span><span class="pm" aria-hidden="true"><i></i><i></i></span></button><div class="msub"><div><div class="col" style="gap:4px;padding-bottom:14px"><span style="padding:10px 0 10px 14px;border-left:2px solid #8FB8E0;color:#D5DEE9;font-size:15px">Prevención de Lavado de Dinero</span><span style="padding:10px 0 10px 14px;border-left:2px solid #8FB8E0;color:#D5DEE9;font-size:15px">Precios de Transferencia</span><span style="padding:10px 0 10px 14px;border-left:2px solid #8FB8E0;color:#D5DEE9;font-size:15px">Legal Corporativo</span><span class="lnk" style="color:#8FB8E0;margin-top:8px;padding-left:16px">Ver todos los servicios →</span></div></div></div></div>
 <div class="row" style="min-height:60px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#fff">Actividades vulnerables</span></div><div class="row" style="min-height:60px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#fff">Blog</span></div>
-<div class="col" style="gap:10px;margin-top:auto;padding-bottom:28px"><a class="btnw">Contactar <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a><a class="btno">WhatsApp</a><span style="font-size:13px;margin-top:6px">+52 33 3907 9868 · contacto@impulsapatrimonial.com</span></div>
+<div class="col" style="gap:20px;margin-top:auto;padding-bottom:28px"><a class="btnw ix"><span class="bt"><span>Contactar</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><div class="row" style="gap:12px;justify-content:center"><a aria-label="Instagram" style="width:48px;height:48px;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a aria-label="LinkedIn" style="width:48px;height:48px;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 10.5V17M8 7.5h.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3s2.5 1 2.5 3V17"/></svg></a><a aria-label="WhatsApp" style="width:48px;height:48px;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.8 1.7 3.4 3.5 4l1.2-1.2 2 1-.4 1.6c-3.6.3-7.2-3.1-7.1-6.6L9.8 8l1 2z"/></svg></a><a aria-label="Correo" style="width:48px;height:48px;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14"/><path d="M3 6l9 7 9-7"/></svg></a></div></div>
 </div></div></div></section>
 <section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Botón flotante de WhatsApp</span><span class="an">56 × 56 navy · right 20 · bottom 20 + safe-area · oculto en /contacto, mientras el banner de cookies está visible y en Inicio mientras el hero está en pantalla</span><div style="position:relative;height:96px;background:#F1F5F9"><div class="fab" style="top:20px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path><path d="M9 9.5c.3 1.8 1.7 3.4 3.5 4l1.2-1.2 2 1-.4 1.6c-3.6.3-7.2-3.1-7.1-6.6L9.8 8l1 2z"></path></svg></div></div></div></section>
+<section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Botones y enlaces</span><span class="an">Principal con flecha diagonal ↗ · secundario de contorno sin flecha · enlace de sección con subrayado · enlace de tarjeta sin línea · en táctil no hay hover</span><div class="col" style="gap:14px"><a class="btn ix"><span class="bt"><span>Ver todos los servicios</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="btn2 ix2">Escribir por WhatsApp</a><a class="lnku">Conozca la firma<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a><span class="lnkc"><span class="bt"><span>Conocer el servicio</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></div></section>
+<section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Animación de entrada</span><span class="an">Al cargar: hero y navbar aparecen con desplazamiento (24 px, 0.8 s) · al hacer scroll: bloques 24 px, tarjetas 40 px, 0.7 s, escalonado 80 ms, una vez</span><div style="height:8px"></div></div></section>
 <section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Banner de cookies</span><div style="position:relative;height:330px;background:#E9EEF3;overflow:hidden">
 <div class="col" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #16325B;box-shadow:0 -10px 30px rgba(12,28,52,.12);padding:20px 20px 34px;gap:14px">
 <span class="an">Hoja inferior · padding-bottom 20 + safe-area-inset-bottom (34)</span>
 <p style="font-size:13px;line-height:1.6">Usamos cookies propias y de terceros (Google Analytics) para medir el uso del sitio y mejorar su experiencia. Consulte nuestra <a>Política de cookies</a>.</p>
-<a class="btn">Aceptar</a><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn2">Rechazar</a><a class="btn2">Configurar</a></div></div></div></div></section>
+<a class="btn ix"><span class="bt"><span>Aceptar</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn2 ix2">Rechazar</a><a class="btn2 ix2">Configurar</a></div></div></div></div></section>
 <section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Índice de secciones (Actividad y Artículo)</span><div class="col" style="gap:10px"><span class="an">Índice en chips · sticky bajo el navbar con scroll (top 60) · fondo blanco 96 % + blur · marca la sección visible · se desliza solo al chip activo</span>
 <div class="row" style="gap:8px;overflow:hidden;padding:10px 20px;margin:0 -20px;background:rgba(255,255,255,.96);border-bottom:1px solid #DDE4EC"><span class="chip">Descripción</span><span class="chip on">Obligaciones</span><span class="chip">Umbrales</span><span class="chip">Plazos</span><span class="chip">Sanciones</span><span class="chip">FAQ</span></div></div></div></section>
 <section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Tabla de umbrales → tarjetas</span><span class="an">< 768: una tarjeta por supuesto · ≥ 768: tabla</span><div class="col" style="background:#F1F5F9;padding:18px;gap:10px"><strong style="color:#16325B;font-size:15px">[Supuesto 1]</strong>
@@ -81,15 +197,66 @@ a{color:#005E9D;text-decoration:none}
 <div class="row" style="justify-content:space-between;font-size:14px;border-top:1px solid #DDE4EC;padding-top:10px"><span>Umbral de identificación</span><b style="color:#16325B">[UMA]</b></div>
 <div class="row" style="justify-content:space-between;font-size:14px"><span>Umbral de aviso</span><b style="color:#16325B">[UMA]</b></div></div></div></section>
 <section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Paginación compacta</span><div class="row" style="justify-content:space-between;gap:8px"><span class="btn2" style="padding:0 12px;font-size:13px;white-space:nowrap;opacity:.4">← Anterior</span><span style="font-size:13px;color:#16325B;white-space:nowrap">Página 1 de 3</span><span class="btn2" style="padding:0 12px;font-size:13px;white-space:nowrap">Siguiente →</span></div></div></section>
-<section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Grupo de botones</span><span class="an">< 640: apilados 100 % · gap 10 · ≥ 640: en fila</span><div class="col" style="gap:10px"><a class="btn">Solicitar asesoría</a><a class="btn2">Escribir por WhatsApp</a></div></div></section>
+<section class="w" style="padding-top:40px;padding-bottom:40px;border-top:1px solid #DDE4EC"><div class="col" style="gap:16px"><span class="lbl">Grupo de botones</span><span class="an">< 640: apilados 100 % · gap 10 · ≥ 640: en fila</span><div class="col" style="gap:10px"><a class="btn ix"><span class="bt"><span>Solicitar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="btn2 ix2">Escribir por WhatsApp</a></div></div></section>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"anotaciones":{"editor":"boolean","default":true},"$preview":{"width":390,"height":3000}}'>
 class Component extends DCLogic {
+_ixInit() {
+try {
+const root = document.querySelector('.wf');
+if (!root || root.__ix) return;
+root.__ix = true;
+let reduce = false;
+try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+root.querySelectorAll('.lnkc').forEach((l) => { const c = l.closest('a[href]:not(.lnkc), .cx, [data-card]') || l.parentElement; if (c && c !== root) c.classList.add('ixcard'); });
+if (reduce) return;
+const SKIP = '.met,.mq,.meth,.tag,.hcap,.phc,.an,.ana,.fold,.fab,script,style';
+const kids = (box) => { const out = []; for (const c of box.children) { if (c.matches(SKIP)) continue; if (c.tagName.indexOf('SC-') === 0 || c.querySelector(':scope > .met, :scope > .mq')) { kids(c).forEach((k) => out.push(k)); continue; } out.push(c); } return out; };
+const gridLike = (el) => { const cs = getComputedStyle(el); const k = kids(el); return k.length >= 2 && (cs.display.indexOf('grid') > -1 || (cs.display.indexOf('flex') > -1 && cs.flexWrap === 'wrap' && cs.flexDirection.indexOf('row') === 0)); };
+const items = [];
+const mark = (el, type, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); if (type) el.classList.add(type); el.style.setProperty('--rd', Math.min(i, 6) * 80 + 'ms'); items.push(el); };
+const hdr = root.querySelector('header');
+if (hdr) hdr.classList.add('rv', 'rv-nav');
+const secs = [...root.querySelectorAll('section, footer')].filter((s) => !s.parentElement.closest('section, footer'));
+secs.forEach((sec, si) => {
+const wrap = sec.querySelector(':scope > .wrap') || sec;
+if (si === 0) {
+sec.querySelectorAll(':scope > img, :scope > video').forEach((m) => m.classList.add('rv-bg'));
+const parts = [];
+kids(wrap).forEach((c) => { if (c.tagName === 'HEADER' || c.tagName === 'IMG' || c.tagName === 'VIDEO' || (c.style && c.style.position === 'absolute')) return; const k = kids(c); if (c.tagName === 'DIV' && k.length > 1) k.forEach((x) => parts.push(x)); else parts.push(c); });
+parts.forEach((p, i) => mark(p, 'rv-hero', i + 2));
+return;
+}
+let n = 0;
+let list = kids(wrap);
+if (list.length === 1 && list[0].tagName === 'DIV') list = kids(list[0]);
+list.forEach((c) => { if (gridLike(c)) kids(c).forEach((k, j) => mark(k, 'rv-card', j)); else mark(c, '', n++); });
+});
+const show = (el) => { el.classList.add('in'); const done = (e) => { if (e.target !== el || e.propertyName !== 'transform') return; el.classList.remove('rv', 'rv-card', 'rv-hero', 'rv-nav', 'in'); el.style.removeProperty('--rd'); el.removeEventListener('transitionend', done); }; el.addEventListener('transitionend', done); };
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px 64px 0px', threshold: 0 }) : null;
+this._ixIO = io;
+const tail = () => { const d = document.documentElement; if (window.innerHeight + window.scrollY >= d.scrollHeight - 4) { root.querySelectorAll('.rv:not(.in)').forEach((el) => show(el)); window.removeEventListener('scroll', tail); } };
+window.addEventListener('scroll', tail, { passive: true });
+requestAnimationFrame(() => requestAnimationFrame(() => {
+root.querySelectorAll('.rv-bg').forEach((m) => m.classList.add('in'));
+if (hdr) show(hdr);
+items.forEach((el) => { if (!io || el.classList.contains('rv-hero')) show(el); else io.observe(el); });
+}));
+} catch (e) {}
+}
+constructor(props) {
+super(props);
+this.state = { svc: true };
+}
+componentDidMount() {
+this._ixInit();
+}
 renderVals() {
 const show = this.props.anotaciones ?? true;
-return { notesClass: show ? '' : 'no-notes' };
+const open = this.state.svc;
+return { notesClass: show ? '' : 'no-notes', svcCls: open ? 'svc-open' : '', svcExp: open ? 'true' : 'false', toggleSvc: () => this.setState({ svc: !open }) };
 }
 }
 </script>

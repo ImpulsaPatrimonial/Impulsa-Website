@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Responsive · Artículo (390)</title>
+<script src="../support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -47,6 +48,108 @@ a{color:#005E9D;text-decoration:none}
 .fl{color:#B9C6D6}
 .fh{color:#fff;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .no-notes .an,.no-notes .fold{display:none}
+
+/* ===== Interacciones v2 (botones, enlaces, nav, tarjetas, entrada) ===== */
+.wf{--ease-ui:cubic-bezier(.22,1,.36,1);--ease-line:cubic-bezier(.65,0,.35,1);--ease-rv:cubic-bezier(.25,0,.25,1)}
+/* Botón principal: texto que rueda + flecha diagonal que sale y entra; el relleno se vuelve transparente */
+.ix{position:relative;overflow:hidden;cursor:pointer;transition:background-color .45s var(--ease-ui),color .45s var(--ease-ui),border-color .45s var(--ease-ui)}
+.ix .bt{display:block;position:relative;overflow:hidden;height:20px;line-height:20px}
+.ix .bt>span{display:block;text-shadow:0 20px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.ix .ba{position:relative;display:block;flex:none;width:14px;height:14px;overflow:hidden}
+.ix .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.ix .ba svg+svg{transform:translate(-120%,120%)}
+.ix:hover .bt>span,.ix:focus-visible .bt>span{transform:translateY(-20px)}
+.ix:hover .ba svg:first-child,.ix:focus-visible .ba svg:first-child{transform:translate(120%,-120%)}
+.ix:hover .ba svg+svg,.ix:focus-visible .ba svg+svg{transform:none}
+.btn.ix{background:#16325B;color:#fff;border-color:#16325B}
+.btn.ix:hover,.btn.ix:focus-visible{background:transparent;color:#16325B;border-color:#16325B}
+.btnw.ix{background:#fff;color:#16325B;border-color:#fff}
+.btnw.ix:hover,.btnw.ix:focus-visible{background:transparent;color:#fff;border-color:#fff}
+/* Botón secundario: contorno; en hover solo se rellena (sin flecha) */
+.ix2{transition:background-color .35s var(--ease-ui),color .35s var(--ease-ui),border-color .35s var(--ease-ui)}
+.btn2.ix2:hover,.btn2.ix2:focus-visible{background:#16325B;color:#fff;border-color:#16325B}
+.btno.ix2:hover,.btno.ix2:focus-visible{background:#fff;color:#16325B;border-color:#fff}
+/* Enlace de sección: flecha recta + subrayado que se retira hacia la derecha */
+.lnku{position:relative;display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:10px;padding-bottom:8px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none;transition:color .3s var(--ease-ui)}
+.lnku::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left center;transition:transform .5s var(--ease-line)}
+.lnku svg{flex:none;transition:transform .35s var(--ease-ui)}
+.lnku:hover,.lnku:focus-visible{color:#16325B}
+.lnku:hover::after,.lnku:focus-visible::after{transform-origin:right center;transform:scaleX(0)}
+.lnku:hover svg,.lnku:focus-visible svg{transform:translateX(4px)}
+.lnku.dn:hover svg,.lnku.dn:focus-visible svg{transform:translateY(3px)}
+.lnku.lt{color:#fff}.lnku.lt:hover,.lnku.lt:focus-visible{color:#8FB8E0}
+/* Enlace de tarjeta: sin subrayado; texto que rueda + flecha recta que sale y entra (también al pasar por la tarjeta) */
+.lnkc{display:inline-flex;align-items:center;gap:10px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none}
+.lnkc.lt{color:#fff}
+.lnkc .bt{display:block;position:relative;overflow:hidden;height:22px;line-height:22px}
+.lnkc .bt>span{display:block;text-shadow:0 22px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.lnkc .ba{position:relative;display:block;flex:none;width:16px;height:16px;overflow:hidden}
+.lnkc .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.lnkc .ba svg+svg{transform:translateX(-120%)}
+.lnkc:hover .bt>span,.lnkc:focus-visible .bt>span,.ixcard:hover .lnkc .bt>span{transform:translateY(-22px)}
+.lnkc:hover .ba svg:first-child,.lnkc:focus-visible .ba svg:first-child,.ixcard:hover .lnkc .ba svg:first-child{transform:translateX(120%)}
+.lnkc:hover .ba svg+svg,.lnkc:focus-visible .ba svg+svg,.ixcard:hover .lnkc .ba svg+svg{transform:none}
+/* Navegación: la línea del estado activo crece de izquierda a derecha en hover */
+.navl,.navd{position:relative}
+.navl::after,.navd::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .45s var(--ease-line)}
+.navl:hover::after,.navd:hover::after,.navl:focus-visible::after,.navd:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+/* Animaciones de entrada (al cargar y al hacer scroll) */
+.rv{opacity:0;transform:translate3d(0,var(--ry,40px),0);transition:opacity .9s var(--ease-rv) var(--rd,0ms),transform .9s var(--ease-rv) var(--rd,0ms)}
+.rv.rv-card{--ry:64px}
+.rv.rv-hero{transition-duration:1s}
+.rv.rv-nav{--ry:-24px;transition-duration:.8s}
+.rv.in{opacity:1;transform:none}
+.rv-bg{opacity:0;transform:scale(1.12);transition:opacity 1.4s cubic-bezier(.25,.1,.25,1),transform 2s cubic-bezier(.25,.1,.25,1)}
+.rv-bg.in{opacity:1;transform:none}
+@media (max-width:767px){.rv{--ry:24px;transition-duration:.7s}.rv.rv-card{--ry:40px}.rv.rv-hero{transition-duration:.8s}}
+@media (prefers-reduced-motion:reduce){.rv,.rv-bg{opacity:1!important;transform:none!important;transition:none!important}.ix .bt>span,.ix .ba svg,.lnkc .bt>span,.lnkc .ba svg,.lnku svg,.lnku::after,.navl::after,.navd::after{transition:none!important}}
+
+
+/* Blog en Inicio (estilo News & Insights) */
+.bgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px}
+.bfeat{position:relative;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none;color:#fff;background:#16325B}
+.bfeat img,.bhi img,.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-ui)}
+.bfeat:hover img,.bh:hover .bhi img,.vth:hover img,.vit:hover .vth img{transform:scale(1.04)}
+.bfo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.05) 20%,rgba(12,28,52,.55) 55%,rgba(12,28,52,.94) 100%)}
+.bfc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:40px}
+.bft{font-family:'Source Serif 4',Georgia,serif;font-size:32px;line-height:1.2;color:#fff;max-width:540px}
+.bmeta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:#5B6873}
+.bmeta b{font-weight:600;color:#16325B}
+.bmeta i{width:1px;height:12px;background:currentColor;opacity:.45;display:block}
+.bmeta.lt{color:rgba(255,255,255,.8)}.bmeta.lt b{color:#fff}
+.bside{display:flex;flex-direction:column;gap:32px}
+.bh{flex:1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;text-decoration:none;color:#3A4552}
+.bhi{position:relative;min-height:254px;overflow:hidden;display:block;background:#16325B}
+.bhc{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.bht{font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.25;color:#16325B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bhx{font-size:15px;line-height:1.65;color:#5B6873;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Video (miniatura ligera: el reproductor de YouTube se carga al hacer clic) */
+.vth{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0E2342;text-decoration:none}
+.vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,0) 50%,rgba(12,28,52,.55) 100%)}
+.vpl{position:absolute;left:50%;top:50%;z-index:1;width:72px;height:72px;margin:-36px 0 0 -36px;display:flex;align-items:center;justify-content:center;background:#fff;color:#16325B;transition:transform .4s var(--ease-ui),background-color .4s var(--ease-ui),color .4s var(--ease-ui)}
+.vth:hover .vpl,.vit:hover .vpl{transform:scale(1.08);background:#16325B;color:#fff}
+.vpl.sm{width:52px;height:52px;margin:-26px 0 0 -26px}
+.vdu{position:absolute;right:14px;bottom:12px;z-index:1;padding:3px 8px;background:rgba(12,28,52,.85);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.vit{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center;text-decoration:none;color:#C9D6E4}
+.vtt{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#fff}
+
+
+.mrow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;text-decoration:none;color:#3A4552;align-items:start}
+.mrow .bhi{min-height:0;aspect-ratio:1/1}
+.mrow .bht{font-size:18px;line-height:1.3}
+.bfeat.m{min-height:440px}.bfeat.m .bfc{padding:24px}.bfeat.m .bft{font-size:24px}
+.vit.m{grid-template-columns:140px minmax(0,1fr);gap:16px}.vit.m .vtt{font-size:17px}
+.vpl.xs{width:40px;height:40px;margin:-20px 0 0 -20px}.vpl.xs svg{width:16px;height:16px}
+.lnku,.lnkc{align-self:flex-start}
+
+
+/* CTA de cierre oscuro con patrón de columnas */
+.colx{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
+.colx::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(var(--cw,80px) * 14);transform:translateX(-50%);background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.065) var(--cw,80px))}
+.ctad{position:relative;overflow:hidden;background:#0E2342;color:#C9D6E4}
+.ctad>*:not(.colx){position:relative;z-index:1}
+.ctad .eb{color:#8FB8E0}.ctad h2{color:#fff}.ctad p{color:#C9D6E4}
+
 </style>
 </helmet>
 <div class="wf " style="width:390px">
@@ -66,25 +169,26 @@ a{color:#005E9D;text-decoration:none}
 <span class="an" style="margin:20px 0 4px">Prosa · H2 26/1.2 mt 48 mb 16 · p 16/1.8 mb 20 · listas gap 10</span>
 <h2 style="font-size:26px;line-height:1.2;margin:28px 0 16px">Qué cambió con la reforma de 2025</h2>
 <p style="font-size:16px;line-height:1.8;margin-bottom:20px">La reforma a la Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita, publicada el 16 de julio de 2025, profundiza cinco frentes.</p>
-<div class="col" style="border:1px solid #DDE4EC;border-left:2px solid #005E9D;padding:22px;gap:14px;margin:16px 0 8px"><span class="lbl">Prevención de Lavado de Dinero</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.35;color:#16325B">¿Necesita un diagnóstico de sus obligaciones?</span><a class="btn">Conocer el servicio</a></div>
+<div class="col" style="border:1px solid #DDE4EC;border-left:2px solid #005E9D;padding:22px;gap:14px;margin:16px 0 8px"><span class="lbl">Prevención de Lavado de Dinero</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.35;color:#16325B">¿Necesita un diagnóstico de sus obligaciones?</span><a class="btn ix"><span class="bt"><span>Conocer el servicio</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div>
 <h2 style="font-size:26px;line-height:1.2;margin:48px 0 16px">Un calendario gradual</h2>
 <ul style="margin:0 0 24px;padding-left:20px;display:grid;gap:10px;list-style:square;font-size:16px;line-height:1.7"><li><b style="color:#16325B">30 de noviembre de 2026:</b> entrada en vigor general.</li><li><b style="color:#16325B">1 de marzo de 2027:</b> enfoque basado en riesgo.</li></ul>
 <blockquote style="margin:16px 0 24px;padding:4px 0 4px 20px;border-left:2px solid #16325B;font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:20px;line-height:1.5;color:#16325B">Cada proyecto debe distinguir las medidas que ya son obligatorias.</blockquote>
 <div style="background:#F1F5F9;padding:16px 18px;font-size:13px;margin-top:24px">Este contenido es informativo y no sustituye una asesoría particular.</div>
 <div class="row" style="flex-wrap:wrap;gap:8px;border-top:1px solid #DDE4EC;padding-top:20px;margin-top:32px"><span class="lbl" style="margin-right:6px">Etiquetas</span><span style="padding:6px 10px;background:#F1F5F9;font-size:12px;color:#16325B">#reforma2025</span><span style="padding:6px 10px;background:#F1F5F9;font-size:12px;color:#16325B">#avisos</span></div>
 <div class="row" style="gap:14px;align-items:flex-start;border:1px solid #DDE4EC;padding:20px;margin-top:32px"><span class="ph" style="width:56px;height:56px;border-radius:50%;flex-shrink:0"></span><div class="col" style="gap:4px"><b style="font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:18px;color:#16325B">[Nombre del autor]</b><span style="font-size:13px;color:#5B6873">[Cargo · área]</span><span style="font-size:14px">[Bio breve.]</span></div></div>
-</div></section><section class="w" style="background:#fff;padding-top:72px;padding-bottom:72px;position:relative"><div class="col" style="gap:0"><div class="col" style="gap:14px;margin-bottom:32px"><span class="eb">Sigue leyendo</span><h2 style="font-size:30px;line-height:1.2">Artículos relacionados</h2><a class="lnk">Ver todos los artículos <span aria-hidden="true">→</span></a></div><span class="an" style="margin-bottom:12px">Carrusel deslizable · scroll-snap · tarjeta 85 % (298 px) · gap 16</span><div class="row" style="gap:16px;align-items:flex-start;overflow:hidden;margin-right:-20px"><div class="col" style="flex:0 0 298px;gap:10px"><span class="ph" style="height:190px;display:block"></span><span class="lbl">Prevención de Lavado de Dinero</span>
-<span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#16325B">Autorregularización espontánea</span><span style="font-size:12px;color:#5B6873">[Autor] · [Fecha] · 6 min de lectura</span></div><div class="col" style="flex:0 0 298px;gap:10px"><span class="ph" style="height:190px;display:block"></span><span class="lbl">Actividades vulnerables</span>
-<span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#16325B">Activos virtuales: nuevas obligaciones</span><span style="font-size:12px;color:#5B6873">[Autor] · [Fecha] · 5 min de lectura</span></div></div>
-<div class="row" style="gap:6px;margin-top:20px"><span style="width:28px;height:2px;background:#16325B"></span><span style="width:28px;height:2px;background:#DDE4EC"></span><span style="width:28px;height:2px;background:#DDE4EC"></span></div></div></section><section class="w" style="background:#F1F5F9;padding-top:72px;padding-bottom:72px">
-<div class="col" style="gap:18px;align-items:center;text-align:center"><span class="an">CTA · padding 72 · botones apilados 100 %</span>
+</div></section><section class="w" style="background:#fff;padding-top:72px;padding-bottom:72px;position:relative"><div class="col" style="gap:0"><div class="col" style="gap:14px;margin-bottom:32px"><span class="eb">Sigue leyendo</span><h2 style="font-size:30px;line-height:1.2">Artículos relacionados</h2><a class="btn ix" style="align-self:flex-start;margin-top:6px"><span class="bt"><span>Ver todos los artículos</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div><span class="an" style="margin-bottom:12px">Carrusel deslizable · scroll-snap · tarjeta 85 % (298 px) · gap 16</span><div class="row" style="gap:16px;align-items:flex-start;overflow:hidden;margin-right:-20px"><div class="col" style="flex:0 0 298px;gap:10px"><span class="ph" style="height:190px;display:block"></span><span class="lbl">Prevención de Lavado de Dinero</span>
+<span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#16325B">Autorregularización espontánea</span><span class="bmeta" style="font-size:12px"><b>Guía</b><i></i>[Fecha] · 6 min de lectura</span></div><div class="col" style="flex:0 0 298px;gap:10px"><span class="ph" style="height:190px;display:block"></span><span class="lbl">Actividades vulnerables</span>
+<span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#16325B">Activos virtuales: nuevas obligaciones</span><span class="bmeta" style="font-size:12px"><b>Noticia</b><i></i>[Fecha] · 5 min de lectura</span></div></div>
+<div class="row" style="gap:6px;margin-top:20px"><span style="width:28px;height:2px;background:#16325B"></span><span style="width:28px;height:2px;background:#DDE4EC"></span><span style="width:28px;height:2px;background:#DDE4EC"></span></div></div></section><section class="ctad w" style="padding-top:72px;padding-bottom:72px">
+<div class="colx" aria-hidden="true" style="--cw:56px"></div>
+<div class="col" style="gap:18px;align-items:center;text-align:center"><span class="an">CTA oscuro · #0E2342 + patrón de columnas (56 px × 14, máscara radial 30→70 %) · padding 72 · botones apilados 100 %</span>
 <span class="eb">Contacto</span><h2 style="font-size:30px;line-height:1.2">¿Este tema aplica a su empresa?</h2>
-<p style="font-size:16px;line-height:1.75;max-width:600px">Le ayudamos a revisar si estas obligaciones le aplican y qué debe hacer para cumplirlas a tiempo.</p><div class="col" style="gap:10px;width:100%"><a class="btn">Solicitar asesoría</a><a class="btn2">Escribir por WhatsApp</a></div></div></section><footer class="w" style="position:relative;background:linear-gradient(180deg,#16325B,#0E2342);color:#B9C6D6;font-size:14px;padding-top:64px;padding-bottom:32px">
+<p style="font-size:16px;line-height:1.75;max-width:600px">Le ayudamos a revisar si estas obligaciones le aplican y qué debe hacer para cumplirlas a tiempo.</p><div class="col" style="gap:10px;width:100%"><a class="btnw ix"><span class="bt"><span>Solicitar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="btno ix2">Escribir por WhatsApp</a></div></div></section><footer class="w" style="position:relative;background:#0E2342;color:#B9C6D6;font-size:14px;padding-top:64px;padding-bottom:32px">
 <span class="an" style="margin-bottom:20px">Footer · 1 columna · Sitio, Servicios, Contacto unificado y Síguenos · pie centrado</span>
 <div class="col" style="gap:22px;align-items:flex-start">
 <img src="../../../src/assets/brand/logo-horizontal-blanco.png" alt="Impulsa Patrimonial" style="height:44px;width:auto;display:block">
 <p style="font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.3;color:#fff">Impulsamos el crecimiento de las empresas con seguridad jurídica y patrimonial.</p>
-<a class="btno" style="width:100%">Agendar asesoría <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></div><div class="col" style="gap:40px;margin-top:48px"><div class="col" style="gap:10px"><span class="fh">Sitio</span><span class="fl">Inicio</span><span class="fl">Quiénes somos</span><span class="fl">Servicios</span><span class="fl">Actividades vulnerables</span><span class="fl">Blog</span><span class="fl">Contacto</span></div><div class="col" style="gap:10px"><span class="fh">Servicios</span><span class="fl">Prevención de Lavado de Dinero</span><span class="fl">Precios de Transferencia</span><span class="fl">Legal Corporativo</span><span class="fl">Complementarios</span></div><div class="col" style="gap:24px"><span class="an" style="margin-bottom:-12px">Contacto unificado (Oficinas + Contacto) · ícono 22 #8FB8E0 · etiqueta 13 · valor 16 blanco · gap 24</span><span class="fh">Contacto</span>
+<a class="btnw ix" style="width:100%"><span class="bt"><span>Agendar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div><div class="col" style="gap:40px;margin-top:48px"><div class="col" style="gap:10px"><span class="fh">Sitio</span><span class="fl">Inicio</span><span class="fl">Quiénes somos</span><span class="fl">Servicios</span><span class="fl">Actividades vulnerables</span><span class="fl">Blog</span><span class="fl">Contacto</span></div><div class="col" style="gap:10px"><span class="fh">Servicios</span><span class="fl">Prevención de Lavado de Dinero</span><span class="fl">Precios de Transferencia</span><span class="fl">Legal Corporativo</span><span class="fl">Complementarios</span></div><div class="col" style="gap:24px"><span class="an" style="margin-bottom:-12px">Contacto unificado (Oficinas + Contacto) · ícono 22 #8FB8E0 · etiqueta 13 · valor 16 blanco · gap 24</span><span class="fh">Contacto</span>
 <div style="display:grid;grid-template-columns:24px 1fr;gap:4px 14px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8FB8E0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span style="font-size:13px;color:#B9C6D6;letter-spacing:.02em">Ubicación</span>
 <span></span><div class="col" style="gap:4px;color:#fff;font-size:16px;font-weight:500;line-height:1.5"><span>Ciudad de México</span><span>Guadalajara</span><span>Morelia</span><span>Querétaro</span><span style="font-size:14px;font-weight:500;color:#8FB8E0;margin-top:4px">Atención en línea en todo México</span></div></div>
 <div style="display:grid;grid-template-columns:24px 1fr;gap:4px 14px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8FB8E0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span style="font-size:13px;color:#B9C6D6;letter-spacing:.02em">Número telefónico</span>
@@ -100,6 +204,52 @@ a{color:#005E9D;text-decoration:none}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"anotaciones":{"editor":"boolean","default":true},"$preview":{"width":390,"height":3000}}'>
 class Component extends DCLogic {
+_ixInit() {
+try {
+const root = document.querySelector('.wf');
+if (!root || root.__ix) return;
+root.__ix = true;
+let reduce = false;
+try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+root.querySelectorAll('.lnkc').forEach((l) => { const c = l.closest('a[href]:not(.lnkc), .cx, [data-card]') || l.parentElement; if (c && c !== root) c.classList.add('ixcard'); });
+if (reduce) return;
+const SKIP = '.met,.mq,.meth,.tag,.hcap,.phc,.an,.ana,.fold,.fab,script,style';
+const kids = (box) => { const out = []; for (const c of box.children) { if (c.matches(SKIP)) continue; if (c.tagName.indexOf('SC-') === 0 || c.querySelector(':scope > .met, :scope > .mq')) { kids(c).forEach((k) => out.push(k)); continue; } out.push(c); } return out; };
+const gridLike = (el) => { const cs = getComputedStyle(el); const k = kids(el); return k.length >= 2 && (cs.display.indexOf('grid') > -1 || (cs.display.indexOf('flex') > -1 && cs.flexWrap === 'wrap' && cs.flexDirection.indexOf('row') === 0)); };
+const items = [];
+const mark = (el, type, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); if (type) el.classList.add(type); el.style.setProperty('--rd', Math.min(i, 6) * 80 + 'ms'); items.push(el); };
+const hdr = root.querySelector('header');
+if (hdr) hdr.classList.add('rv', 'rv-nav');
+const secs = [...root.querySelectorAll('section, footer')].filter((s) => !s.parentElement.closest('section, footer'));
+secs.forEach((sec, si) => {
+const wrap = sec.querySelector(':scope > .wrap') || sec;
+if (si === 0) {
+sec.querySelectorAll(':scope > img, :scope > video').forEach((m) => m.classList.add('rv-bg'));
+const parts = [];
+kids(wrap).forEach((c) => { if (c.tagName === 'HEADER' || c.tagName === 'IMG' || c.tagName === 'VIDEO' || (c.style && c.style.position === 'absolute')) return; const k = kids(c); if (c.tagName === 'DIV' && k.length > 1) k.forEach((x) => parts.push(x)); else parts.push(c); });
+parts.forEach((p, i) => mark(p, 'rv-hero', i + 2));
+return;
+}
+let n = 0;
+let list = kids(wrap);
+if (list.length === 1 && list[0].tagName === 'DIV') list = kids(list[0]);
+list.forEach((c) => { if (gridLike(c)) kids(c).forEach((k, j) => mark(k, 'rv-card', j)); else mark(c, '', n++); });
+});
+const show = (el) => { el.classList.add('in'); const done = (e) => { if (e.target !== el || e.propertyName !== 'transform') return; el.classList.remove('rv', 'rv-card', 'rv-hero', 'rv-nav', 'in'); el.style.removeProperty('--rd'); el.removeEventListener('transitionend', done); }; el.addEventListener('transitionend', done); };
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px 64px 0px', threshold: 0 }) : null;
+this._ixIO = io;
+const tail = () => { const d = document.documentElement; if (window.innerHeight + window.scrollY >= d.scrollHeight - 4) { root.querySelectorAll('.rv:not(.in)').forEach((el) => show(el)); window.removeEventListener('scroll', tail); } };
+window.addEventListener('scroll', tail, { passive: true });
+requestAnimationFrame(() => requestAnimationFrame(() => {
+root.querySelectorAll('.rv-bg').forEach((m) => m.classList.add('in'));
+if (hdr) show(hdr);
+items.forEach((el) => { if (!io || el.classList.contains('rv-hero')) show(el); else io.observe(el); });
+}));
+} catch (e) {}
+}
+componentDidMount() {
+this._ixInit();
+}
 renderVals() {
 const show = this.props.anotaciones ?? true;
 return { notesClass: show ? '' : 'no-notes' };
