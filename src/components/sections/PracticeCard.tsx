@@ -30,11 +30,11 @@ export function PracticeCard({
     <Link
       to={href}
       className={cn(
-        'ix-host group flex flex-col border border-line bg-white text-ink no-underline',
+        'ix-host group flex h-full flex-col border border-line bg-white text-ink no-underline',
         className,
       )}
     >
-      <span className="relative block h-[200px] overflow-hidden md:h-[220px] lg:h-[260px]">
+      <span className="relative block h-[200px] shrink-0 overflow-hidden md:h-[220px] lg:h-[260px]">
         <img
           src={image}
           alt={imageAlt}
@@ -47,13 +47,13 @@ export function PracticeCard({
           loading="lazy"
         />
       </span>
-      <span className="flex flex-col gap-3.5 p-6 lg:p-9">
+      <span className="flex flex-1 flex-col gap-3.5 p-6 lg:p-9">
         <Label>{label}</Label>
         <span className="font-serif text-[32px] leading-[1.15] text-navy transition-colors group-hover:text-brand">
           {title}
         </span>
         <span className="text-[15px] leading-[1.75]">{description}</span>
-        <CardLink>Conocer el servicio</CardLink>
+        <CardLink className="mt-auto">Conocer el servicio</CardLink>
       </span>
     </Link>
   )

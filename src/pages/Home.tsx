@@ -123,8 +123,8 @@ export default function Home() {
             />
           </Reveal>
           {pld && pt ? (
-            <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-              <Reveal variant="card" index={0}>
+            <div className="grid grid-cols-1 items-stretch gap-7 md:grid-cols-2">
+              <Reveal variant="card" index={0} className="h-full">
                 <PracticeCard
                   href={pld.href}
                   label={pld.label}
@@ -135,7 +135,7 @@ export default function Home() {
                   imageClassName="object-[70%_center]"
                 />
               </Reveal>
-              <Reveal variant="card" index={1}>
+              <Reveal variant="card" index={1} className="h-full">
                 <PracticeCard
                   href={pt.href}
                   label={pt.label}
@@ -149,8 +149,8 @@ export default function Home() {
             </div>
           ) : null}
           {legal ? (
-            <div className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2">
-              <Reveal variant="card" index={2}>
+            <div className="mt-7 grid grid-cols-1 items-stretch gap-7 md:grid-cols-2">
+              <Reveal variant="card" index={2} className="h-full">
                 <PracticeCardWide
                   href={legal.href}
                   label={legal.label}
@@ -163,7 +163,7 @@ export default function Home() {
                   imageClassName="object-[60%_center]"
                 />
               </Reveal>
-              <Reveal variant="card" index={3}>
+              <Reveal variant="card" index={3} className="h-full">
                 <ComplementCard />
               </Reveal>
             </div>

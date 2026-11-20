@@ -14,7 +14,7 @@ export function ComplementCard({ className }: ComplementCardProps) {
     <Link
       to={complementarySummary.href}
       className={cn(
-        'ix-host group flex flex-col justify-between gap-5 bg-navy p-9 text-white no-underline',
+        'ix-host group flex h-full flex-col justify-between gap-5 bg-navy p-6 text-white no-underline lg:p-8',
         className,
       )}
     >
@@ -27,7 +27,9 @@ export function ComplementCard({ className }: ComplementCardProps) {
           {complementarySummary.items}
         </span>
       </span>
-      <CardLink tone="light">{complementarySummary.linkLabel}</CardLink>
+      <CardLink tone="light" className="mt-auto">
+        {complementarySummary.linkLabel}
+      </CardLink>
     </Link>
   )
 }

@@ -31,7 +31,7 @@ export const contactCopy = {
     label: 'WhatsApp',
     title: 'Escríbanos por WhatsApp',
     text: '+52 33 3907 9868 · con un mensaje inicial predefinido.',
-    cta: 'Iniciar conversación →',
+    cta: 'Iniciar conversación',
   },
   nationalCard: {
     label: 'Atención nacional en línea',

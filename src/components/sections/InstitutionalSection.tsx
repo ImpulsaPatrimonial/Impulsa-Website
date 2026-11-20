@@ -42,10 +42,10 @@ function ColumnBody({ column }: { column: InstitutionalColumn }) {
 
 function AffiliationsMarquee() {
   const reducedMotion = useReducedMotion()
-  // Dos copias: el bucle translateX(-50%) no salta (docs/17 §2).
+  // Tres copias: el bucle translateX(-50%) no salta aunque el contenedor sea ancho (docs/17 §2).
   const track = reducedMotion
     ? [...affiliationLogos]
-    : [...affiliationLogos, ...affiliationLogos]
+    : [...affiliationLogos, ...affiliationLogos, ...affiliationLogos]
 
   return (
     <div className="group flex h-[88px] items-center overflow-hidden bg-white md:h-[104px] lg:h-[132px]">
@@ -54,7 +54,7 @@ function AffiliationsMarquee() {
           className={cn(
             'flex w-max items-center',
             !reducedMotion &&
-              'animate-amq group-hover:[animation-play-state:paused]',
+              'animate-affiliations group-hover:[animation-play-state:paused]',
           )}
         >
           {track.map((logo, index) => {

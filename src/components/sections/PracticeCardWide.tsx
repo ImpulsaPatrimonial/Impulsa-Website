@@ -30,7 +30,7 @@ export function PracticeCardWide({
     <Link
       to={href}
       className={cn(
-        'ix-host group grid grid-cols-1 border border-line bg-white text-ink no-underline sm:grid-cols-2',
+        'ix-host group grid h-full grid-cols-1 border border-line bg-white text-ink no-underline sm:grid-cols-2',
         className,
       )}
     >
@@ -47,13 +47,13 @@ export function PracticeCardWide({
           loading="lazy"
         />
       </span>
-      <span className="flex flex-col gap-3 p-6 lg:p-8">
+      <span className="flex h-full flex-col gap-3 p-6 lg:p-8">
         <Label>{label}</Label>
         <span className="font-serif text-[26px] leading-[1.2] text-navy transition-colors group-hover:text-brand">
           {title}
         </span>
         <span className="text-[15px] leading-[1.7]">{description}</span>
-        <CardLink>Conocer el servicio</CardLink>
+        <CardLink className="mt-auto">Conocer el servicio</CardLink>
       </span>
     </Link>
   )

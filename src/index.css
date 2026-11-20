@@ -562,6 +562,17 @@
     .link-section[data-icon='down']:hover svg {
       transform: translateY(3px);
     }
+    /* Card completa como enlace: el SectionLink visual responde al hover del host. */
+    .ix-host:hover .link-section[data-tone='light'] {
+      color: #8fb8e0;
+    }
+    .ix-host:hover .link-section[data-tone='light']::after {
+      transform-origin: right center;
+      transform: scaleX(0);
+    }
+    .ix-host:hover .link-section[data-tone='light'] svg {
+      transform: translateX(4px);
+    }
   }
 
   /* CardLink (docs/12 §5) */
@@ -1670,6 +1681,24 @@
     .tl-y,
     .tl-t {
       opacity: 1;
+    }
+  }
+
+  /* Cintilla de afiliaciones (docs/17 §2) — respaldo explícito por si el util de Tailwind no se emite. */
+  @keyframes affiliations {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-affiliations {
+    animation: affiliations 34s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-affiliations {
+      animation: none;
     }
   }
 
