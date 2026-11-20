@@ -90,12 +90,12 @@
   }
 
   /* Solo el contenido de página; Navbar y Footer declaran su color explícito.
-     SectionLink, CardLink y .ix-host (botones asChild / tarjetas) controlan su color. */
-  main a:not(.link-section):not(.link-card):not(.ix-host) {
+     SectionLink, CardLink, .ix-host y .hero-badge controlan su color. */
+  main a:not(.link-section):not(.link-card):not(.ix-host):not(.hero-badge) {
     @apply text-brand no-underline;
   }
 
-  main a:not(.link-section):not(.link-card):not(.ix-host):hover {
+  main a:not(.link-section):not(.link-card):not(.ix-host):not(.hero-badge):hover {
     @apply text-navy;
   }
 

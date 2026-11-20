@@ -79,11 +79,6 @@ export function ActivitiesCatalogHero({ mosaic }: ActivitiesCatalogHeroProps) {
           >
             {activitiesCatalog.heroTitle}
           </Reveal>
-          <Reveal variant="hero" index={2}>
-            <p className="m-0 max-w-[640px] text-lg leading-[1.7] text-on-dark">
-              {activitiesCatalog.heroText}
-            </p>
-          </Reveal>
         </div>
       </div>
     </section>

@@ -48,7 +48,7 @@ export default function Legal() {
                 to={item.path}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-10 shrink-0 items-center px-3.5 text-[13px] font-medium no-underline',
+                  'ix-host inline-flex min-h-10 shrink-0 items-center px-3.5 text-[13px] font-medium no-underline',
                   active
                     ? 'bg-navy font-semibold text-white'
                     : 'bg-tint text-navy hover:text-brand',
@@ -75,7 +75,7 @@ export default function Legal() {
                   to={item.path}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'px-4 py-3.5 text-left text-sm no-underline transition-colors',
+                    'ix-host px-4 py-3.5 text-left text-sm no-underline transition-colors',
                     active
                       ? 'bg-navy font-semibold text-white'
                       : 'bg-tint text-navy hover:text-brand',
