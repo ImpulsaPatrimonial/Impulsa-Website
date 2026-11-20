@@ -53,7 +53,7 @@ export function HomeHero() {
   return (
     <section
       data-hide-fab
-      className="hero-home relative flex overflow-hidden text-white"
+      className="hero-home relative flex min-h-[100dvh] flex-col overflow-hidden text-white"
     >
       {reducedMotion ? (
         <img
@@ -84,7 +84,7 @@ export function HomeHero() {
         style={{ background: OVERLAY }}
       />
 
-      <div className="wrap relative z-[2] flex w-full flex-col justify-end gap-6 pb-10 pt-[100px] md:flex-row md:items-end md:justify-between md:gap-8 md:pb-16 md:pt-[120px] lg:gap-10 lg:pb-24 lg:pt-[200px]">
+      <div className="wrap relative z-[2] mt-auto flex w-full flex-col justify-end gap-6 pb-10 pt-[100px] md:flex-row md:items-end md:justify-between md:gap-8 md:pb-16 md:pt-[120px] lg:gap-10 lg:pb-24 lg:pt-[200px]">
         {/* Columna ancha: a 64px “Cumplimiento con certeza” cabe en un renglón (≥ ~804 px) */}
         <div className="flex min-w-0 w-full flex-col gap-4 md:min-w-0 md:flex-1 md:gap-6">
           <Reveal variant="hero" index={0}>

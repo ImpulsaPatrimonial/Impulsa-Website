@@ -42,10 +42,14 @@ function ColumnBody({ column }: { column: InstitutionalColumn }) {
 
 function AffiliationsMarquee() {
   const reducedMotion = useReducedMotion()
-  // Tres copias: el bucle translateX(-50%) no salta aunque el contenedor sea ancho (docs/17 §2).
-  const track = reducedMotion
-    ? [...affiliationLogos]
-    : [...affiliationLogos, ...affiliationLogos, ...affiliationLogos]
+  /**
+   * Bucle seamless: exactamente 2 mitades idénticas + translateX(-50%).
+   * En móvil un solo ciclo de 4 logos (~176 px) es más estrecho que el viewport,
+   * así que cada mitad lleva 2 ciclos para que haya recorrido real y no se vea lenta.
+   */
+  const half = [...affiliationLogos, ...affiliationLogos]
+  const track = reducedMotion ? [...affiliationLogos] : [...half, ...half]
+  const halfLen = half.length
 
   return (
     <div className="group flex h-[88px] items-center overflow-hidden bg-white md:h-[104px] lg:h-[132px]">
@@ -58,7 +62,7 @@ function AffiliationsMarquee() {
           )}
         >
           {track.map((logo, index) => {
-            const isDuplicate = index >= affiliationLogos.length
+            const isDuplicate = index >= halfLen
             return (
               <img
                 key={`${logo.alt}-${index}`}

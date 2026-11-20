@@ -137,7 +137,7 @@ export default {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
-        /* Misma trayectoria que marquee; duración 34s (docs/17 §2). */
+        /* Misma trayectoria que marquee; duración real en index.css (18s móvil / 34s md+). */
         affiliations: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },

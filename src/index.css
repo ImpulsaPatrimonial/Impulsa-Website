@@ -1212,14 +1212,14 @@
   }
 
   /*
-   * Hero Inicio: siempre viewport completo (svh) en cualquier ancho.
-   * DECISIÓN: se sustituyen los tope fijos md/lg (720/820) para que el
-   * fondo llene la pantalla en monitores; el contenido sigue anclado abajo.
+   * Hero Inicio: viewport completo en cualquier dispositivo.
+   * dvh = alto visible real en iOS/Safari (barra de URL); svh/vh como respaldo.
    * Interiores: 3/4 en móvil; alturas de diseño desde md/lg.
    */
   .hero-home {
     min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
   }
   .hero-page {
     min-height: 75vh;
@@ -1684,7 +1684,9 @@
     }
   }
 
-  /* Cintilla de afiliaciones (docs/17 §2) — respaldo explícito por si el util de Tailwind no se emite. */
+  /* Cintilla de afiliaciones (docs/17 §2).
+     -50% exige exactamente 2 mitades idénticas.
+     Duración menor en móvil: cada mitad es más corta en px y a 34s se ve lenta. */
   @keyframes affiliations {
     from {
       transform: translateX(0);
@@ -1694,7 +1696,13 @@
     }
   }
   .animate-affiliations {
-    animation: affiliations 34s linear infinite;
+    animation: affiliations 18s linear infinite;
+  }
+  /* md+: cada mitad tiene 2 ciclos de logos (~2× el ancho de docs); 60s ≈ misma velocidad percibida. */
+  @media (min-width: 768px) {
+    .animate-affiliations {
+      animation-duration: 60s;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .animate-affiliations {

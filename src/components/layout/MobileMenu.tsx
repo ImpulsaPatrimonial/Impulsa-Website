@@ -11,6 +11,7 @@ import {
 import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { services } from '@/content/services'
 import { site } from '@/content/site'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { getWhatsAppUrl } from '@/lib/whatsapp'
 import { cn } from '@/lib/utils'
@@ -37,6 +38,7 @@ export function MobileMenu({ scrolled }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(true)
   const reducedMotion = useReducedMotion()
+  useBodyScrollLock(open)
 
   const social = [
     {

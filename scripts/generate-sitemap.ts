@@ -46,8 +46,14 @@ function loadViteEnv(): Record<string, string> {
 }
 
 function normalizeBase(raw: string | undefined): string {
-  const base = (raw ?? '').trim().replace(/\/$/, '')
-  return base || 'https://impulsapatrimonial.com'
+  const fromEnv = (raw ?? '').trim().replace(/\/$/, '')
+  if (fromEnv) return fromEnv
+  const vercel =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || ''
+  if (vercel) {
+    return `https://${vercel.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
+  }
+  return 'https://impulsapatrimonial.com'
 }
 
 function toLastmod(value: string | null | undefined): string | undefined {
