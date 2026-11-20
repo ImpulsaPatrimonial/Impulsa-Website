@@ -26,23 +26,23 @@ export const heroes = {
     overlay: pageHeroOverlay(0.65, 0.15, 0.85),
   },
   servicePld: {
-    badge: 'Práctica principal',
+    badge: '01',
     title: 'Prevención de Lavado de Dinero',
     imageClassName:
       'object-[90%_center] md:object-[70%_center] lg:object-[center_42%]',
     overlay: pageHeroOverlay(),
   },
   servicePt: {
-    badge: 'Práctica principal',
+    badge: '02',
     title: 'Precios de Transferencia',
-    imageClassName: 'object-[center_65%]',
+    imageClassName: 'object-[center_60%]',
     overlay: pageHeroOverlay(),
   },
-  // DECISIÓN: Legal Corporativo no se etiqueta como práctica principal.
+  // DECISIÓN: Legal Corporativo se etiqueta solo con el número de práctica.
   serviceLegal: {
-    badge: 'Práctica',
+    badge: '03',
     title: 'Legal Corporativo',
-    imageClassName: 'object-[60%_center]',
+    imageClassName: 'object-[center_55%]',
     overlay: pageHeroOverlay(),
   },
   activities: {

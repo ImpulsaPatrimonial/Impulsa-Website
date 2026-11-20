@@ -99,37 +99,8 @@ export const homeActivitySlides: HomeActivitySlide[] = [
   },
 ]
 
-export const institutionalSection = {
-  eyebrow: 'Participación institucional',
-  title:
-    'Presencia en los organismos que definen la Prevención de Lavado de Dinero en México',
-  ctaLabel: 'Conozca la firma',
-  ctaHref: '/quienes-somos',
-  imageAlt:
-    'Mtra. Angélica María Ruiz López recibiendo un reconocimiento del IMCP',
-  lead: 'Nuestra socia directora, la Mtra. Angélica María Ruiz López, miembro activo en:',
-  columns: [
-    {
-      label: 'IMCP · Desde 2021',
-      text: 'Presidencia de la Comisión Nacional de Prevención de Lavado de Dinero y Anticorrupción',
-    },
-    {
-      label: 'COPARMEX',
-      text: 'Vicepresidencia de Prevención de Lavado de Dinero de la Comisión Fiscal Nacional',
-    },
-    {
-      label: 'Editorial IMCP',
-      text: 'Coautoría de Antilavado de dinero y sus conceptos básicos (2026) y Precios de Transferencia en Iberoamérica (2025)',
-      // DECISIÓN: el HTML usa <em> en los títulos de libros; se renderizan con <em> en InstitutionalCard.
-      emphasized: [
-        'Antilavado de dinero y sus conceptos básicos',
-        'Precios de Transferencia en Iberoamérica',
-      ],
-    },
-  ],
-  affiliationsLabel: 'Afiliaciones',
-  affiliationsText: 'Organismos de los que forma parte la firma',
-} as const
+/** @deprecated Usar `institutionalContent` de `@/content/institutional`. */
+export { institutionalContent as institutionalSection } from '@/content/institutional'
 
 export const homeCta = {
   title: '¿Su empresa está preparada para sus obligaciones?',

@@ -1,5 +1,6 @@
 import { blogListing } from '@/content/blog'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 
 type BlogEmptyStateProps = {
   onClear: () => void
@@ -12,7 +13,7 @@ export function BlogEmptyState({ onClear }: BlogEmptyStateProps) {
         {blogListing.emptyTitle}
       </p>
       <Button type="button" variant="primary" onClick={onClear}>
-        {blogListing.clearFilters}
+        <ButtonLabel>{blogListing.clearFilters}</ButtonLabel>
       </Button>
     </div>
   )

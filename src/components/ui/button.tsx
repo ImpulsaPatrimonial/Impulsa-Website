@@ -5,24 +5,30 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2.5 min-h-[48px] xl:min-h-[52px] px-7 text-sm font-semibold tracking-btn whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[14px] [&_svg]:shrink-0',
+  'ix-host inline-flex items-center justify-center gap-2.5 min-h-[48px] xl:min-h-[52px] px-7 border text-sm font-semibold leading-5 tracking-btn whitespace-nowrap ' +
+    'transition-[background-color,color,border-color] ease-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky focus-visible:ring-offset-2 ' +
+    'disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        primary: 'bg-navy text-white border border-navy hover:bg-brand hover:border-brand hover:text-white',
+        primary:
+          'duration-[450ms] bg-navy text-white border-navy hover:bg-transparent hover:text-navy focus-visible:bg-transparent focus-visible:text-navy',
+        white:
+          'duration-[450ms] bg-white text-navy border-white hover:bg-transparent hover:text-white focus-visible:bg-transparent focus-visible:text-white',
         outline:
-          'bg-transparent text-navy border border-[rgba(22,50,91,0.35)] hover:border-navy hover:text-navy',
-        white: 'bg-white text-navy border border-white hover:bg-[#E8EEF5] hover:text-navy',
+          'duration-[350ms] bg-transparent text-navy border-navy/[.35] hover:bg-navy hover:text-white hover:border-navy',
         ghostDark:
-          'bg-[rgba(255,255,255,0.06)] text-white border border-[rgba(255,255,255,0.55)] hover:bg-[rgba(255,255,255,0.14)] hover:text-white',
-
+          'duration-[350ms] bg-white/[.06] text-white border-white/[.55] hover:bg-white hover:text-navy hover:border-white',
 
         // Alias shadcn / usos internos
-        default: 'bg-navy text-white border border-navy hover:bg-brand hover:border-brand hover:text-white',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-brand underline-offset-4 hover:underline min-h-0 px-0',
+        default:
+          'duration-[450ms] bg-navy text-white border-navy hover:bg-transparent hover:text-navy focus-visible:bg-transparent focus-visible:text-navy',
+        destructive:
+          'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+        secondary:
+          'bg-secondary text-secondary-foreground hover:bg-secondary/80',
+        ghost: 'border-transparent hover:bg-accent hover:text-accent-foreground',
+        link: 'border-transparent text-brand underline-offset-4 hover:underline min-h-0 px-0',
       },
       size: {
         default: '',

@@ -1,9 +1,17 @@
 import { useState, type ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { ArrowUpRight, Menu, Minus, Plus, X } from 'lucide-react'
+import { Mail, Menu, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 
-import { mainNav, site } from '@/content/site'
+import {
+  InstagramIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+} from '@/components/icons/BrandIcons'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
+import { services } from '@/content/services'
+import { site } from '@/content/site'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { getWhatsAppUrl } from '@/lib/whatsapp'
 import { cn } from '@/lib/utils'
 import logoWhite from '@/assets/brand/logo-horizontal-blanco.png'
@@ -28,12 +36,43 @@ function MenuLink({ to, children }: { to: string; children: ReactNode }) {
 export function MobileMenu({ scrolled }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(true)
+  const reducedMotion = useReducedMotion()
 
-  const servicesItem = mainNav.find((item) => item.children)
-  const services = servicesItem?.children ?? []
+  const social = [
+    {
+      label: 'Instagram',
+      href: site.social.instagram,
+      Icon: InstagramIcon,
+      external: true,
+    },
+    {
+      label: 'LinkedIn',
+      href: site.social.linkedin,
+      Icon: LinkedInIcon,
+      external: true,
+    },
+    {
+      label: 'WhatsApp',
+      href: getWhatsAppUrl(),
+      Icon: WhatsAppIcon,
+      external: true,
+    },
+    {
+      label: 'Correo',
+      href: `mailto:${site.email}`,
+      Icon: Mail,
+      external: false,
+    },
+  ] as const
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next)
+        if (next) setServicesOpen(true)
+      }}
+    >
       <Dialog.Trigger asChild>
         <button
           type="button"
@@ -70,56 +109,76 @@ export function MobileMenu({ scrolled }: MobileMenuProps) {
             </Dialog.Close>
           </div>
 
-          <nav aria-label="Principal" className="wrap flex flex-1 flex-col pt-4">
+          <nav
+            aria-label="Principal"
+            className="wrap flex flex-1 flex-col pt-4"
+          >
             <MenuLink to="/">Inicio</MenuLink>
             <MenuLink to="/quienes-somos">Quiénes somos</MenuLink>
 
-            <div className="border-b border-white/[.14] pb-3.5">
+            <div className="border-b border-white/[.14]">
               <button
                 type="button"
                 aria-expanded={servicesOpen}
                 aria-controls="mobile-services"
-                onClick={() => setServicesOpen((v) => !v)}
-                className="flex min-h-[60px] w-full items-center justify-between font-serif text-[26px] leading-tight text-white"
+                onClick={() => setServicesOpen((value) => !value)}
+                className="flex min-h-[60px] w-full items-center justify-between bg-transparent p-0 text-left font-serif text-[26px] leading-tight text-white"
               >
                 Servicios
-                {servicesOpen ? (
-                  <Minus className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <Plus className="h-5 w-5" aria-hidden="true" />
-                )}
+                <span
+                  className="relative h-[18px] w-[18px] shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="absolute left-0 top-1/2 h-[1.5px] w-[18px] -translate-y-1/2 bg-white" />
+                  <span
+                    className={cn(
+                      'absolute left-0 top-1/2 h-[1.5px] w-[18px] -translate-y-1/2 bg-white',
+                      !reducedMotion &&
+                        'transition-[transform,opacity] duration-300 ease-ui',
+                      servicesOpen
+                        ? 'rotate-180 opacity-0'
+                        : 'rotate-90 opacity-100',
+                    )}
+                  />
+                </span>
               </button>
               <div
                 id="mobile-services"
-                hidden={!servicesOpen}
-                className="flex flex-col gap-1"
+                className={cn(
+                  'grid',
+                  !reducedMotion &&
+                    'transition-[grid-template-rows] duration-[350ms] ease-ui',
+                  servicesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+                )}
               >
-                {services.map((s) => (
-                  <Dialog.Close asChild key={s.href}>
-                    <NavLink
-                      to={s.href}
-                      className={({ isActive }) =>
-                        cn(
-                          'border-l-2 py-2.5 pl-3.5 text-[15px] text-[#D5DEE9] no-underline',
-                          isActive
-                            ? 'border-sky text-white'
-                            : 'border-white/20',
-                        )
-                      }
-                    >
-                      {s.label}
-                    </NavLink>
-                  </Dialog.Close>
-                ))}
-                <Dialog.Close asChild>
-                  <Link
-                    to="/servicios"
-                    className="mt-2 inline-flex min-h-[44px] items-center gap-2 pl-4 text-sm font-semibold tracking-[.03em] text-sky no-underline"
-                  >
-                    Ver todos los servicios{' '}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </Dialog.Close>
+                <div className="min-h-0 overflow-hidden">
+                  <div className="flex flex-col gap-1 pb-3.5">
+                    {services.map((service) => (
+                      <Dialog.Close asChild key={service.slug}>
+                        <NavLink
+                          to={`/servicios/${service.slug}`}
+                          className={({ isActive }) =>
+                            cn(
+                              'border-l-2 border-sky py-2.5 pl-3.5 text-[15px] text-[#D5DEE9] no-underline',
+                              isActive && 'text-white',
+                            )
+                          }
+                        >
+                          {service.name}
+                        </NavLink>
+                      </Dialog.Close>
+                    ))}
+                    <Dialog.Close asChild>
+                      <Link
+                        to="/servicios"
+                        className="mt-2 inline-flex min-h-[44px] items-center gap-2 pl-4 text-sm font-semibold tracking-[.03em] text-sky no-underline"
+                      >
+                        Ver todos los servicios{' '}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </Dialog.Close>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -128,27 +187,30 @@ export function MobileMenu({ scrolled }: MobileMenuProps) {
             </MenuLink>
             <MenuLink to="/blog">Blog</MenuLink>
 
-            <div className="mt-auto flex flex-col gap-2.5 pb-[calc(28px+env(safe-area-inset-bottom))] pt-8">
+            <div className="mt-auto flex flex-col gap-5 pb-[calc(28px+env(safe-area-inset-bottom))] pt-8">
               <Dialog.Close asChild>
                 <Link
                   to="/contacto"
                   className="flex min-h-[48px] items-center justify-center gap-2.5 bg-white text-sm font-semibold tracking-[.04em] text-navy no-underline"
                 >
-                  Contactar
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ButtonLabel>Contactar</ButtonLabel>
                 </Link>
               </Dialog.Close>
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[48px] items-center justify-center border border-white/[.55] bg-white/[.06] text-sm font-semibold tracking-[.04em] text-white no-underline"
-              >
-                WhatsApp
-              </a>
-              <p className="mt-1.5 text-[13px]">
-                {site.phoneDisplay} · {site.email}
-              </p>
+              <div className="flex items-center justify-center gap-3">
+                {social.map(({ label, href, Icon, external }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    {...(external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                    aria-label={label}
+                    className="flex size-12 items-center justify-center border border-white/30 text-white"
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </nav>
         </Dialog.Content>

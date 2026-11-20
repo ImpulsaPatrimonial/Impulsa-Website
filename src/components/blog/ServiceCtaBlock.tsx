@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 import { Label } from '@/components/sections/Label'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { blogArticle } from '@/content/blog'
 
 type ServiceCtaBlockProps = {
@@ -19,7 +20,9 @@ export function ServiceCtaBlock({ label, href }: ServiceCtaBlockProps) {
         </span>
       </div>
       <Button asChild variant="primary" className="w-full md:w-auto">
-        <Link to={href}>{blogArticle.serviceCtaButton}</Link>
+        <Link to={href}>
+          <ButtonLabel>{blogArticle.serviceCtaButton}</ButtonLabel>
+        </Link>
       </Button>
     </div>
   )

@@ -6,12 +6,16 @@ import { BlogSection } from '@/components/blog/BlogSection'
 import { CtaSection } from '@/components/sections/CtaSection'
 import { Eyebrow } from '@/components/sections/Eyebrow'
 import { Label } from '@/components/sections/Label'
+import { Reveal } from '@/components/motion/Reveal'
 import { PageHero } from '@/components/sections/PageHero'
 import { Seo } from '@/components/sections/Seo'
+import { SectionDivider } from '@/components/sections/SectionDivider'
 import { ServiceCalendar } from '@/components/sections/ServiceCalendar'
 import { ServiceFaq } from '@/components/sections/ServiceFaq'
 import { ServiceOfferings } from '@/components/sections/ServiceOfferings'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
+import { flattenFaqBlocks, getServiceFaqBlocks } from '@/content/faqs'
 import { heroes } from '@/content/heroes'
 import { getServiceBySlug } from '@/content/services'
 import { site } from '@/content/site'
@@ -43,6 +47,8 @@ export default function ServiceDetail() {
   const contactHref = `/contacto?servicio=${slug}`
   const heroImage = HERO_IMAGES[service.heroImage]
   const heroMeta = HERO_META[slug as keyof typeof HERO_META]
+  const faqBlocks = getServiceFaqBlocks(slug)
+  const faqItems = flattenFaqBlocks(faqBlocks)
 
   const jsonLd = [
     {
@@ -84,7 +90,7 @@ export default function ServiceDetail() {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: service.faqs.map((faq) => ({
+      mainEntity: faqItems.map((faq) => ({
         '@type': 'Question',
         name: faq.q,
         acceptedAnswer: {
@@ -109,85 +115,88 @@ export default function ServiceDetail() {
         image={heroImage}
         imageClassName={heroMeta?.imageClassName}
         overlay={heroMeta?.overlay}
-        breadcrumbs={[
-          { label: 'Inicio', href: '/' },
-          { label: 'Servicios', href: '/servicios' },
-          { label: service.name },
-        ]}
       />
 
-      {/* Propuesta · serif 24 base / 28 lg; botones .btn-group */}
-      <section className="border-b border-line py-12 md:py-16 lg:py-[88px]">
-        <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:flex-wrap md:items-end md:gap-10">
-          <p className="m-0 max-w-[720px] font-serif text-2xl leading-[1.4] text-navy lg:text-[28px]">
+      {/* Propuesta · texto | botones (docs/15 §6) */}
+      <section className="py-12 md:py-16 lg:py-[88px]">
+        <div className="wrap grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+          <Reveal
+            index={0}
+            as="p"
+            className="m-0 font-serif text-2xl leading-[1.4] text-navy lg:text-[30px] lg:leading-[1.4]"
+          >
             {service.valueProposition}
-          </p>
-          <div className="btn-group w-full md:w-auto">
-            <Button asChild variant="primary">
+          </Reveal>
+          <Reveal index={1} className="btn-group w-full lg:w-auto">
+            <Button asChild variant="primary" className="w-full lg:w-auto">
               <Link to={contactHref}>
-                Solicitar asesoría en {service.shortName}
+                <ButtonLabel>{service.ctaButton}</ButtonLabel>
               </Link>
             </Button>
-            <Button asChild variant="outline">
-              <a href="#faq">Preguntas frecuentes</a>
-            </Button>
-          </div>
+          </Reveal>
         </div>
       </section>
 
+      <SectionDivider />
+
       <section className="section-y">
         <div className="wrap flex flex-col gap-12">
-          <div className="flex max-w-[760px] flex-col gap-[18px]">
+          <Reveal className="flex max-w-[760px] flex-col gap-[18px]">
             <Eyebrow>Entorno regulatorio</Eyebrow>
             <h2 className="h2-section">
               {service.regulatoryContext.title}
             </h2>
-          </div>
+          </Reveal>
           <div className="grid grid-cols-1 gap-12 text-base leading-[1.85] text-ink md:grid-cols-2">
-            {service.regulatoryContext.paragraphs.map((p) => (
-              <p key={p.slice(0, 48)} className="m-0">
+            {service.regulatoryContext.paragraphs.map((p, i) => (
+              <Reveal key={p.slice(0, 48)} index={i} as="p" className="m-0">
                 {p}
-              </p>
+              </Reveal>
             ))}
           </div>
           {service.regulatoryContext.quote ? (
-            <blockquote className="m-0 max-w-[900px] border-l-2 border-brand py-2 pl-8 font-serif text-[22px] italic leading-[1.5] text-navy md:text-[26px]">
+            <Reveal
+              as="blockquote"
+              className="m-0 max-w-[900px] border-l-2 border-brand py-2 pl-8 font-serif text-[22px] italic leading-[1.5] text-navy md:text-[26px]"
+            >
               {service.regulatoryContext.quote}
-            </blockquote>
+            </Reveal>
           ) : null}
         </div>
       </section>
 
-      <AppliesToSection data={service.appliesTo} />
+      <AppliesToSection data={service.appliesTo} video={service.whoVideo} />
 
       <ServiceOfferings
         phases={service.phases}
         offerings={service.services}
+        title={service.servicesTitle}
       />
 
       {service.calendar ? (
         <ServiceCalendar stages={service.calendar} />
       ) : null}
 
-      {service.activitiesBridge ? (
+      {/* Solo PLD (docs/18 §2; O5 oculta calendario/puente en PT y Legal). */}
+      {slug === 'prevencion-de-lavado-de-dinero' ? (
         <ActivitiesBridge data={service.activitiesBridge} />
       ) : null}
 
-      <ServiceFaq faqs={service.faqs} />
+      <ServiceFaq blocks={faqBlocks} />
 
       <section className="pb-28">
         <div className="wrap">
-          <div className="flex flex-col gap-3 bg-tint px-10 py-9">
+          <Reveal className="flex flex-col gap-3 bg-tint px-10 py-9">
             <Label className="text-navy">Marco normativo de referencia</Label>
             <p className="m-0 text-sm leading-[1.85] text-ink">
               {service.legalFramework}
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <BlogSection
-        title={`Artículos sobre ${service.name}`}
+        title="Artículos relacionados"
         linkHref={`/blog?categoria=${encodeURIComponent(service.blogCategorySlug)}`}
         categorySlug={service.blogCategorySlug}
       />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { CookieToggle } from '@/components/layout/CookieToggle'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import {
   Dialog,
   DialogContent,
@@ -103,7 +104,7 @@ export function CookiePreferencesDialog() {
             className="w-full sm:flex-1"
             onClick={acceptAll}
           >
-            {cookiesCopy.acceptAll}
+            <ButtonLabel>{cookiesCopy.acceptAll}</ButtonLabel>
           </Button>
         </DialogFooter>
       </DialogContent>

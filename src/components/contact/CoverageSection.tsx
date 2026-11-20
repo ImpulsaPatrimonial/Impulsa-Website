@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/components/sections/Eyebrow'
+import { Reveal } from '@/components/motion/Reveal'
 import { contactCopy } from '@/content/contact'
 import { site } from '@/content/site'
 import mapImage from '@/assets/images/mapa-mexico.webp'
@@ -12,7 +13,7 @@ export function CoverageSection() {
   return (
     <section id="cobertura" className="section-y scroll-mt-[76px] bg-tint md:scroll-mt-[82px] lg:scroll-mt-[100px]">
       <div className="wrap">
-        <div className="mb-5 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-7">
+        <Reveal className="mb-5 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-7">
           <div className="flex max-w-[640px] flex-col gap-3.5 lg:gap-[18px]">
             <Eyebrow>{contactCopy.coverage.eyebrow}</Eyebrow>
             <h2 className="h2-section">{contactCopy.coverage.title}</h2>
@@ -33,9 +34,9 @@ export function CoverageSection() {
               {contactCopy.coverage.legendOnline}
             </span>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="relative mx-auto max-w-[940px]">
+        <Reveal index={1} className="relative mx-auto max-w-[940px]">
           <img
             src={mapImage}
             alt={contactCopy.coverage.mapAlt}
@@ -67,10 +68,14 @@ export function CoverageSection() {
               </span>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Lista móvil · ciudades + atención en línea (Movil-08) */}
-        <ul className="mt-5 list-none p-0 md:hidden">
+        <Reveal
+          index={2}
+          as="ul"
+          className="mt-5 list-none p-0 md:hidden"
+        >
           {site.offices.map((office) => (
             <li
               key={`mobile-${office.city}`}
@@ -102,25 +107,29 @@ export function CoverageSection() {
               {contactCopy.coverageOnlineBlurb}
             </span>
           </li>
-        </ul>
+        </Reveal>
 
         {/* Cards escritorio · desde md */}
         <div className="mt-[72px] hidden gap-8 md:grid md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))]">
-          {site.offices.map((office) => (
-            <div key={`card-${office.city}`} className="flex flex-col gap-2.5">
-              <span aria-hidden="true" className="block h-0.5 w-14 bg-brand" />
-              <strong className="font-serif text-[21px] font-medium text-navy">
-                {office.city}
-              </strong>
-              <span className="text-sm">{office.blurb}</span>
-            </div>
+          {site.offices.map((office, i) => (
+            <Reveal key={`card-${office.city}`} variant="card" index={i}>
+              <div className="flex flex-col gap-2.5">
+                <span aria-hidden="true" className="block h-0.5 w-14 bg-brand" />
+                <strong className="font-serif text-[21px] font-medium text-navy">
+                  {office.city}
+                </strong>
+                <span className="text-sm">{office.blurb}</span>
+              </div>
+            </Reveal>
           ))}
-          <div className="flex flex-col gap-2.5 bg-navy p-6 text-on-dark">
-            <strong className="font-serif text-[21px] font-medium text-white">
-              {contactCopy.nationalCoverage.title}
-            </strong>
-            <span className="text-sm">{contactCopy.nationalCoverage.text}</span>
-          </div>
+          <Reveal variant="card" index={site.offices.length}>
+            <div className="flex flex-col gap-2.5 bg-navy p-6 text-on-dark">
+              <strong className="font-serif text-[21px] font-medium text-white">
+                {contactCopy.nationalCoverage.title}
+              </strong>
+              <span className="text-sm">{contactCopy.nationalCoverage.text}</span>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

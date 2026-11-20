@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { ContactSelect } from '@/components/contact/ContactSelect'
 import { ContactSuccess } from '@/components/contact/ContactSuccess'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import {
   contactCopy,
   contactFieldLabels,
@@ -487,7 +488,7 @@ export function ContactForm() {
                 {contactCopy.submittingLabel}
               </>
             ) : (
-              contactCopy.submitLabel
+              <ButtonLabel>{contactCopy.submitLabel}</ButtonLabel>
             )}
           </Button>
         </div>

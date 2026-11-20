@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils'
 export type ActivityTocItem = {
   id: string
   label: string
+  /** Texto corto para ChipsToc; si falta se usa `label`. */
+  chipLabel?: string
 }
 
 type ActivityTocProps = {

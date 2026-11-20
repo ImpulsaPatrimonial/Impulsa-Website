@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+import { CardLink } from '@/components/sections/CardLink'
 import { Label } from '@/components/sections/Label'
 import { cn } from '@/lib/utils'
 
@@ -29,7 +30,7 @@ export function PracticeCardWide({
     <Link
       to={href}
       className={cn(
-        'group grid grid-cols-1 border border-line bg-white text-ink no-underline sm:grid-cols-2',
+        'ix-host group grid grid-cols-1 border border-line bg-white text-ink no-underline sm:grid-cols-2',
         className,
       )}
     >
@@ -52,10 +53,7 @@ export function PracticeCardWide({
           {title}
         </span>
         <span className="text-[15px] leading-[1.7]">{description}</span>
-        <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.03em] text-brand">
-          Conocer el servicio
-          <span aria-hidden="true">→</span>
-        </span>
+        <CardLink>Conocer el servicio</CardLink>
       </span>
     </Link>
   )

@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
-
 import { Label } from '@/components/sections/Label'
+import { Reveal } from '@/components/motion/Reveal'
+import { SectionLink } from '@/components/sections/SectionLink'
 import { contactCopy } from '@/content/contact'
 import { site } from '@/content/site'
 import { getWhatsAppUrl, getWhatsAppUrlForService } from '@/lib/whatsapp'
@@ -18,7 +18,10 @@ export function ContactChannels({ serviceLabel }: ContactChannelsProps) {
     <aside className="flex w-full flex-col gap-3 md:gap-4 lg:max-w-[320px] lg:flex-[1_1_320px]">
       {/* md: 2 tarjetas en fila · lg: aside apilado. En base el WA es WhatsAppShortcut. */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-1">
-        <a
+        <Reveal
+          variant="card"
+          index={0}
+          as="a"
           href={whatsappHref}
           target="_blank"
           rel="noreferrer"
@@ -32,9 +35,13 @@ export function ContactChannels({ serviceLabel }: ContactChannelsProps) {
           <span className="mt-1 text-sm font-semibold text-white">
             {contactCopy.whatsappCard.cta}
           </span>
-        </a>
+        </Reveal>
 
-        <div className="flex flex-col gap-2.5 border border-line p-6 lg:p-8">
+        <Reveal
+          variant="card"
+          index={1}
+          className="flex flex-col gap-2.5 border border-line p-6 lg:p-8"
+        >
           <Label>{contactCopy.nationalCard.label}</Label>
           <span className="text-[15px] md:hidden">
             {contactCopy.nationalCard.textCompact}
@@ -54,16 +61,14 @@ export function ContactChannels({ serviceLabel }: ContactChannelsProps) {
           >
             {site.phoneDisplay}
           </a>
-        </div>
+        </Reveal>
       </div>
 
-      <Link
-        to="#cobertura"
-        className="flex min-h-[52px] items-center justify-between border-b border-navy px-1 text-sm font-semibold tracking-[0.03em] text-navy no-underline hover:text-brand"
-      >
-        {contactCopy.coverageLink}{' '}
-        <span aria-hidden="true">↓</span>
-      </Link>
+      <Reveal index={2}>
+        <SectionLink to="#cobertura" icon="down">
+          {contactCopy.coverageLink}
+        </SectionLink>
+      </Reveal>
     </aside>
   )
 }

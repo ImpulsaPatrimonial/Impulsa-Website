@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/Reveal'
 import { StatItem } from '@/components/sections/StatItem'
 import { aboutFirm } from '@/content/about'
 import { useCountUp, useCountUpTrigger } from '@/hooks/useCountUp'
@@ -17,13 +18,14 @@ export function AboutStats() {
       aria-label={aboutFirm.statsAriaLabel}
     >
       {aboutFirm.stats.map((stat, index) => (
-        <StatItem
-          key={stat.label}
-          value={stat.value}
-          suffix={stat.suffix}
-          label={stat.label}
-          displayValue={displays[index] ?? 0}
-        />
+        <Reveal key={stat.label} variant="card" index={index}>
+          <StatItem
+            value={stat.value}
+            suffix={stat.suffix}
+            label={stat.label}
+            displayValue={displays[index] ?? 0}
+          />
+        </Reveal>
       ))}
     </div>
   )

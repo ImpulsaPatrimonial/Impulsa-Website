@@ -80,7 +80,8 @@ function base(
     | 'heroImagePosition'
     | 'cardImageUrl'
     | 'sortOrder'
-  >,
+  > &
+    Partial<Pick<VulnerableActivity, 'showInHomeCarousel'>>,
 ): VulnerableActivity {
   return {
     ...partial,
@@ -94,7 +95,7 @@ function base(
     deadlines: placeholderDeadlines,
     sanctions: placeholderSanctions,
     faqs: placeholderFaqs,
-    showInHomeCarousel: true,
+    showInHomeCarousel: partial.showInHomeCarousel ?? false,
     status: 'published',
     seoTitle: null,
     seoDescription: null,
@@ -102,6 +103,11 @@ function base(
   }
 }
 
+/**
+ * Stand-in de vulnerable_activities publicados (docs/18 §3.3).
+ * Las 5 con foto conservan los slugs ya enlazados en PLD/Inicio;
+ * las 11 sin foto usan los slugs del seed.
+ */
 export const mockActivities: VulnerableActivity[] = [
   base({
     id: 'act-1',
@@ -111,7 +117,8 @@ export const mockActivities: VulnerableActivity[] = [
     heroImageAlt: 'Asesora inmobiliaria con carpeta, planos y llaves',
     heroImagePosition: 'center',
     cardImageUrl: 'av-compraventa-inmuebles.jpg',
-    sortOrder: 1,
+    sortOrder: 5,
+    showInHomeCarousel: true,
   }),
   base({
     id: 'act-2',
@@ -121,7 +128,8 @@ export const mockActivities: VulnerableActivity[] = [
     heroImageAlt: 'Apretón de manos frente a un automóvil en agencia',
     heroImagePosition: 'center 55%',
     cardImageUrl: 'av-comercializacion-vehiculos.jpg',
-    sortOrder: 2,
+    sortOrder: 3,
+    showInHomeCarousel: true,
   }),
   base({
     id: 'act-3',
@@ -131,7 +139,8 @@ export const mockActivities: VulnerableActivity[] = [
     heroImageAlt: 'Anillos con piedras preciosas en vitrina',
     heroImagePosition: '45% center',
     cardImageUrl: 'av-joyeria-metales.jpg',
-    sortOrder: 3,
+    sortOrder: 1,
+    showInHomeCarousel: true,
   }),
   base({
     id: 'act-4',
@@ -141,7 +150,8 @@ export const mockActivities: VulnerableActivity[] = [
     heroImageAlt: 'Monedas de criptoactivos frente a una gráfica de operaciones',
     heroImagePosition: 'center',
     cardImageUrl: 'av-activos-virtuales.jpg',
-    sortOrder: 4,
+    sortOrder: 11,
+    showInHomeCarousel: true,
   }),
   base({
     id: 'act-5',
@@ -151,6 +161,117 @@ export const mockActivities: VulnerableActivity[] = [
     heroImageAlt: 'Mesa de ruleta con fichas de apuesta',
     heroImagePosition: 'center',
     cardImageUrl: 'av-juegos-apuestas.jpg',
-    sortOrder: 5,
+    sortOrder: 12,
+    showInHomeCarousel: true,
+  }),
+  base({
+    id: 'act-6',
+    slug: 'obras-de-arte',
+    name: 'Obras de arte',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 2,
+  }),
+  base({
+    id: 'act-7',
+    slug: 'blindaje',
+    name: 'Blindaje',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 4,
+  }),
+  base({
+    id: 'act-8',
+    slug: 'arrendamiento',
+    name: 'Arrendamiento de inmuebles',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 6,
+  }),
+  base({
+    id: 'act-9',
+    slug: 'tarjetas',
+    name: 'Tarjetas, vales y monederos',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 7,
+  }),
+  base({
+    id: 'act-10',
+    slug: 'cheques-de-viajero',
+    name: 'Cheques de viajero',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 8,
+  }),
+  base({
+    id: 'act-11',
+    slug: 'prestamos',
+    name: 'Préstamos y créditos',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 9,
+  }),
+  base({
+    id: 'act-12',
+    slug: 'traslado-de-valores',
+    name: 'Traslado y custodia de valores',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 10,
+  }),
+  base({
+    id: 'act-13',
+    slug: 'servicios-profesionales',
+    name: 'Servicios profesionales',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 13,
+  }),
+  base({
+    id: 'act-14',
+    slug: 'fe-publica',
+    name: 'Fe pública',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 14,
+  }),
+  base({
+    id: 'act-15',
+    slug: 'donativos',
+    name: 'Donativos',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 15,
+  }),
+  base({
+    id: 'act-16',
+    slug: 'comercio-exterior',
+    name: 'Comercio exterior',
+    heroImageUrl: null,
+    heroImageAlt: null,
+    heroImagePosition: 'center',
+    cardImageUrl: null,
+    sortOrder: 16,
   }),
 ]

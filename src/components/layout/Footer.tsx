@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import {
@@ -7,7 +7,9 @@ import {
   LinkedInIcon,
   WhatsAppIcon,
 } from '@/components/icons/BrandIcons'
+import { Reveal } from '@/components/motion/Reveal'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import {
   footerServiceLinks,
   footerSiteLinks,
@@ -145,14 +147,15 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-navy-deep text-sm text-footer-ink">
+      {/* Escritorio: capa de color + patrón. Móvil/tablet: navy-deep sólido. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,50,91,0.93),rgba(12,28,52,0.97)),repeating-linear-gradient(115deg,rgba(255,255,255,0.05)_0_2px,transparent_2px_24px),linear-gradient(125deg,#3A6496,#0E2342)]"
+        className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(14,35,66,0.985),rgba(12,28,52,0.97)),repeating-linear-gradient(115deg,rgba(255,255,255,0.05)_0_2px,transparent_2px_24px),linear-gradient(125deg,#3A6496,#0E2342)] lg:block"
       />
 
       <div className="wrap relative z-[1] pb-8 pt-16 md:pb-10 md:pt-[104px]">
         <div className="flex flex-col gap-10 lg:flex-row lg:flex-wrap lg:justify-between lg:gap-16">
-          <div className="flex w-full flex-col items-start gap-[30px] lg:max-w-[440px] lg:flex-[1_1_340px]">
+          <Reveal className="flex w-full flex-col items-start gap-[30px] lg:max-w-[440px] lg:flex-[1_1_340px]">
             <img
               src={logoWhite}
               alt={`${site.name} · ${site.tagline}`}
@@ -163,15 +166,18 @@ export function Footer() {
             <p className="m-0 font-serif text-2xl leading-[1.3] text-white lg:text-[30px]">
               {site.footerPhrase}
             </p>
-            <Button asChild variant="ghostDark" className="w-full sm:w-auto">
+            <Button asChild variant="white" className="w-full sm:w-auto">
               <Link to="/contacto">
-                Agendar asesoría
-                <ArrowUpRight aria-hidden="true" />
+                <ButtonLabel>Agendar asesoría</ButtonLabel>
               </Link>
             </Button>
-          </div>
+          </Reveal>
 
-          <div className="grid w-full grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-14 md:gap-y-12 lg:max-w-[600px] lg:flex-[1_1_520px]">
+          <Reveal
+            variant="card"
+            index={1}
+            className="grid w-full grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-14 md:gap-y-12 lg:max-w-[600px] lg:flex-[1_1_520px]"
+          >
             <div className="flex flex-col gap-11">
               <div className="flex flex-col gap-3">
                 <span className="mb-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
@@ -258,15 +264,24 @@ export function Footer() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <FooterContactMobile />
-          <FooterSocialMobile />
+          <Reveal variant="card" index={2} className="md:hidden">
+            <FooterContactMobile />
+          </Reveal>
+          <Reveal variant="card" index={3} className="md:hidden">
+            <FooterSocialMobile />
+          </Reveal>
         </div>
 
-        <FooterBottomMobile />
+        <Reveal index={4}>
+          <FooterBottomMobile />
+        </Reveal>
 
-        <div className="footer-bottom mt-12 hidden pt-6 text-[13px] md:block lg:mt-20">
+        <Reveal
+          index={5}
+          className="footer-bottom mt-12 hidden pt-6 text-[13px] md:block lg:mt-20"
+        >
           <div className="flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
             <span>
               © {year} {site.name} · Diseñado por{' '}
@@ -287,7 +302,7 @@ export function Footer() {
               ))}
             </span>
           </div>
-        </div>
+        </Reveal>
       </div>
     </footer>
   )

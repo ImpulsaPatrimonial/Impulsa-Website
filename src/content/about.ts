@@ -100,6 +100,9 @@ export const aboutSpecialization = {
       description:
         'Del diagnóstico a la defensa para quienes realizan actividades vulnerables.',
       href: '/servicios/prevencion-de-lavado-de-dinero',
+      image: 'servicio-pld',
+      imageAlt: 'Abogado trabajando junto a una estatuilla de la justicia',
+      objectPosition: '92% center',
     },
     {
       number: '02',
@@ -107,6 +110,9 @@ export const aboutSpecialization = {
       description:
         'Del análisis a la defensa de operaciones con partes relacionadas.',
       href: '/servicios/precios-de-transferencia',
+      image: 'servicio-precios-transferencia',
+      imageAlt: 'Reportes financieros, libreta y calculadora sobre un escritorio',
+      objectPosition: 'center 60%',
     },
     {
       number: '03',
@@ -114,45 +120,11 @@ export const aboutSpecialization = {
       description:
         'De la constitución a la reorganización de su empresa en México.',
       href: '/servicios/legal-corporativo',
+      image: 'servicio-legal-corporativo',
+      imageAlt: 'Sala de juntas con vista a la ciudad',
+      objectPosition: '58% center',
     },
   ],
-} as const
-
-export const aboutCredentials = {
-  eyebrow: 'Participación institucional',
-  title:
-    'Presencia en los organismos que definen la práctica de prevención de lavado de dinero en México',
-  lead: 'Por medio de nuestra socia directora, la Mtra. Angélica María Ruiz López, la firma participa en:',
-  linkedInLabel: 'Ver perfil de la socia directora en LinkedIn',
-  items: [
-    {
-      label: 'IMCP · Desde 2021',
-      text: 'Presidencia de la Comisión Nacional de Prevención de Lavado de Dinero y Anticorrupción',
-    },
-    {
-      label: 'COPARMEX',
-      text: 'Vicepresidencia de Prevención de Lavado de Dinero de la Comisión Fiscal Nacional',
-    },
-    {
-      label: 'Publicaciones · Editorial IMCP',
-      // DECISIÓN: títulos de libros en <em>, como en el HTML de referencia.
-      text: 'Antilavado de dinero y sus conceptos básicos (2026) y Precios de Transferencia en Iberoamérica (2025)',
-      emphasized: [
-        'Antilavado de dinero y sus conceptos básicos',
-        'Precios de Transferencia en Iberoamérica',
-      ] as const,
-    },
-  ],
-  // DECISIÓN: se mantiene la fila de cifras del HTML actual (docs/03 nota: quitar si el cliente confirma el rediseño).
-  bottomStats: [
-    { value: '2012', label: 'Año de fundación' },
-    { value: '15', label: 'Sectores atendidos' },
-    { value: '3', label: 'Continentes con clientes' },
-  ],
-  logos: {
-    coparmexAlt: 'COPARMEX',
-    imcpAlt: 'Instituto Mexicano de Contadores Públicos, Región Noreste',
-  },
 } as const
 
 export const aboutEventsBlog = {

@@ -1,15 +1,16 @@
-import { AboutCredentials } from '@/components/sections/AboutCredentials'
+import { ExpertiseCard } from '@/components/about/ExpertiseCard'
+import { Timeline } from '@/components/about/Timeline'
 import { AboutPrinciples } from '@/components/sections/AboutPrinciples'
 import { AboutStats } from '@/components/sections/AboutStats'
 import { BlogSection } from '@/components/blog/BlogSection'
 import { CtaSection } from '@/components/sections/CtaSection'
 import { Eyebrow } from '@/components/sections/Eyebrow'
+import { InstitutionalSection } from '@/components/sections/InstitutionalSection'
 import { MethodologySteps } from '@/components/sections/MethodologySteps'
+import { Reveal } from '@/components/motion/Reveal'
 import { PageHero } from '@/components/sections/PageHero'
 import { SectorsMarquee } from '@/components/sections/SectorsMarquee'
 import { Seo } from '@/components/sections/Seo'
-import { SpecializationCard } from '@/components/sections/SpecializationCard'
-import { TimelineRow } from '@/components/sections/TimelineRow'
 import {
   aboutCta,
   aboutEventsBlog,
@@ -22,6 +23,15 @@ import { heroes } from '@/content/heroes'
 import heroImage from '@/assets/images/servicio-legal-corporativo.jpg'
 import firmaImg from '@/assets/images/nosotros-la-firma.jpg'
 import trayectoriaImg from '@/assets/images/nosotros-trayectoria.jpg'
+import servicioPld from '@/assets/images/servicio-pld.jpg'
+import servicioPt from '@/assets/images/servicio-precios-transferencia.jpg'
+import servicioLegal from '@/assets/images/servicio-legal-corporativo.jpg'
+
+const specializationImages = {
+  'servicio-pld': servicioPld,
+  'servicio-precios-transferencia': servicioPt,
+  'servicio-legal-corporativo': servicioLegal,
+} as const
 
 export default function About() {
   const { badge, title, imageClassName, overlay } = heroes.about
@@ -44,13 +54,20 @@ export default function About() {
       {/* La firma · base: título → foto → párrafos → cifras; lg: 2 col */}
       <section className="py-[72px] md:py-[88px] lg:py-[120px]">
         <div className="wrap about-firm">
-          <Eyebrow className="about-firm-eyebrow">
-            {aboutFirm.eyebrow}
-          </Eyebrow>
-          <h2 className="about-firm-title h2-section xl:text-[52px]">
+          <Reveal className="about-firm-eyebrow" index={0}>
+            <Eyebrow>{aboutFirm.eyebrow}</Eyebrow>
+          </Reveal>
+          <Reveal
+            as="h2"
+            className="about-firm-title h2-section xl:text-[52px]"
+            index={1}
+          >
             {aboutFirm.title}
-          </h2>
-          <div className="about-firm-photo relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[440px]">
+          </Reveal>
+          <Reveal
+            className="about-firm-photo relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[440px]"
+            index={2}
+          >
             <img
               src={firmaImg}
               alt={aboutFirm.imageAlt}
@@ -59,15 +76,17 @@ export default function About() {
               height={440}
               loading="lazy"
             />
-          </div>
+          </Reveal>
           <div className="about-firm-body">
-            <div className="lead mt-0 flex flex-col gap-[18px] text-ink lg:mt-9 lg:gap-5">
-              {aboutFirm.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)} className="m-0">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+            <Reveal index={3}>
+              <div className="lead mt-0 flex flex-col gap-[18px] text-ink lg:mt-9 lg:gap-5">
+                {aboutFirm.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)} className="m-0">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
             <AboutStats />
           </div>
         </div>
@@ -77,11 +96,18 @@ export default function About() {
 
       {/* Trayectoria */}
       <section className="section-y">
-        <div className="wrap grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-[72px]">
+        <div className="wrap grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:items-stretch lg:gap-[72px]">
           <div className="flex flex-col gap-[14px] lg:gap-[22px]">
-            <Eyebrow>{aboutTrajectory.eyebrow}</Eyebrow>
-            <h2 className="h2-section">{aboutTrajectory.title}</h2>
-            <div className="relative mt-3 aspect-[4/3] overflow-hidden lg:mt-3 lg:aspect-auto lg:h-[340px]">
+            <Reveal index={0}>
+              <div className="flex flex-col gap-[14px] lg:gap-[22px]">
+                <Eyebrow>{aboutTrajectory.eyebrow}</Eyebrow>
+                <h2 className="h2-section">{aboutTrajectory.title}</h2>
+              </div>
+            </Reveal>
+            <Reveal
+              index={1}
+              className="relative mt-3 aspect-[4/3] overflow-hidden lg:mt-3 lg:aspect-auto lg:min-h-[340px] lg:flex-1 lg:-mb-8"
+            >
               <img
                 src={trayectoriaImg}
                 alt={aboutTrajectory.imageAlt}
@@ -90,48 +116,46 @@ export default function About() {
                 height={340}
                 loading="lazy"
               />
-            </div>
+            </Reveal>
           </div>
-          <div className="flex flex-col">
-            {aboutTrajectory.items.map((item, index) => (
-              <TimelineRow
-                key={item.year}
-                year={item.year}
-                text={item.text}
-                emphasized={
-                  'emphasized' in item ? item.emphasized : undefined
-                }
-                isLast={index === aboutTrajectory.items.length - 1}
-              />
-            ))}
-          </div>
+          <Reveal className="lg:pt-1.5">
+            <Timeline items={aboutTrajectory.items} />
+          </Reveal>
         </div>
       </section>
 
       {/* Especialización · 1 col base, 3 col desde md */}
       <section className="section-y">
         <div className="wrap">
-          <div className="mb-6 flex flex-col gap-[14px] lg:mb-12 lg:gap-[18px]">
+          <Reveal className="mb-6 flex flex-col gap-[14px] lg:mb-12 lg:gap-[18px]">
             <Eyebrow>{aboutSpecialization.eyebrow}</Eyebrow>
             <h2 className="h2-section">{aboutSpecialization.title}</h2>
-          </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-7">
-            {aboutSpecialization.cards.map((card) => (
-              <SpecializationCard
-                key={card.href}
-                number={card.number}
-                title={card.title}
-                description={card.description}
-                href={card.href}
-              />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
+            {aboutSpecialization.cards.map((card, i) => (
+              <Reveal key={card.href} variant="card" index={i}>
+                <ExpertiseCard
+                  number={card.number}
+                  title={card.title}
+                  description={card.description}
+                  href={card.href}
+                  image={
+                    specializationImages[
+                      card.image as keyof typeof specializationImages
+                    ]
+                  }
+                  imageAlt={card.imageAlt}
+                  objectPosition={card.objectPosition}
+                />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       <MethodologySteps />
-      <AboutCredentials />
       <SectorsMarquee />
+      <InstitutionalSection />
 
       <BlogSection
         eyebrow={aboutEventsBlog.eyebrow}
@@ -141,7 +165,7 @@ export default function About() {
         categorySlug={aboutEventsBlog.categorySlug}
       />
 
-      <CtaSection title={aboutCta.title} text={aboutCta.text} />
+      <CtaSection tone="dark" title={aboutCta.title} text={aboutCta.text} />
     </>
   )
 }

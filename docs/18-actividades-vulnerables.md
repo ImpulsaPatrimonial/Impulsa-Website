@@ -4,7 +4,7 @@ Referencias:
 
 - Escritorio: `docs/design-reference/05-actividades-vulnerables.html` (nueva), `04-servicio-pld.html`, `05-actividad-vulnerable.html`, `01-inicio.html`, `02-quienes-somos.html`.
 - Móvil: `responsive/Movil-05a-actividades.html` (nueva) y `Movil-04-servicio.html`, con sus capturas.
-- Datos: `src/content/activities.ts` (nuevo).
+- Datos: `src/content/activities-seed.ts` (nuevo).
 
 **Manda sobre** `docs/03-paginas.md` §5.1, porque el índice ya tiene diseño propio.
 
@@ -72,7 +72,7 @@ Orden: Navbar → Hero → Catálogo → CTA oscuro ("¿Realiza alguna actividad
   - El hover es el mismo de Especialización.
 - **Filtro:** del lado del cliente sobre la lista ya cargada (no hace otra consulta). Opcional: reflejarlo en `?categoria=` para poder compartir el enlace.
 - **Actividades sin foto:**
-  - Fondo degradado navy (`.ph`) con un ícono de línea de lucide al 64 px, color `sky` al 70 % y trazo 1.2, a 96 px del borde superior. El ícono de cada actividad está en `activities.ts`.
+  - Fondo degradado navy (`.ph`) con un ícono de línea de lucide al 64 px, color `sky` al 70 % y trazo 1.2, a 96 px del borde superior. El ícono de cada actividad está en `activities-seed.ts`.
   - Tiene el mismo zoom en hover.
   - La etiqueta "Foto por definir" del canvas es una anotación y **no** se implementa.
   - En cuanto el admin sube `card_image_url`, la tarjeta usa la foto.
@@ -89,7 +89,7 @@ alter table public.vulnerable_activities
   add column card_icon text;             -- nombre de ícono lucide si no hay foto
 ```
 
-- **Siembra:** las 16 de `src/content/activities.ts`.
+- **Siembra:** las 16 de `src/content/activities-seed.ts`.
   - Las 5 que ya existen conservan su slug y su contenido; solo se les agregan `category` y `card_summary`.
   - Las 11 nuevas se crean como `published`, con el resto de campos `[pendiente]`, para que la página de detalle no quede vacía.
   - Si prefieres no publicarlas aún, el índice debe mostrar solo las `published`, y los conteos de los chips se calculan sobre esa lista. Nunca uses números fijos.

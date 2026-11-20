@@ -34,7 +34,9 @@ export function SectionHeader({
           <div className="lead text-ink">{description}</div>
         ) : null}
       </div>
-      {action ? <div className="shrink-0 self-end">{action}</div> : null}
+      {action ? (
+        <div className="w-full shrink-0 md:w-auto md:self-end">{action}</div>
+      ) : null}
     </div>
   )
 }

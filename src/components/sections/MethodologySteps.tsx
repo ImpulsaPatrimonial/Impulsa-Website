@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
+import { CardLink } from '@/components/sections/CardLink'
 import { Eyebrow } from '@/components/sections/Eyebrow'
 import {
   methodologyIntro,
@@ -117,7 +118,7 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
           <div
             ref={gridRef}
             className={cn(
-              'met grid grid-cols-1 items-end gap-5 md:grid-cols-2 lg:min-h-[520px] lg:grid-cols-4',
+              'met grid grid-cols-1 items-end gap-5 md:grid-cols-2 lg:min-h-[712px] lg:grid-cols-4',
               inAnim && 'met-in',
             )}
           >
@@ -126,6 +127,7 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
                 key={step.number}
                 className={cn(
                   'mc flex flex-col justify-between gap-5 overflow-hidden p-8',
+                  step.linkLabel && step.linkHref && 'ix-host',
                   TONE_BG[step.tone],
                   'max-lg:transition-[opacity,transform] max-lg:duration-500 max-lg:ease-out motion-reduce:max-lg:transition-none',
                   !reducedMotion &&
@@ -162,10 +164,9 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
                   {step.linkLabel && step.linkHref ? (
                     <Link
                       to={step.linkHref}
-                      className="mt-2 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.03em] text-white no-underline hover:text-white"
+                      className="ix-host mt-2 self-start no-underline"
                     >
-                      {step.linkLabel}
-                      <span aria-hidden="true">→</span>
+                      <CardLink tone="light">{step.linkLabel}</CardLink>
                     </Link>
                   ) : null}
                 </div>

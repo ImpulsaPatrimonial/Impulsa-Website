@@ -3,6 +3,11 @@ import { Helmet } from 'react-helmet-async'
 import { absoluteUrl } from '@/lib/seo'
 import { site } from '@/content/site'
 
+const DEFAULT_OG_IMAGE = '/og-default.png'
+const OG_IMAGE_WIDTH = 1200
+const OG_IMAGE_HEIGHT = 630
+const OG_IMAGE_ALT = 'Impulsa Patrimonial · Asesoría legal y fiscal'
+
 type SeoProps = {
   title: string
   description?: string
@@ -31,7 +36,9 @@ export function Seo({
   const fullTitle =
     title === site.name ? title : `${title} · ${site.name}`
   const canonical = absoluteUrl(path)
-  const ogImage = image ? absoluteUrl(image) : absoluteUrl('/og-default.jpg')
+  const imagePath = image ?? DEFAULT_OG_IMAGE
+  const ogImage = absoluteUrl(imagePath)
+  const isDefaultOg = !image || image === DEFAULT_OG_IMAGE
 
   return (
     <Helmet>
@@ -46,6 +53,16 @@ export function Seo({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={ogImage} />
+      {isDefaultOg ? (
+        <>
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+          <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+          <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+        </>
+      ) : (
+        <meta property="og:image:alt" content={fullTitle} />
+      )}
       <meta property="og:locale" content="es_MX" />
       <meta property="og:site_name" content={site.name} />
       {type === 'article' && publishedTime ? (

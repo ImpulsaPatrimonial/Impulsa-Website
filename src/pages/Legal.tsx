@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/sections/Label'
+import { Reveal } from '@/components/motion/Reveal'
 import { PageHero } from '@/components/sections/PageHero'
 import { Seo } from '@/components/sections/Seo'
 import { legalCopy, legalDocuments, getLegalDocument } from '@/content/legal'
@@ -33,7 +34,7 @@ export default function Legal() {
         titleClassName="text-[30px] md:text-[40px] lg:text-[52px] xl:text-[52px]"
       />
 
-      {/* Chips documentos · solo &lt; lg */}
+      {/* Chips documentos · solo &lt; lg · índice sticky: sin Reveal */}
       <div className="wrap pt-6 lg:hidden">
         <nav
           aria-label={legalCopy.docsNavAria}
@@ -63,7 +64,7 @@ export default function Legal() {
 
       <section className="pb-[72px] pt-8 lg:pb-24 lg:pt-20">
         <div className="wrap flex flex-col items-start gap-0 lg:flex-row lg:gap-[72px]">
-          {/* Aside documentos · lg+ */}
+          {/* Aside documentos · lg+ · sticky: sin Reveal */}
           <aside className="sticky top-[120px] hidden w-full max-w-[290px] shrink-0 flex-col gap-1 lg:flex lg:flex-[1_1_240px]">
             <Label className="mb-2.5">{legalCopy.docsLabel}</Label>
             {legalDocuments.map((item) => {
@@ -87,21 +88,23 @@ export default function Legal() {
           </aside>
 
           <article className="article-prose min-w-0 w-full max-w-[760px] flex-[999_1_560px]">
-            <Label className="mb-5 text-muted">
-              {legalCopy.updatedPrefix} {doc.updatedAt}
-            </Label>
+            <Reveal index={0}>
+              <Label className="mb-5 text-muted">
+                {legalCopy.updatedPrefix} {doc.updatedAt}
+              </Label>
+            </Reveal>
 
-            {doc.sections.map((section) => (
-              <div key={section.title} className="article-prose-chunk">
+            {doc.sections.map((section, i) => (
+              <Reveal key={section.title} index={i + 1} className="article-prose-chunk">
                 <h2>{section.title}</h2>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-              </div>
+              </Reveal>
             ))}
 
             {doc.configureCookies ? (
-              <div className="mt-8">
+              <Reveal index={doc.sections.length + 1} className="mt-8">
                 <Button
                   type="button"
                   variant="outline"
@@ -109,15 +112,18 @@ export default function Legal() {
                 >
                   {legalCopy.configureCookiesButton}
                 </Button>
-              </div>
+              </Reveal>
             ) : null}
 
-            <div className="mt-10 flex flex-col gap-2 border-l-2 border-brand bg-tint px-5 py-5 text-sm leading-[1.7] text-ink lg:mt-12 lg:px-7 lg:py-6">
+            <Reveal
+              index={doc.sections.length + (doc.configureCookies ? 2 : 1)}
+              className="mt-10 flex flex-col gap-2 border-l-2 border-brand bg-tint px-5 py-5 text-sm leading-[1.7] text-ink lg:mt-12 lg:px-7 lg:py-6"
+            >
               <Label>{legalCopy.clarificationsLabel}</Label>
               {legalCopy.clarifications.map((line) => (
                 <span key={line}>{line}</span>
               ))}
-            </div>
+            </Reveal>
           </article>
         </div>
       </section>

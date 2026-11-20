@@ -1,23 +1,18 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ChevronDown } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
-import { mainNav } from '@/content/site'
-import { cn } from '@/lib/utils'
+import { Eyebrow } from '@/components/sections/Eyebrow'
+import { ArrowSwap, Roll } from '@/components/ui/motion-parts'
+import { services } from '@/content/services'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { cn } from '@/lib/utils'
+import menuServicios from '@/assets/images/menu-servicios.jpg'
 
 type ServicesMenuProps = {
   scrolled: boolean
   linkClassName: (active: boolean) => string
-}
-
-const servicesItem = mainNav.find((item) => item.href === '/servicios')
-
-function isChildCurrent(pathname: string, hash: string, href: string) {
-  if (href.includes('#')) {
-    const [path, fragment] = href.split('#')
-    return pathname === path && hash === `#${fragment}`
-  }
-  return pathname === href
 }
 
 export function ServicesMenu({ linkClassName }: ServicesMenuProps) {
@@ -25,12 +20,12 @@ export function ServicesMenu({ linkClassName }: ServicesMenuProps) {
   const { pathname, hash } = useLocation()
   const reducedMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
-  const [panelTop, setPanelTop] = useState(0)
+  const [headerEl, setHeaderEl] = useState<HTMLElement | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
-  const linkRef = useRef<HTMLAnchorElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
-  const enterTimer = useRef<number>(0)
-  const leaveTimer = useRef<number>(0)
+  const enterTimer = useRef(0)
+  const leaveTimer = useRef(0)
 
   const active =
     pathname === '/servicios' || pathname.startsWith('/servicios/')
@@ -41,31 +36,19 @@ export function ServicesMenu({ linkClassName }: ServicesMenuProps) {
     window.clearTimeout(leaveTimer.current)
   }
 
-  const openMenu = (delay = 120) => {
+  const openSoon = (delay = 120) => {
     clearTimers()
     enterTimer.current = window.setTimeout(() => setOpen(true), delay)
   }
 
-  const closeMenu = (delay = 200) => {
+  const closeSoon = (delay = 200) => {
     clearTimers()
     leaveTimer.current = window.setTimeout(() => setOpen(false), delay)
   }
 
-  const updatePanelTop = () => {
-    const header = rootRef.current?.closest('header')
-    if (header) setPanelTop(header.getBoundingClientRect().bottom)
-  }
-
   useLayoutEffect(() => {
-    if (!open) return
-    updatePanelTop()
-    window.addEventListener('resize', updatePanelTop)
-    window.addEventListener('scroll', updatePanelTop, { passive: true })
-    return () => {
-      window.removeEventListener('resize', updatePanelTop)
-      window.removeEventListener('scroll', updatePanelTop)
-    }
-  }, [open])
+    setHeaderEl(rootRef.current?.closest('header') ?? null)
+  }, [])
 
   useEffect(() => {
     setOpen(false)
@@ -77,7 +60,7 @@ export function ServicesMenu({ linkClassName }: ServicesMenuProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpen(false)
-        linkRef.current?.focus()
+        triggerRef.current?.focus()
       }
     }
 
@@ -101,19 +84,97 @@ export function ServicesMenu({ linkClassName }: ServicesMenuProps) {
 
   useEffect(() => () => clearTimers(), [])
 
-  if (!servicesItem?.children) return null
+  const panel = (
+    <div
+      ref={panelRef}
+      id={panelId}
+      role="region"
+      aria-label="Servicios"
+      aria-hidden={!open}
+      // Capa sobre el header: no empuja el flujo (sin CLS) ni participa en Reveal
+      className={cn(
+        'absolute inset-x-0 top-full z-[60] pt-3',
+        open
+          ? 'visible translate-y-0 opacity-100'
+          : 'invisible pointer-events-none -translate-y-2 opacity-0',
+        !reducedMotion &&
+          'transition-[opacity,transform] duration-300 ease-ui',
+      )}
+      onMouseEnter={() => openSoon(0)}
+      onMouseLeave={() => closeSoon(200)}
+    >
+      {/* Puente invisible entre disparador y panel */}
+      <div aria-hidden="true" className="absolute inset-x-0 -top-3 h-[46px]" />
+      <div className="wrap">
+        <div className="grid grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] gap-12 border border-line bg-white p-10 text-left shadow-[0_24px_60px_rgba(12,28,52,.14)]">
+          <div className="flex flex-col gap-[22px]">
+            <Eyebrow>Áreas de práctica</Eyebrow>
+            <Link
+              to="/servicios"
+              className="ix-host group inline-flex items-center gap-3.5 self-start font-serif text-[30px] leading-[1.2] text-navy no-underline transition-colors duration-[350ms] ease-ui hover:text-brand focus-visible:text-brand"
+              onClick={() => setOpen(false)}
+            >
+              <Roll>
+                <span className="leading-9">Explora nuestros servicios</span>
+              </Roll>
+              <ArrowSwap dir="right" className="h-5 w-5" />
+            </Link>
+            <div className="flex flex-col gap-2.5">
+              {services.map((service) => {
+                const href = `/servicios/${service.slug}`
+                const current = pathname === href
+                return (
+                  <Link
+                    key={service.slug}
+                    to={href}
+                    aria-current={current ? 'page' : undefined}
+                    className={cn(
+                      'group flex flex-col gap-1.5 border-l-2 border-brand px-[22px] py-[18px] no-underline transition-colors duration-[300ms] ease-ui',
+                      'hover:bg-tint focus-visible:bg-tint',
+                      current && 'bg-tint',
+                    )}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="font-serif text-[21px] font-normal leading-[1.25] text-navy transition-colors duration-[300ms] ease-ui group-hover:text-brand group-focus-visible:text-brand">
+                      {service.name}
+                    </span>
+                    <span className="text-sm leading-[1.6] text-muted">
+                      {service.menuDescription}
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+          <div className="relative min-h-[340px] overflow-hidden bg-navy">
+            <img
+              src={menuServicios}
+              alt="Asesor revisando un documento con una clienta"
+              className="absolute inset-0 h-full w-full object-cover object-[38%_center]"
+              width={640}
+              height={420}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 
   return (
     <div
       ref={rootRef}
       className="relative"
-      onMouseEnter={() => openMenu(120)}
-      onMouseLeave={() => closeMenu(200)}
+      onMouseEnter={() => openSoon(120)}
+      onMouseLeave={() => closeSoon(200)}
     >
-      {/* El subrayado activo va solo en el contenedor para una sola línea continua bajo "Servicios ▾". */}
-      <div className={cn(triggerClass, 'inline-flex items-center gap-1')}>
+      <div
+        className={cn(
+          triggerClass,
+          'nav-underline inline-flex items-center gap-1.5',
+        )}
+        aria-current={active ? 'page' : undefined}
+      >
         <Link
-          ref={linkRef}
           to="/servicios"
           className="bg-transparent p-0 text-inherit no-underline"
           aria-current={active ? 'page' : undefined}
@@ -127,89 +188,40 @@ export function ServicesMenu({ linkClassName }: ServicesMenuProps) {
           Servicios
         </Link>
         <button
+          ref={triggerRef}
           type="button"
           className="inline-flex cursor-pointer bg-transparent p-0 text-inherit"
           aria-expanded={open}
           aria-controls={panelId}
-          aria-label={open ? 'Cerrar menú de servicios' : 'Abrir menú de servicios'}
+          aria-label={
+            open ? 'Cerrar menú de servicios' : 'Abrir menú de servicios'
+          }
           onClick={() => setOpen((value) => !value)}
           onKeyDown={(event) => {
-            if (event.key === 'ArrowDown') {
+            if (
+              event.key === 'ArrowDown' ||
+              event.key === 'Enter' ||
+              event.key === ' '
+            ) {
               event.preventDefault()
               setOpen(true)
             }
           }}
         >
-          <span aria-hidden="true">▾</span>
+          <ChevronDown
+            className={cn(
+              'h-3 w-3',
+              !reducedMotion &&
+                'transition-transform duration-[350ms] ease-ui',
+              open && 'rotate-180',
+            )}
+            strokeWidth={2.2}
+            aria-hidden="true"
+          />
         </button>
       </div>
 
-      {open ? (
-        <div
-          ref={panelRef}
-          id={panelId}
-          role="region"
-          aria-label="Menú de servicios"
-          className={cn(
-            'fixed inset-x-0 z-[60] border-b border-line bg-white shadow-[0_10px_30px_rgba(12,28,52,0.06)]',
-            !reducedMotion &&
-              'animate-in fade-in-0 slide-in-from-top-1 duration-180',
-          )}
-          style={{ top: panelTop }}
-          onMouseEnter={() => openMenu(0)}
-          onMouseLeave={() => closeMenu(200)}
-        >
-          <div className="wrap py-7">
-            <div className="mb-5 flex justify-end">
-              <Link
-                to="/servicios"
-                className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.03em] text-brand no-underline hover:text-navy"
-                onClick={() => setOpen(false)}
-              >
-                Ver todos los servicios
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 gap-6 text-sm sm:grid-cols-2 xl:grid-cols-4">
-              {servicesItem.children.map((child) => {
-                const current = isChildCurrent(pathname, hash, child.href)
-                return (
-                  <Link
-                    key={child.href}
-                    to={child.href}
-                    aria-current={current ? 'page' : undefined}
-                    className={cn(
-                      'group flex cursor-pointer flex-col gap-1 border-l-2 py-2 pl-4 text-left no-underline transition-colors duration-180',
-                      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
-                      child.accent === 'brand' ? 'border-brand' : 'border-line',
-                      'hover:border-brand hover:bg-tint focus-visible:border-brand focus-visible:bg-tint',
-                      current && 'border-brand bg-tint',
-                    )}
-                    onClick={() => setOpen(false)}
-                  >
-                    <strong
-                      className={cn(
-                        'inline-flex items-center gap-2 font-semibold text-navy transition-colors duration-180',
-                        'group-hover:text-brand group-focus-visible:text-brand',
-                        current && 'text-brand',
-                      )}
-                    >
-                      {child.label}
-                      <span
-                        aria-hidden="true"
-                        className="inline-block translate-x-0 opacity-0 transition duration-180 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:translate-x-1 group-focus-visible:opacity-100"
-                      >
-                        →
-                      </span>
-                    </strong>
-                    <span className="text-muted">{child.description}</span>
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {headerEl ? createPortal(panel, headerEl) : null}
     </div>
   )
 }

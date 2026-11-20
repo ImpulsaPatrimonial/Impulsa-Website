@@ -2,6 +2,7 @@ import DOMPurify from 'dompurify'
 
 import { ActivityBlock } from '@/components/activities/ActivityBlock'
 import { ImagePlaceholder } from '@/components/sections/ImagePlaceholder'
+import { Reveal } from '@/components/motion/Reveal'
 import { activityDetailUi } from '@/content/activities'
 import { resolveActivityImage } from '@/lib/activity-images'
 
@@ -41,27 +42,29 @@ export function ActivityDescription({
       title={activityDetailUi.sectionTitles.descripcion}
       first
     >
-      <div className="article-prose max-w-none">
-        <div
-          className="article-prose-chunk"
-          dangerouslySetInnerHTML={{ __html: clean }}
-        />
-      </div>
-      {image ? (
-        <img
-          src={image}
-          alt={bodyImageAlt ?? ''}
-          className="mt-3.5 aspect-video w-full object-cover"
-          width={960}
-          height={540}
-          loading="lazy"
-        />
-      ) : (
-        <ImagePlaceholder
-          className="mt-3.5 aspect-video w-full"
-          label="Imagen relacionada con la actividad"
-        />
-      )}
+      <Reveal index={1}>
+        <div className="article-prose max-w-none">
+          <div
+            className="article-prose-chunk"
+            dangerouslySetInnerHTML={{ __html: clean }}
+          />
+        </div>
+        {image ? (
+          <img
+            src={image}
+            alt={bodyImageAlt ?? ''}
+            className="mt-3.5 aspect-video w-full object-cover"
+            width={960}
+            height={540}
+            loading="lazy"
+          />
+        ) : (
+          <ImagePlaceholder
+            className="mt-3.5 aspect-video w-full"
+            label="Imagen relacionada con la actividad"
+          />
+        )}
+      </Reveal>
     </ActivityBlock>
   )
 }

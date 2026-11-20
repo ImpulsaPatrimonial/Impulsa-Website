@@ -5,11 +5,3 @@ import { es } from 'date-fns/locale'
 export function formatLongDate(iso: string): string {
   return format(parseISO(iso), "d 'de' MMMM 'de' yyyy", { locale: es })
 }
-
-export function formatPostMeta(
-  authorName: string,
-  publishedAt: string,
-  readingMinutes: number,
-): string {
-  return `${authorName} · ${formatLongDate(publishedAt)} · ${readingMinutes} min de lectura`
-}

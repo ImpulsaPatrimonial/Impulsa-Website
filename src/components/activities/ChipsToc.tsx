@@ -60,7 +60,7 @@ export function ChipsToc({ sections }: ChipsTocProps) {
     >
       <div
         ref={barRef}
-        className="no-scrollbar relative flex gap-2 overflow-x-auto px-5 py-2.5 md:px-8"
+        className="wrap no-scrollbar relative flex gap-2 overflow-x-auto !py-2.5"
       >
         {sections.map((s) => (
           <a
@@ -69,7 +69,7 @@ export function ChipsToc({ sections }: ChipsTocProps) {
             data-id={s.id}
             aria-current={active === s.id ? 'true' : undefined}
             className={cn(
-              'inline-flex min-h-10 shrink-0 items-center whitespace-nowrap px-3.5 text-[13px] no-underline',
+              'ix-host inline-flex min-h-10 shrink-0 items-center whitespace-nowrap px-3.5 text-[13px] no-underline',
               active === s.id
                 ? 'bg-navy font-semibold text-white'
                 : 'bg-tint font-medium text-navy',

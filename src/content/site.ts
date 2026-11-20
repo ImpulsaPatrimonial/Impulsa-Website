@@ -108,15 +108,10 @@ export const mainNav: NavItem[] = [
       },
       {
         label: 'Legal Corporativo',
-        description: 'Constitución, operación y reorganización',
+        description:
+          'Constitución, operación y reorganización de empresas',
         href: '/servicios/legal-corporativo',
-        accent: 'line',
-      },
-      {
-        label: 'Soluciones complementarias',
-        description: 'Fiscal, contable, litigio y auditoría',
-        href: '/servicios#complementarios',
-        accent: 'line',
+        accent: 'brand',
       },
     ],
   },

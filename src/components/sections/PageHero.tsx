@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 
+import { Reveal } from '@/components/motion/Reveal'
+import { useHeroBgReveal } from '@/components/motion/useHeroBgReveal'
 import { ImagePlaceholder } from '@/components/sections/ImagePlaceholder'
 import { pageHeroOverlay } from '@/content/heroes'
 import { cn } from '@/lib/utils'
@@ -74,6 +76,11 @@ export function PageHero({
   titleClassName,
 }: PageHeroProps) {
   const hasCrumbs = Boolean(breadcrumbs && breadcrumbs.length > 0)
+  const crumbsAbove = hasCrumbs && !breadcrumbsBelowTitle
+  const bgReveal = useHeroBgReveal()
+  const badgeIndex = crumbsAbove ? 1 : 0
+  const titleIndex = badgeIndex + (badge ? 1 : 0)
+  const crumbsBelowIndex = titleIndex + 1
 
   return (
     <section
@@ -89,12 +96,15 @@ export function PageHero({
           className={cn(
             'absolute inset-0 h-full w-full object-cover',
             imageClassName,
+            bgReveal,
           )}
           width={1920}
           height={1080}
         />
       ) : (
-        <ImagePlaceholder className="absolute inset-0 h-full w-full" />
+        <ImagePlaceholder
+          className={cn('absolute inset-0 h-full w-full', bgReveal)}
+        />
       )}
       <div
         aria-hidden="true"
@@ -104,34 +114,47 @@ export function PageHero({
 
       <div className="wrap relative z-[1] flex w-full flex-col justify-end gap-3.5 pb-10 pt-[120px] lg:gap-5 lg:pb-16 lg:pt-[180px]">
         <div className="flex max-w-[900px] flex-col gap-3.5 lg:gap-5">
-          {hasCrumbs && !breadcrumbsBelowTitle ? (
-            <BreadcrumbsNav
-              breadcrumbs={breadcrumbs!}
-              className="text-sm"
-            />
+          {crumbsAbove ? (
+            <Reveal variant="hero" index={0}>
+              <BreadcrumbsNav
+                breadcrumbs={breadcrumbs!}
+                className="text-sm"
+              />
+            </Reveal>
           ) : null}
 
           {badge ? (
-            badgeHref ? (
-              <Link to={badgeHref} className="hero-badge no-underline">
-                <span aria-hidden="true" className="size-1.5 bg-sky" />
-                {badge}
-              </Link>
-            ) : (
-              <span className="hero-badge">
-                <span aria-hidden="true" className="size-1.5 bg-sky" />
-                {badge}
-              </span>
-            )
+            <Reveal variant="hero" index={badgeIndex}>
+              {badgeHref ? (
+                <Link to={badgeHref} className="hero-badge no-underline">
+                  <span aria-hidden="true" className="size-1.5 bg-sky" />
+                  {badge}
+                </Link>
+              ) : (
+                <span className="hero-badge">
+                  <span aria-hidden="true" className="size-1.5 bg-sky" />
+                  {badge}
+                </span>
+              )}
+            </Reveal>
           ) : null}
 
-          <h1 className={cn('h1-page text-white', titleClassName)}>{title}</h1>
+          <Reveal
+            variant="hero"
+            index={titleIndex}
+            as="h1"
+            className={cn('h1-page text-white', titleClassName)}
+          >
+            {title}
+          </Reveal>
 
           {hasCrumbs && breadcrumbsBelowTitle ? (
-            <BreadcrumbsNav
-              breadcrumbs={breadcrumbs!}
-              className="text-xs"
-            />
+            <Reveal variant="hero" index={crumbsBelowIndex}>
+              <BreadcrumbsNav
+                breadcrumbs={breadcrumbs!}
+                className="text-xs"
+              />
+            </Reveal>
           ) : null}
         </div>
       </div>

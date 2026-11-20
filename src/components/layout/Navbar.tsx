@@ -1,9 +1,10 @@
-import { ArrowUpRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
 import { MobileMenu } from '@/components/layout/MobileMenu'
 import { ServicesMenu } from '@/components/layout/ServicesMenu'
+import { Reveal } from '@/components/motion/Reveal'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { mainNav, site } from '@/content/site'
 import { useScrolled } from '@/hooks/useScrolled'
 import { cn } from '@/lib/utils'
@@ -39,7 +40,10 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
               : 'h-16 md:h-[72px] lg:h-[86px]',
           )}
         >
-          <div className="wrap flex h-full items-center justify-between gap-5">
+          <Reveal
+            variant="nav"
+            className="wrap flex h-full items-center justify-between gap-5"
+          >
             <Link
               to="/"
               aria-label={`${site.name}, ir a Inicio`}
@@ -93,7 +97,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
                   <Link
                     key={item.href}
                     to={item.href}
-                    className={linkClass(active)}
+                    className={cn(linkClass(active), 'nav-underline')}
                     aria-current={active ? 'page' : undefined}
                   >
                     {item.label}
@@ -110,13 +114,12 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
                 className="hidden md:inline-flex"
               >
                 <Link to="/contacto">
-                  Contactar
-                  <ArrowUpRight aria-hidden="true" />
+                  <ButtonLabel>Contactar</ButtonLabel>
                 </Link>
               </Button>
               <MobileMenu scrolled={scrolled} />
             </div>
-          </div>
+          </Reveal>
         </div>
       </header>
     </div>

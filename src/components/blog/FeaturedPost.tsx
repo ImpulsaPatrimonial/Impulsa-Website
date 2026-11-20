@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 
+import { PostMeta } from '@/components/blog/PostMeta'
 import { ImagePlaceholder } from '@/components/sections/ImagePlaceholder'
 import { Label } from '@/components/sections/Label'
 import { blogListing } from '@/content/blog'
-import { formatPostMeta } from '@/lib/format-date'
 import type { BlogPostSummary } from '@/types/blog'
 
 type FeaturedPostProps = {
@@ -43,13 +43,11 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
         <span className="text-[15px] leading-[1.7] md:text-base md:leading-[1.75]">
           {post.excerpt}
         </span>
-        <span className="text-[13px] text-muted md:text-[13px]">
-          {formatPostMeta(
-            post.authorName,
-            post.publishedAt,
-            post.readingMinutes,
-          )}
-        </span>
+        <PostMeta
+          postType={post.postType}
+          publishedAt={post.publishedAt}
+          readingMinutes={post.readingMinutes}
+        />
       </span>
     </Link>
   )

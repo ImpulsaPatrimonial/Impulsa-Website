@@ -1,10 +1,13 @@
+import { Link } from 'react-router-dom'
+
 import { CardScroller } from '@/components/sections/CardScroller'
 import { PostCard } from '@/components/sections/PostCard'
 import { SectionHeader } from '@/components/sections/SectionHeader'
-import { TextLink } from '@/components/sections/TextLink'
 import { PostCardSkeleton } from '@/components/blog/PostCardSkeleton'
+import { Reveal } from '@/components/motion/Reveal'
+import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { blogSectionDefaults } from '@/content/blog'
-import { formatPostMeta } from '@/lib/format-date'
 import { usePosts } from '@/hooks/queries/usePosts'
 
 type BlogSectionProps = {
@@ -38,31 +41,40 @@ export function BlogSection({
   return (
     <section className={className ?? 'section-y'}>
       <div className="wrap">
-        <SectionHeader
-          eyebrow={eyebrow}
-          title={title}
-          className="mb-12"
-          action={<TextLink to={linkHref}>{linkLabel}</TextLink>}
-        />
+        <Reveal>
+          <SectionHeader
+            eyebrow={eyebrow}
+            title={title}
+            className="mb-12"
+            action={
+              <Button asChild variant="primary" className="w-full md:w-auto">
+                <Link to={linkHref}>
+                  <ButtonLabel>{linkLabel}</ButtonLabel>
+                </Link>
+              </Button>
+            }
+          />
+        </Reveal>
         <CardScroller label="Artículos del blog">
           {isLoading
             ? Array.from({ length: limit }, (_, i) => (
-                <PostCardSkeleton key={i} />
+                <Reveal key={i} variant="card" index={i}>
+                  <PostCardSkeleton />
+                </Reveal>
               ))
-            : posts.map((post) => (
-                <PostCard
-                  key={post.id}
-                  href={`/blog/${post.slug}`}
-                  category={post.category?.name ?? ''}
-                  title={post.title}
-                  meta={formatPostMeta(
-                    post.authorName,
-                    post.publishedAt,
-                    post.readingMinutes,
-                  )}
-                  image={post.coverImageUrl ?? undefined}
-                  imageAlt={post.coverImageAlt ?? undefined}
-                />
+            : posts.map((post, i) => (
+                <Reveal key={post.id} variant="card" index={i}>
+                  <PostCard
+                    href={`/blog/${post.slug}`}
+                    category={post.category?.name ?? ''}
+                    title={post.title}
+                    postType={post.postType}
+                    publishedAt={post.publishedAt}
+                    readingMinutes={post.readingMinutes}
+                    image={post.coverImageUrl ?? undefined}
+                    imageAlt={post.coverImageAlt ?? undefined}
+                  />
+                </Reveal>
               ))}
         </CardScroller>
       </div>

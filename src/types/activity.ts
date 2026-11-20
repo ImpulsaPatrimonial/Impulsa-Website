@@ -1,3 +1,7 @@
+import type { ActivityCategory } from '@/content/activities-seed'
+
+export type { ActivityCategory }
+
 export type ActivityThreshold = {
   supuesto: string
   identificacion: string
@@ -43,6 +47,12 @@ export type VulnerableActivity = {
   seoTitle: string | null
   seoDescription: string | null
   updatedAt: string
+  /** Categoría del índice; puede venir de Supabase o del seed de respaldo. */
+  category?: ActivityCategory | null
+  /** Resumen corto de tarjeta; prioriza DB y cae al seed. */
+  cardSummary?: string | null
+  /** Nombre de ícono lucide si no hay foto. */
+  cardIcon?: string | null
 }
 
 export type ActivitySummary = {
@@ -55,4 +65,8 @@ export type ActivitySummary = {
   // DECISIÓN: alt y position opcionales para reutilizar el summary en cards y carrusel sin un fetch extra.
   heroImageAlt?: string | null
   heroImagePosition?: string
+  category: ActivityCategory
+  /** Texto de tarjeta (card_summary o seed); el summary largo queda para detalle. */
+  cardSummary: string
+  cardIcon: string | null
 }

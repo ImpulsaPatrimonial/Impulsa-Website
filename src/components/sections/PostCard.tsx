@@ -1,14 +1,19 @@
 import { Link } from 'react-router-dom'
 
+import { PostMeta } from '@/components/blog/PostMeta'
+import { CardLink } from '@/components/sections/CardLink'
 import { ImagePlaceholder } from '@/components/sections/ImagePlaceholder'
 import { Label } from '@/components/sections/Label'
+import { blogSectionDefaults, type PostType } from '@/content/blog'
 import { cn } from '@/lib/utils'
 
 type PostCardProps = {
   href: string
   category: string
   title: string
-  meta: string
+  postType: PostType
+  publishedAt: string
+  readingMinutes: number
   image?: string
   imageAlt?: string
   className?: string
@@ -18,7 +23,9 @@ export function PostCard({
   href,
   category,
   title,
-  meta,
+  postType,
+  publishedAt,
+  readingMinutes,
   image,
   imageAlt,
   className,
@@ -27,7 +34,7 @@ export function PostCard({
     <Link
       to={href}
       className={cn(
-        'group flex flex-col gap-2.5 text-ink no-underline md:gap-3.5',
+        'ix-host group flex flex-col gap-2.5 text-ink no-underline md:gap-3.5',
         className,
       )}
     >
@@ -49,7 +56,12 @@ export function PostCard({
       <span className="font-serif text-[21px] leading-[1.3] text-navy transition-colors group-hover:text-brand md:text-2xl">
         {title}
       </span>
-      <span className="text-[13px] text-muted">{meta}</span>
+      <PostMeta
+        postType={postType}
+        publishedAt={publishedAt}
+        readingMinutes={readingMinutes}
+      />
+      <CardLink>{blogSectionDefaults.readLabel}</CardLink>
     </Link>
   )
 }

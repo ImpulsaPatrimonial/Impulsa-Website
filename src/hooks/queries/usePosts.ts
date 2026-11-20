@@ -13,6 +13,10 @@ import type {
 const STALE_MS = 5 * 60 * 1000
 const LATENCY_MS = 300
 
+/** Columnas de listado (incluye post_type). Listo para el select de Supabase. */
+export const BLOG_POST_LIST_SELECT =
+  'id, slug, title, excerpt, cover_image_url, cover_image_alt, category_id, tags, post_type, author_name, author_role, reading_minutes, featured, status, published_at, seo_title, seo_description, updated_at' as const
+
 async function withLatency<T>(value: T): Promise<T> {
   await new Promise((resolve) => setTimeout(resolve, LATENCY_MS))
   return value
@@ -148,6 +152,10 @@ async function fetchRelatedPosts(
   return withLatency(combined)
 }
 
+async function fetchLatestPosts(limit: number): Promise<BlogPostSummary[]> {
+  return withLatency(publishedPosts().slice(0, limit).map(toSummary))
+}
+
 export function usePosts(filters: PostFilters = {}) {
   return useQuery({
     queryKey: ['posts', filters],
@@ -197,6 +205,15 @@ export function useRelatedPosts(
     queryKey: ['posts', 'related', post?.id, limit],
     queryFn: () => fetchRelatedPosts(post!, limit),
     enabled: Boolean(post?.id),
+    staleTime: STALE_MS,
+  })
+}
+
+/** Publicados más recientes por `published_at` desc. */
+export function useLatestPosts(limit: number) {
+  return useQuery({
+    queryKey: ['posts', 'latest', limit],
+    queryFn: () => fetchLatestPosts(limit),
     staleTime: STALE_MS,
   })
 }

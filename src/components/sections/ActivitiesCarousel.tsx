@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { PhotoFrame } from '@/components/sections/PhotoFrame'
@@ -64,7 +63,7 @@ export function ActivitiesCarousel({ slides }: ActivitiesCarouselProps) {
   if (!current) return null
 
   return (
-    <PhotoFrame offset="bottom-left">
+    <PhotoFrame offset="bottom-left" frameTone="tint-2">
       <div
         className="relative aspect-[4/5] overflow-hidden md:aspect-[4/3] lg:aspect-auto lg:h-[560px]"
         role="region"
@@ -122,27 +121,6 @@ export function ActivitiesCarousel({ slides }: ActivitiesCarouselProps) {
           className="absolute inset-0"
           style={{ background: OVERLAY }}
         />
-
-        {slides.length > 1 ? (
-          <>
-            <button
-              type="button"
-              aria-label="Actividad anterior"
-              className="absolute left-3 top-1/2 z-[2] grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/[.35] bg-[rgba(12,28,52,0.35)] text-white"
-              onClick={goPrev}
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Actividad siguiente"
-              className="absolute right-3 top-1/2 z-[2] grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/[.35] bg-[rgba(12,28,52,0.35)] text-white"
-              onClick={goNext}
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </>
-        ) : null}
 
         <div className="absolute bottom-5 left-8 right-8 flex flex-col items-start gap-2">
           <Link

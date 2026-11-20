@@ -11,10 +11,10 @@ import { ConsentProvider } from '@/context/ConsentProvider'
 export function SiteLayout() {
   return (
     <ConsentProvider>
-      <div className="flex min-h-screen flex-col bg-white font-sans text-ink">
+      <div className="flex min-h-[100svh] flex-col bg-white font-sans text-ink">
         <ScrollToTop />
         <Navbar />
-        <main className="flex-1">
+        <main className="flex min-h-[100svh] flex-1 flex-col">
           <Outlet />
         </main>
         <Footer />

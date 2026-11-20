@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/utils'
 
 type ActivityBlockProps = {
@@ -24,7 +25,9 @@ export function ActivityBlock({
         className,
       )}
     >
-      <h2 className="text-[26px] leading-[1.2] lg:text-[32px]">{title}</h2>
+      <Reveal>
+        <h2 className="text-[26px] leading-[1.2] lg:text-[32px]">{title}</h2>
+      </Reveal>
       {children}
     </div>
   )

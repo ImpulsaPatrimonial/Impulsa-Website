@@ -36,6 +36,10 @@ export const activityDetailUi = {
   contactFormLabel: 'Ir al formulario',
   otherEyebrow: 'Actividades vulnerables',
   otherTitle: 'Otras actividades vulnerables',
+  cta: {
+    title: '¿Realiza alguna actividad vulnerable?',
+    text: 'Le ayudamos a identificar sus obligaciones, presentar sus avisos y prepararse para una visita de verificación. Atendemos en todo México en línea y con reuniones presenciales bajo cita.',
+  },
   sectionTitles: {
     descripcion: 'Descripción de la actividad',
     obligaciones: 'Obligaciones aplicables',

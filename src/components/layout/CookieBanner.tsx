@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 import { CookiePreferencesDialog } from '@/components/layout/CookiePreferencesDialog'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { cookiesCopy } from '@/content/cookies'
 import { useConsent } from '@/hooks/useConsent'
 
@@ -23,7 +24,7 @@ export function CookieBanner() {
           <div
             role="region"
             aria-label={cookiesCopy.bannerAria}
-            className="pointer-events-auto border-t-2 border-navy bg-white px-5 pt-5 shadow-[0_-10px_30px_rgba(12,28,52,0.12)] pb-safe md:border md:border-line md:border-t-2 md:border-t-navy md:shadow-[0_14px_40px_rgba(12,28,52,0.14)] md:mx-auto md:mb-8 md:max-w-[1200px] md:px-7 md:py-[26px] md:pb-[26px]"
+            className="pointer-events-auto border-t-2 border-navy bg-white px-5 pt-5 shadow-[0_-10px_30px_rgba(12,28,52,0.12)] pb-safe md:border md:border-line md:border-t-2 md:border-t-navy md:shadow-[0_14px_40px_rgba(12,28,52,0.14)] md:mx-auto md:mb-8 md:max-w-wrap md:px-7 md:py-[26px] md:pb-[26px]"
           >
             <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between md:gap-5">
               <p className="m-0 max-w-[640px] text-[13px] leading-[1.6] text-ink md:text-sm md:leading-[1.7]">
@@ -45,7 +46,7 @@ export function CookieBanner() {
                   className="w-full md:order-3 md:w-auto"
                   onClick={acceptAll}
                 >
-                  {cookiesCopy.accept}
+                  <ButtonLabel>{cookiesCopy.accept}</ButtonLabel>
                 </Button>
                 <div className="grid grid-cols-2 gap-2.5 md:contents">
                   <Button

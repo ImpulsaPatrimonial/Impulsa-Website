@@ -13,11 +13,12 @@ export default {
     container: {
       center: true,
       padding: {
-        DEFAULT: '16px',
+        DEFAULT: '20px',
         md: '32px',
       },
       screens: {
-        '2xl': '1200px',
+        // Alineado a --content-max (crece desde 1536 / 2xl)
+        '2xl': 'var(--content-max)',
       },
     },
     extend: {
@@ -74,8 +75,18 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['"Source Serif 4 Variable"', 'Georgia', 'serif'],
-        sans: ['"Montserrat Variable"', 'system-ui', 'sans-serif'],
+        serif: [
+          '"Source Serif 4 Variable"',
+          '"Source Serif Fallback"',
+          'Georgia',
+          'serif',
+        ],
+        sans: [
+          '"Montserrat Variable"',
+          '"Montserrat Fallback"',
+          'system-ui',
+          'sans-serif',
+        ],
       },
       borderRadius: {
         none: '0',
@@ -86,7 +97,7 @@ export default {
         xl: '0',
       },
       maxWidth: {
-        wrap: '1200px',
+        wrap: 'var(--content-max)',
       },
       letterSpacing: {
         eyebrow: '.2em',
@@ -116,10 +127,17 @@ export default {
 
       transitionTimingFunction: {
         grow: 'cubic-bezier(.22,1,.36,1)',
+        ui: 'cubic-bezier(.22,1,.36,1)',
+        line: 'cubic-bezier(.65,0,.35,1)',
+        rv: 'cubic-bezier(.25,0,.25,1)',
       },
 
       keyframes: {
         marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        amq: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
@@ -134,6 +152,7 @@ export default {
       },
       animation: {
         marquee: 'marquee 80s linear infinite',
+        amq: 'amq 34s linear infinite',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },

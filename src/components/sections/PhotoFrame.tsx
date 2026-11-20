@@ -3,12 +3,15 @@ import { cn } from '@/lib/utils'
 type PhotoFrameProps = {
   children: React.ReactNode
   offset?: 'bottom-right' | 'bottom-left'
+  /** Fondo del marco decorativo. `tint-2` cuando la sección ya es `tint`. */
+  frameTone?: 'tint' | 'tint-2'
   className?: string
 }
 
 export function PhotoFrame({
   children,
   offset = 'bottom-right',
+  frameTone = 'tint',
   className,
 }: PhotoFrameProps) {
   return (
@@ -24,7 +27,8 @@ export function PhotoFrame({
       <div
         aria-hidden="true"
         className={cn(
-          'absolute bottom-0 border border-tint-3 bg-tint top-4 md:top-5 lg:top-7',
+          'absolute bottom-0 border border-tint-3 top-4 md:top-5 lg:top-7',
+          frameTone === 'tint-2' ? 'bg-tint-2' : 'bg-tint',
           offset === 'bottom-right'
             ? 'left-4 right-0 md:left-5 lg:left-7'
             : 'left-0 right-4 md:right-5 lg:right-7',

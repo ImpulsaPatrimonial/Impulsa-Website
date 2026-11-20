@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 
 import { Label } from '@/components/sections/Label'
 import { PhaseBar } from '@/components/sections/PhaseBar'
-import { TextLink } from '@/components/sections/TextLink'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { cn } from '@/lib/utils'
 import { servicesListing, type Service } from '@/content/services'
 
@@ -22,32 +22,24 @@ export function PracticeBlock({ service, imageSrc }: PracticeBlockProps) {
       <p className="m-0 text-[15px] leading-[1.7] text-ink">
         {service.listingDescription}
       </p>
-      <PhaseBar phases={service.phases} showRange />
+      <PhaseBar phases={service.phases} tiles />
       <ul className="m-0 flex list-disc flex-col gap-2 pl-[18px] text-[15px] text-ink md:gap-1.5 md:pl-5">
         {service.highlights.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
       <div className="btn-group mt-1.5">
-        <Button asChild variant={service.listingButtonVariant}>
+        <Button asChild variant="primary">
           <Link to={`/servicios/${service.slug}`}>
-            {servicesListing.knowService}
+            <ButtonLabel>{servicesListing.knowService}</ButtonLabel>
           </Link>
         </Button>
-        {service.showActivitiesLink ? (
-          <TextLink
-            to={servicesListing.activitiesHref}
-            className="min-h-12 justify-center md:min-h-0 md:justify-start"
-          >
-            {servicesListing.activitiesLink}
-          </TextLink>
-        ) : null}
       </div>
     </div>
   )
 
   const photo = (
-    <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[420px]">
+    <div className="relative aspect-[16/10] h-full min-h-0 overflow-hidden md:aspect-auto md:min-h-full lg:min-h-[420px]">
       <img
         src={imageSrc}
         alt={service.cardAlt}
@@ -61,19 +53,18 @@ export function PracticeBlock({ service, imageSrc }: PracticeBlockProps) {
   )
 
   return (
-    <article className="grid grid-cols-1 border border-line md:grid-cols-2">
-      {/* Base: foto siempre arriba; md+ respeta photoFirst */}
+    <article className="grid grid-cols-1 border border-line md:grid-cols-2 md:items-stretch">
+      {/* Base: foto siempre arriba; md+ respeta photoFirst y llena el alto de la card */}
       <div
         className={cn(
+          'min-h-0 md:h-full',
           service.photoFirst ? 'md:order-1' : 'order-first md:order-2',
         )}
       >
         {photo}
       </div>
       <div
-        className={cn(
-          service.photoFirst ? 'md:order-2' : 'md:order-1',
-        )}
+        className={cn(service.photoFirst ? 'md:order-2' : 'md:order-1')}
       >
         {text}
       </div>

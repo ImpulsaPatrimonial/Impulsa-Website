@@ -265,14 +265,14 @@ Bloque O9 · sigue docs/17 §3 y §4.
 
 ## O10 · Página general de actividades vulnerables, puente en PLD y afiliaciones
 
-Adjunta: `@docs/18-actividades-vulnerables.md @src/content/activities.ts @src/content/institutional.ts @docs/design-reference/05-actividades-vulnerables.html @docs/design-reference/04-servicio-pld.html @docs/design-reference/responsive/Movil-05a-actividades.html`
+Adjunta: `@docs/18-actividades-vulnerables.md @src/content/activities-seed.ts @src/content/institutional.ts @docs/design-reference/05-actividades-vulnerables.html @docs/design-reference/04-servicio-pld.html @docs/design-reference/responsive/Movil-05a-actividades.html`
 
 ```
 Bloque O10 · sigue docs/18.
 
 1. Afiliaciones (§1): etiqueta "Afiliaciones y certificaciones" y el texto nuevo (escritorio/móvil y tablet) en institutional.ts.
 2. PLD (§2): sustituye la tarjeta de píldoras por encabezado (eyebrow + H2 + botón primario "Ver todas" con flecha diagonal a /actividades-vulnerables) y 3 ExpertiseCard sin número; en móvil, carrusel horizontal. Agrega el mismo botón al encabezado de "Otras actividades" del detalle y el enlace en las migas.
-3. Supabase (§3.3): migración con category, card_summary y card_icon; siembra las 16 de activities.ts sin tocar slugs ni contenido de las 5 existentes; campos nuevos en el editor del admin.
+3. Supabase (§3.3): migración con category, card_summary y card_icon; siembra las 16 de activities-seed.ts sin tocar slugs ni contenido de las 5 existentes; campos nuevos en el editor del admin.
 4. /actividades-vulnerables (§3 y §4): hero con mosaico, filtros por categoría con conteo y aria-pressed, rejilla de 4 columnas con placeholder de ícono cuando no hay foto; en móvil, buscador + chips fijos + lista agrupada con miniaturas y estado sin resultados. Conteos calculados, nunca fijos.
 5. Enlaces (§5): navbar, menú móvil, footer y "Ver todas las actividades" de Inicio apuntan al índice.
 ```
