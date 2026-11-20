@@ -25,7 +25,67 @@ const ALLOWED_TAGS = [
   'a',
   'blockquote',
   'br',
+  'img',
+  'u',
+  's',
+  'del',
+  'span',
+  'table',
+  'thead',
+  'tbody',
+  'tr',
+  'th',
+  'td',
+  'colgroup',
+  'col',
 ]
+
+const ALLOWED_ATTR = [
+  'href',
+  'target',
+  'rel',
+  'id',
+  'src',
+  'alt',
+  'width',
+  'height',
+  'class',
+  'style',
+  'colspan',
+  'rowspan',
+  'align',
+]
+
+/** Solo tipografía controlada + estilos de imagen seguros. */
+function scrubInlineStyles(root: HTMLElement) {
+  for (const el of root.querySelectorAll('[style]')) {
+    const style = (el as HTMLElement).style
+    const fontFamily = style.fontFamily?.trim()
+    const fontSize = style.fontSize?.trim()
+    const width = style.width?.trim()
+    const float = style.float?.trim()
+    const display = style.display?.trim()
+    const marginLeft = style.marginLeft?.trim()
+    const marginRight = style.marginRight?.trim()
+
+    el.removeAttribute('style')
+
+    const next: string[] = []
+    if (fontFamily) next.push(`font-family: ${fontFamily}`)
+    if (fontSize && /^[\d.]+(px|rem|em|%)$/.test(fontSize)) {
+      next.push(`font-size: ${fontSize}`)
+    }
+    if (el.tagName.toLowerCase() === 'img') {
+      if (width) next.push(`width: ${width}`)
+      if (float === 'left' || float === 'right') next.push(`float: ${float}`)
+      if (display === 'block') next.push('display: block')
+      if (marginLeft === 'auto') next.push('margin-left: auto')
+      if (marginRight === 'auto') next.push('margin-right: auto')
+    }
+
+    if (next.length) el.setAttribute('style', next.join('; '))
+  }
+}
 
 /**
  * Sanitiza el HTML, asigna ids a los H2 y parte el cuerpo tras la primera
@@ -34,7 +94,7 @@ const ALLOWED_TAGS = [
 export function processArticleHtml(rawHtml: string): ProcessedArticle {
   const clean = DOMPurify.sanitize(rawHtml, {
     ALLOWED_TAGS,
-    ALLOWED_ATTR: ['href', 'target', 'rel', 'id'],
+    ALLOWED_ATTR,
   })
 
   if (typeof DOMParser === 'undefined') {
@@ -50,6 +110,8 @@ export function processArticleHtml(rawHtml: string): ProcessedArticle {
     return { beforeHtml: clean, afterHtml: '', toc: [] }
   }
 
+  scrubInlineStyles(root)
+
   const usedIds = new Set<string>()
   const toc: TocItem[] = []
   const h2Nodes = Array.from(root.querySelectorAll('h2'))
@@ -64,11 +126,9 @@ export function processArticleHtml(rawHtml: string): ProcessedArticle {
     }
     usedIds.add(id)
     h2.id = id
-    // scroll-margin-top lo define .article-prose h2 (120 px) para el índice sticky
     toc.push({ id, text })
   }
 
-  // Enlaces externos seguros
   for (const anchor of root.querySelectorAll('a[href]')) {
     const href = anchor.getAttribute('href') ?? ''
     if (/^https?:\/\//i.test(href)) {

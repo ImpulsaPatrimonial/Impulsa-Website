@@ -694,9 +694,39 @@
   }
 
   .article-prose-chunk img {
-    width: 100%;
+    max-width: 100%;
     height: auto;
     margin: 32px 0;
+  }
+
+  .article-prose-chunk u {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-prose-chunk s,
+  .article-prose-chunk del {
+    text-decoration: line-through;
+  }
+
+  .article-prose-chunk table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+  }
+
+  .article-prose-chunk th,
+  .article-prose-chunk td {
+    border: 1px solid #dde4ec;
+    padding: 12px 14px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .article-prose-chunk th {
+    background: #f1f5f9;
+    font-weight: 600;
+    color: #16325b;
   }
 
   .article-prose .article-prose-cta {
