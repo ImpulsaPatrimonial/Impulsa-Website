@@ -29,7 +29,7 @@ export function AppliesToSection({ data, video }: AppliesToSectionProps) {
           </Reveal>
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex flex-col lg:justify-center">
           {data.items.map((item, index) => {
             const n = String(index + 1).padStart(2, '0')
             const isLast = index === data.items.length - 1

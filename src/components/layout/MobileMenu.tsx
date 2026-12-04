@@ -91,7 +91,7 @@ export function MobileMenu({ scrolled }: MobileMenuProps) {
       <Dialog.Portal>
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-navy text-[#D5DEE9] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none lg:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-navy text-[#D5DEE9] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-2 data-[state=open]:duration-300 data-[state=open]:ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=closed]:duration-250 data-[state=closed]:ease-in motion-reduce:animate-none lg:hidden"
         >
           <Dialog.Title className="sr-only">Menú principal</Dialog.Title>
 
@@ -105,7 +105,7 @@ export function MobileMenu({ scrolled }: MobileMenuProps) {
             />
             <Dialog.Close
               aria-label="Cerrar menú"
-              className="grid h-11 w-11 place-items-center border border-white/30 text-white"
+              className="grid h-11 w-11 place-items-center text-white"
             >
               <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </Dialog.Close>

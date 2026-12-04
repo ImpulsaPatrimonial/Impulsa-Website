@@ -137,7 +137,7 @@ export default {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
-        /* Misma trayectoria que marquee; duración real en index.css (18s móvil / 34s md+). */
+        /* Misma trayectoria que marquee; duración real en index.css (18s móvil / 60s md+). */
         affiliations: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
@@ -153,7 +153,8 @@ export default {
       },
       animation: {
         marquee: 'marquee 80s linear infinite',
-        affiliations: 'affiliations 34s linear infinite',
+        /* Fallback; index.css @layer utilities manda (18s / 60s). */
+        affiliations: 'affiliations 18s linear infinite',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },

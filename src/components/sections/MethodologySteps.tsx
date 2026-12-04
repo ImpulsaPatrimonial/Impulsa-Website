@@ -33,33 +33,47 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
   const reducedMotion = useReducedMotion()
   // Estado "in" en React (docs/04 §6): animación escalonada de altura solo en lg+.
   const [inAnim, setInAnim] = useState(false)
-  const [mobileInView, setMobileInView] = useState(false)
+  // Móvil (< md): cada card entra sola con slide izquierda → derecha.
+  const [mobileVisible, setMobileVisible] = useState<boolean[]>(() =>
+    methodologySteps.map(() => false),
+  )
   const gridRef = useRef<HTMLDivElement>(null)
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([])
   const timerRef = useRef<number>(0)
 
   useEffect(() => {
     if (reducedMotion) {
-      setMobileInView(true)
+      setMobileVisible(methodologySteps.map(() => true))
       return
     }
 
-    const el = gridRef.current
-    if (!el || !('IntersectionObserver' in window)) {
-      setMobileInView(true)
+    if (!('IntersectionObserver' in window)) {
+      setMobileVisible(methodologySteps.map(() => true))
       return
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setMobileInView(true)
+    const observers: IntersectionObserver[] = []
+
+    cardRefs.current.forEach((el, index) => {
+      if (!el) return
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return
+          setMobileVisible((prev) => {
+            if (prev[index]) return prev
+            const next = [...prev]
+            next[index] = true
+            return next
+          })
           observer.disconnect()
-        }
-      },
-      { threshold: 0.2 },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
+        },
+        { threshold: 0.28, rootMargin: '0px 0px -10% 0px' },
+      )
+      observer.observe(el)
+      observers.push(observer)
+    })
+
+    return () => observers.forEach((observer) => observer.disconnect())
   }, [reducedMotion])
 
   useEffect(() => {
@@ -122,56 +136,57 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
               inAnim && 'met-in',
             )}
           >
-            {methodologySteps.map((step, i) => (
-              <div
-                key={step.number}
-                className={cn(
-                  'mc flex flex-col justify-between gap-5 overflow-hidden p-8',
-                  step.linkLabel && step.linkHref && 'ix-host',
-                  TONE_BG[step.tone],
-                  'max-lg:transition-[opacity,transform] max-lg:duration-500 max-lg:ease-out motion-reduce:max-lg:transition-none',
-                  !reducedMotion &&
-                    !mobileInView &&
-                    'max-lg:translate-y-3 max-lg:opacity-0',
-                  (reducedMotion || mobileInView) &&
-                    'max-lg:translate-y-0 max-lg:opacity-100',
-                )}
-                style={
-                  reducedMotion
-                    ? undefined
-                    : { transitionDelay: `${i * 120}ms` }
-                }
-              >
-                <span
+            {methodologySteps.map((step, i) => {
+              const shown = reducedMotion || mobileVisible[i]
+              return (
+                <div
+                  key={step.number}
+                  ref={(node) => {
+                    cardRefs.current[i] = node
+                  }}
                   className={cn(
-                    'font-serif text-[56px] leading-none',
-                    NUMBER_COLOR[step.tone],
+                    'mc flex flex-col justify-between gap-5 overflow-hidden p-8',
+                    step.linkLabel && step.linkHref && 'ix-host',
+                    TONE_BG[step.tone],
+                    // Solo móvil: entrada una a una con desplazamiento L→R (docs/09).
+                    'max-md:transition-[opacity,transform] max-md:duration-700 max-md:ease-out motion-reduce:max-md:transition-none',
+                    !shown && 'max-md:-translate-x-10 max-md:opacity-0',
+                    shown && 'max-md:translate-x-0 max-md:opacity-100',
                   )}
                 >
-                  {step.number}
-                </span>
-                <div className="mcx flex flex-col gap-2.5">
-                  <strong
+                  <span
                     className={cn(
-                      step.tone === 'navy'
-                        ? 'text-xl text-white'
-                        : 'text-lg text-navy',
+                      'font-serif text-[56px] leading-none',
+                      NUMBER_COLOR[step.tone],
                     )}
                   >
-                    {step.title}
-                  </strong>
-                  <span className="text-[15px] leading-[1.7]">{step.text}</span>
-                  {step.linkLabel && step.linkHref ? (
-                    <Link
-                      to={step.linkHref}
-                      className="ix-host mt-2 self-start no-underline"
+                    {step.number}
+                  </span>
+                  <div className="mcx flex flex-col gap-2.5">
+                    <strong
+                      className={cn(
+                        step.tone === 'navy'
+                          ? 'text-xl text-white'
+                          : 'text-lg text-navy',
+                      )}
                     >
-                      <CardLink tone="light">{step.linkLabel}</CardLink>
-                    </Link>
-                  ) : null}
+                      {step.title}
+                    </strong>
+                    <span className="text-[15px] leading-[1.7]">
+                      {step.text}
+                    </span>
+                    {step.linkLabel && step.linkHref ? (
+                      <Link
+                        to={step.linkHref}
+                        className="ix-host mt-2 self-start no-underline"
+                      >
+                        <CardLink tone="light">{step.linkLabel}</CardLink>
+                      </Link>
+                    ) : null}
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>

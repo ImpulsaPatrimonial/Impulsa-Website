@@ -206,8 +206,8 @@ export const services: Service[] = [
           text: 'Auditoría e informe anual, programa de capacitación, manuales y sistemas tecnológicos.',
         },
         {
-          title: 'Personas con cuentas bloqueadas por la UIF',
-          text: 'Garantía de audiencia, amparo indirecto y estrategia de defensa.',
+          title: 'Consejos de administración y alta dirección.',
+          text: 'Para quienes necesitan conocer los riesgos de lavado de dinero de su organización, definir quién se encarga de atenderlos y supervisar que se cumplan las medidas acordadas.',
         },
       ],
     },

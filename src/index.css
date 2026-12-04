@@ -57,15 +57,7 @@
     line-gap-override: 0%;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {
@@ -261,12 +253,10 @@
   }
 
   .nav-mobile-trigger-light {
-    border: 1px solid rgba(255, 255, 255, 0.4);
     color: #fff;
   }
 
   .nav-mobile-trigger-dark {
-    border: 1px solid rgba(22, 50, 91, 0.2);
     color: #16325b;
   }
 
@@ -1143,36 +1133,45 @@
     transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .met .mc:nth-child(2) {
-    transition-delay: 0.25s;
-  }
-  .met .mc:nth-child(2) .mcx {
-    transition-delay: 0.75s;
-  }
-
-  .met .mc:nth-child(3) {
-    transition-delay: 0.5s;
-  }
-  .met .mc:nth-child(3) .mcx {
-    transition-delay: 1s;
-  }
-
-  .met .mc:nth-child(4) {
-    transition-delay: 0.75s;
-  }
-  .met .mc:nth-child(4) .mcx {
-    transition-delay: 1.25s;
-  }
-
   .met .mcx {
     transition:
       opacity 0.6s ease 0.5s,
       transform 0.6s ease 0.5s;
   }
 
+  /* Móvil: entrada una a una con slide L→R (sin delays del escalonado lg). */
+  @media (max-width: 767px) {
+    .met .mc {
+      transition:
+        opacity 0.7s ease-out,
+        transform 0.7s ease-out;
+    }
+  }
+
   @media (min-width: 1024px) {
     .met .mc {
       height: 206px;
+    }
+
+    .met .mc:nth-child(2) {
+      transition-delay: 0.25s;
+    }
+    .met .mc:nth-child(2) .mcx {
+      transition-delay: 0.75s;
+    }
+
+    .met .mc:nth-child(3) {
+      transition-delay: 0.5s;
+    }
+    .met .mc:nth-child(3) .mcx {
+      transition-delay: 1s;
+    }
+
+    .met .mc:nth-child(4) {
+      transition-delay: 0.75s;
+    }
+    .met .mc:nth-child(4) .mcx {
+      transition-delay: 1.25s;
     }
 
     .met .mcx {
@@ -1714,32 +1713,6 @@
     }
   }
 
-  /* Cintilla de afiliaciones (docs/17 §2).
-     -50% exige exactamente 2 mitades idénticas.
-     Duración menor en móvil: cada mitad es más corta en px y a 34s se ve lenta. */
-  @keyframes affiliations {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  .animate-affiliations {
-    animation: affiliations 18s linear infinite;
-  }
-  /* md+: cada mitad tiene 2 ciclos de logos (~2× el ancho de docs); 60s ≈ misma velocidad percibida. */
-  @media (min-width: 768px) {
-    .animate-affiliations {
-      animation-duration: 60s;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .animate-affiliations {
-      animation: none;
-    }
-  }
-
   /* Animaciones de entrada (docs/12 §8) */
   .rv {
     opacity: 0;
@@ -1796,6 +1769,35 @@
 }
 
 @layer utilities {
+  /*
+   * Cintilla de afiliaciones (docs/17 §2).
+   * Va en utilities para ganar a la util Tailwind `animate-affiliations` (34s).
+   * -50% exige exactamente 2 mitades idénticas.
+   * Móvil 18s: a 34s se ve lenta porque cada mitad es corta en px.
+   */
+  @keyframes affiliations {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-affiliations {
+    animation: affiliations 18s linear infinite;
+  }
+  /* md+: cada mitad tiene 2 ciclos de logos; 60s ≈ misma velocidad percibida. */
+  @media (min-width: 768px) {
+    .animate-affiliations {
+      animation-duration: 60s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-affiliations {
+      animation: none;
+    }
+  }
+
   /* Contenedor de página: --content-max + padding lateral (20 / 32). */
   .wrap {
     @apply mx-auto w-full px-5 md:px-8;

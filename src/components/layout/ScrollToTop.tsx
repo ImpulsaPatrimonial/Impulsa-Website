@@ -4,16 +4,13 @@ import { useLocation } from 'react-router-dom'
 const NAV_OFFSET = 100
 
 function jumpToTop() {
-  window.scrollTo(0, 0)
-  document.documentElement.scrollTop = 0
-  document.body.scrollTop = 0
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
 }
 
 /**
  * Sube al tope en cada ruta (sin hash) y desactiva la restauración nativa del
- * navegador: en móvil, al recargar PLD o cambiar de página, el scroll previo
- * dejaba el viewport a mitad (p. ej. «Entorno regulatorio») o hacía subir la
- * página anterior antes de pintar la nueva.
+ * navegador. El salto es instantáneo (behavior: auto) para no animar la página
+ * anterior antes de pintar la nueva.
  */
 export function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -31,11 +28,7 @@ export function ScrollToTop() {
   }, [pathname, hash])
 
   useEffect(() => {
-    if (!hash) {
-      jumpToTop()
-      const t = window.setTimeout(jumpToTop, 0)
-      return () => window.clearTimeout(t)
-    }
+    if (!hash) return
 
     const id = hash.replace('#', '')
     let attempts = 0

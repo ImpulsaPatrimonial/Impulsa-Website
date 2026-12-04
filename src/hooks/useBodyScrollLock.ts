@@ -3,6 +3,8 @@ import { useEffect } from 'react'
 /**
  * Bloquea el scroll de la página mientras `locked` es true.
  * En iOS, `overflow: hidden` no basta: fija el body y restaura la posición al soltar.
+ * Si la ruta cambió mientras estaba bloqueado (p. ej. navegación desde el menú),
+ * sube al tope en lugar de restaurar el scrollY anterior.
  */
 export function useBodyScrollLock(locked: boolean): void {
   useEffect(() => {
@@ -10,6 +12,7 @@ export function useBodyScrollLock(locked: boolean): void {
 
     const { body, documentElement } = document
     const scrollY = window.scrollY
+    const pathnameAtLock = window.location.pathname
     const previous = {
       overflow: body.style.overflow,
       position: body.style.position,
@@ -36,7 +39,13 @@ export function useBodyScrollLock(locked: boolean): void {
       body.style.right = previous.right
       body.style.width = previous.width
       documentElement.style.overflow = previous.htmlOverflow
-      window.scrollTo(0, scrollY)
+
+      const navigated = window.location.pathname !== pathnameAtLock
+      window.scrollTo({
+        top: navigated ? 0 : scrollY,
+        left: 0,
+        behavior: 'auto',
+      })
     }
   }, [locked])
 }
