@@ -28,7 +28,8 @@ export function TagCloud({ tags, activeTag, className }: TagCloudProps) {
             key={tag}
             to={`/blog?etiqueta=${encodeURIComponent(tag)}`}
             className={cn(
-              'bg-tint px-3 py-1.5 text-[13px] text-navy no-underline hover:text-brand',
+              // Área táctil 44 vía pseudo; el fondo conserva py-1.5 visual
+              'relative inline-flex items-center bg-tint px-3 py-1.5 text-[13px] text-navy no-underline before:absolute before:-inset-y-2 before:inset-x-0 before:content-[""] hover:text-brand',
               active && 'bg-navy text-white hover:text-white',
             )}
           >

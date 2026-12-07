@@ -1,8 +1,11 @@
 import { ComplementBento } from '@/components/sections/ComplementBento'
 import { CtaSection } from '@/components/sections/CtaSection'
 import { Eyebrow } from '@/components/sections/Eyebrow'
+import { MethodologySteps } from '@/components/sections/MethodologySteps'
+import { Reveal } from '@/components/motion/Reveal'
 import { PageHero } from '@/components/sections/PageHero'
 import { PracticeBlock } from '@/components/sections/PracticeBlock'
+import { SectorsMarquee } from '@/components/sections/SectorsMarquee'
 import { Seo } from '@/components/sections/Seo'
 import { heroes } from '@/content/heroes'
 import { services, servicesListing } from '@/content/services'
@@ -18,7 +21,7 @@ const IMAGES: Record<string, string> = {
 }
 
 export default function Services() {
-  const { badge, title, imagePosition, overlay } = heroes.services
+  const { badge, title, imageClassName, overlay } = heroes.services
 
   return (
     <>
@@ -31,32 +34,39 @@ export default function Services() {
         badge={badge}
         title={title}
         image={heroImage}
-        imagePosition={imagePosition}
+        imageClassName={imageClassName}
         overlay={overlay}
       />
 
-      <section className="pb-[72px] pt-[104px]">
-        <div className="wrap grid grid-cols-1 items-start gap-[72px] lg:grid-cols-2">
-          <Eyebrow className="pt-3">{servicesListing.introEyebrow}</Eyebrow>
-          <p className="m-0 font-serif text-[28px] leading-[1.45] text-navy">
+      {/* Intro · padding 56 base; texto 17; lg conserva composición */}
+      <section className="py-14 lg:pb-[72px] lg:pt-[104px]">
+        <div className="wrap grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-[72px]">
+          <Reveal index={0}>
+            <Eyebrow className="lg:pt-3">{servicesListing.introEyebrow}</Eyebrow>
+          </Reveal>
+          <Reveal index={1} as="p" className="m-0 text-[17px] leading-[1.75] text-navy lg:font-serif lg:text-[28px] lg:leading-[1.45]">
             {servicesListing.intro}
-          </p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="pb-28">
-        <div className="wrap flex flex-col gap-8">
-          {services.map((service) => (
-            <PracticeBlock
-              key={service.slug}
-              service={service}
-              imageSrc={IMAGES[service.cardImage] ?? ''}
-            />
+      <section className="pb-[72px] lg:pb-28">
+        <div className="wrap flex flex-col gap-5 lg:gap-8">
+          {services.map((service, i) => (
+            <Reveal key={service.slug} variant="card" index={i}>
+              <PracticeBlock
+                service={service}
+                imageSrc={IMAGES[service.cardImage] ?? ''}
+              />
+            </Reveal>
           ))}
         </div>
       </section>
 
       <ComplementBento />
+
+      <MethodologySteps />
+      <SectorsMarquee />
 
       <CtaSection
         title={servicesListing.cta.title}

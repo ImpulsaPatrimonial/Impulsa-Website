@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import { BlogEmptyState } from '@/components/blog/BlogEmptyState'
 import { BlogPagination } from '@/components/blog/BlogPagination'
@@ -10,14 +10,14 @@ import {
   PostCardSkeleton,
 } from '@/components/blog/PostCardSkeleton'
 import { TagCloud } from '@/components/blog/TagCloud'
+import { MediaSection } from '@/components/media/MediaSection'
 import { CtaSection } from '@/components/sections/CtaSection'
+import { Reveal } from '@/components/motion/Reveal'
 import { PageHero } from '@/components/sections/PageHero'
 import { PostCard } from '@/components/sections/PostCard'
 import { Seo } from '@/components/sections/Seo'
-import { TextLink } from '@/components/sections/TextLink'
 import { blogListing } from '@/content/blog'
 import { heroes } from '@/content/heroes'
-import { formatPostMeta } from '@/lib/format-date'
 import {
   useCategories,
   useFeaturedPost,
@@ -63,7 +63,7 @@ export default function Blog() {
     excludeFeatured: isDefaultListing,
   })
 
-  const { badge, title, imagePosition, overlay } = heroes.blog
+  const { badge, title, imageClassName, overlay } = heroes.blog
 
   function updateParams(next: {
     categoria?: string | null
@@ -115,35 +115,47 @@ export default function Blog() {
         badge={badge}
         title={title}
         image={heroImage}
-        imagePosition={imagePosition}
+        imageClassName={imageClassName}
         overlay={overlay}
       />
 
-      <section className="pb-12 pt-[72px]">
-        <div className="wrap flex flex-col gap-7">
-          <div className="flex flex-wrap items-end justify-between gap-7">
-            <p className="m-0 max-w-[620px] font-serif text-2xl leading-[1.45] text-navy">
+      {/* Intro + buscador + filtros · padding 40 en base */}
+      <section className="py-10 lg:pb-12 lg:pt-[72px]">
+        <div className="wrap flex flex-col gap-5 lg:gap-7">
+          <div className="flex flex-col gap-5 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-7">
+            <Reveal
+              index={0}
+              as="p"
+              className="m-0 max-w-[620px] text-base leading-[1.7] text-ink lg:font-serif lg:text-2xl lg:leading-[1.45] lg:text-navy"
+            >
               {blogListing.intro}
-            </p>
-            <BlogSearch
-              value={q}
-              onSearch={(query) =>
-                updateParams({ q: query || null, pagina: 1 })
-              }
-            />
+            </Reveal>
+            <Reveal index={1}>
+              <BlogSearch
+                value={q}
+                onSearch={(query) =>
+                  updateParams({ q: query || null, pagina: 1 })
+                }
+              />
+            </Reveal>
           </div>
           {!loadingCats ? (
-            <CategoryFilters
-              categories={categories}
-              activeSlug={categoria}
-              onSelect={(slug) =>
-                updateParams({ categoria: slug, pagina: 1 })
-              }
-            />
+            <Reveal index={2}>
+              <CategoryFilters
+                categories={categories}
+                activeSlug={categoria}
+                onSelect={(slug) =>
+                  updateParams({ categoria: slug, pagina: 1 })
+                }
+              />
+            </Reveal>
           ) : (
-            <div className="flex gap-2.5 border-t border-line pt-7" aria-hidden>
+            <div
+              className="no-scrollbar -mr-5 flex gap-2 overflow-x-auto border-t border-line pt-4 md:mr-0"
+              aria-hidden
+            >
               {Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="h-11 w-36 animate-pulse bg-tint" />
+                <div key={i} className="h-10 w-36 shrink-0 animate-pulse bg-tint" />
               ))}
             </div>
           )}
@@ -151,66 +163,77 @@ export default function Blog() {
       </section>
 
       {showFeatured ? (
-        <section className="pb-[72px]">
+        <section className="pb-12 lg:pb-[72px]">
           <div className="wrap">
             {loadingFeatured ? (
               <FeaturedPostSkeleton />
             ) : featured ? (
-              <FeaturedPost post={featured} />
+              <Reveal variant="card">
+                <FeaturedPost post={featured} />
+              </Reveal>
             ) : null}
           </div>
         </section>
       ) : null}
 
-      <section className="pb-20">
+      <section className="pb-10 lg:pb-20">
         <div className="wrap">
           {isError ? (
             <p className="m-0 max-w-[620px] text-[17px] leading-[1.8] text-ink">
               {blogListing.loadError}{' '}
-              <TextLink to="/contacto">{blogListing.loadErrorLink}</TextLink>
+              <Link to="/contacto" className="font-semibold text-brand no-underline hover:text-navy">
+                {blogListing.loadErrorLink}
+              </Link>
             </p>
           ) : isEmpty ? (
-            <BlogEmptyState
-              onClear={() => {
-                setParams(new URLSearchParams(), { replace: false })
-              }}
-            />
+            <Reveal>
+              <BlogEmptyState
+                onClear={() => {
+                  setParams(new URLSearchParams(), { replace: false })
+                }}
+              />
+            </Reveal>
           ) : (
-            <div className="grid grid-cols-1 gap-y-12 gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-y-10 gap-x-8 md:grid-cols-2 md:gap-y-12 lg:grid-cols-3">
               {loadingPosts
                 ? Array.from({ length: skeletonCount }, (_, i) => (
                     <PostCardSkeleton key={i} />
                   ))
-                : gridItems.map((post) => (
-                    <PostCard
-                      key={post.id}
-                      href={`/blog/${post.slug}`}
-                      category={post.category?.name ?? ''}
-                      title={post.title}
-                      meta={formatPostMeta(
-                        post.category?.name ?? '',
-                        post.publishedAt,
-                        post.readingMinutes,
-                      )}
-                      image={post.coverImageUrl ?? undefined}
-                      imageAlt={post.coverImageAlt ?? undefined}
-                    />
+                : gridItems.map((post, i) => (
+                    <Reveal key={post.id} variant="card" index={i}>
+                      <PostCard
+                        href={`/blog/${post.slug}`}
+                        category={post.category?.name ?? ''}
+                        title={post.title}
+                        postType={post.postType}
+                        publishedAt={post.publishedAt}
+                        readingMinutes={post.readingMinutes}
+                        image={post.coverImageUrl ?? undefined}
+                        imageAlt={post.coverImageAlt ?? undefined}
+                      />
+                    </Reveal>
                   ))}
             </div>
           )}
         </div>
       </section>
 
-      <section className="pb-[104px]">
-        <div className="wrap flex flex-col gap-10">
-          <BlogPagination
-            page={pagina}
-            totalPages={totalPages}
-            buildHref={buildPageHref}
-          />
-          <TagCloud tags={tags} activeTag={etiqueta} />
+      <section className="pb-[72px] lg:pb-[104px]">
+        <div className="wrap flex flex-col gap-8 lg:gap-10">
+          <Reveal index={0}>
+            <BlogPagination
+              page={pagina}
+              totalPages={totalPages}
+              buildHref={buildPageHref}
+            />
+          </Reveal>
+          <Reveal index={1}>
+            <TagCloud tags={tags} activeTag={etiqueta} />
+          </Reveal>
         </div>
       </section>
+
+      <MediaSection />
 
       <CtaSection title={blogListing.cta.title} text={blogListing.cta.text} />
     </>

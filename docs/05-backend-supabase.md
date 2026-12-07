@@ -81,6 +81,8 @@ create table public.blog_posts (
   author_role text,
   author_bio text,
   reading_minutes int,
+  post_type text not null default 'articulo'
+    check (post_type in ('articulo', 'noticia', 'guia', 'evento')),
   featured boolean not null default false,
   status text not null default 'draft' check (status in ('draft', 'published')),
   published_at timestamptz,
@@ -96,6 +98,7 @@ create table public.blog_posts (
 create index blog_posts_published_idx on public.blog_posts (status, published_at desc);
 create index blog_posts_search_idx on public.blog_posts using gin (search);
 create index blog_posts_tags_idx on public.blog_posts using gin (tags);
+create index blog_posts_type_idx on public.blog_posts (post_type);
 create trigger blog_posts_updated before update on public.blog_posts
 for each row execute function public.set_updated_at();
 
@@ -301,6 +304,7 @@ Diseño funcional y sobrio con los mismos tokens (fondo `tint`, sidebar `navy`, 
 - **Login** (`/admin/login`): correo + contraseña (Supabase Auth). Recuperar contraseña por correo. Los usuarios se crean por **invitación** desde el dashboard de Supabase; el admin asigna el rol en `profiles`.
 - **Resumen**: conteo de prospectos nuevos (solo admin), últimos artículos y actividades editados, accesos rápidos.
 - **Blog**: tabla con búsqueda y filtro por estado/categoría. Formulario: título, slug (autogenerado, editable), categoría, etiquetas (chips), extracto, imagen de portada + alt, contenido (editor TipTap: H2, H3, párrafo, negritas, cursivas, listas, enlaces, cita, imagen), autor (nombre, cargo, bio), minutos de lectura (calculado de 200 palabras/min, editable), destacado, SEO (título, descripción con contador), fecha de publicación, botones Guardar borrador / Publicar / Vista previa (abre `/blog/{slug}?preview=1` usando la sesión).
+  - Select **«Tipo de publicación»** (Artículo, Noticia, Guía, Evento), requerido, por defecto Artículo; visible también en la tabla de posts.
 - **Actividades**: tabla con orden arrastrable (`sort_order`) y botón **Duplicar** (crea copia en borrador con slug `-copia`). Formulario por pestañas: General (nombre, slug, resumen, imágenes), Descripción (TipTap), Obligaciones (lista editable), Umbrales (tabla editable), Plazos, Sanciones, Preguntas frecuentes, SEO. Casilla "Mostrar en el carrusel de Inicio".
 - **Prospectos** (solo admin): tabla (fecha, nombre, empresa, servicio, urgencia, estado de la república, estatus) con filtros; detalle en panel lateral; cambiar estatus y notas; exportar CSV.
 - **Usuarios** (solo admin): lista de perfiles y cambio de rol.

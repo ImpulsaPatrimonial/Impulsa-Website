@@ -1,144 +1,222 @@
-import { useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { useState, type ReactNode } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { Mail, Menu, X } from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
 
-import { Button } from '@/components/ui/button'
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet'
-import { mainNav, site } from '@/content/site'
+  InstagramIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+} from '@/components/icons/BrandIcons'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
+import { services } from '@/content/services'
+import { site } from '@/content/site'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { getWhatsAppUrl } from '@/lib/whatsapp'
 import { cn } from '@/lib/utils'
-import logoColor from '@/assets/brand/logo-horizontal-color.png'
+import logoWhite from '@/assets/brand/logo-horizontal-blanco.png'
 
 type MobileMenuProps = {
   scrolled: boolean
 }
 
+const rowClass =
+  'flex min-h-[60px] items-center justify-between border-b border-white/[.14] font-serif text-[26px] leading-tight text-white no-underline'
+
+function MenuLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <Dialog.Close asChild>
+      <NavLink to={to} end className={rowClass}>
+        {children}
+      </NavLink>
+    </Dialog.Close>
+  )
+}
+
 export function MobileMenu({ scrolled }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
+  const [servicesOpen, setServicesOpen] = useState(true)
+  const reducedMotion = useReducedMotion()
+  useBodyScrollLock(open)
+
+  const social = [
+    {
+      label: 'Instagram',
+      href: site.social.instagram,
+      Icon: InstagramIcon,
+      external: true,
+    },
+    {
+      label: 'LinkedIn',
+      href: site.social.linkedin,
+      Icon: LinkedInIcon,
+      external: true,
+    },
+    {
+      label: 'WhatsApp',
+      href: getWhatsAppUrl(),
+      Icon: WhatsAppIcon,
+      external: true,
+    },
+    {
+      label: 'Correo',
+      href: `mailto:${site.email}`,
+      Icon: Mail,
+      external: false,
+    },
+  ] as const
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next)
+        if (next) setServicesOpen(true)
+      }}
+    >
+      <Dialog.Trigger asChild>
         <button
           type="button"
+          aria-label="Abrir menú"
           className={cn(
-            'inline-flex size-11 items-center justify-center min-[901px]:hidden',
+            'grid h-11 w-11 place-items-center lg:hidden',
             scrolled ? 'nav-mobile-trigger-dark' : 'nav-mobile-trigger-light',
           )}
-          aria-label="Abrir menú"
         >
-          <Menu className="size-5" aria-hidden="true" />
+          <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
-      </SheetTrigger>
-      <SheetContent
-        side="right"
-        className="w-full border-l-0 bg-white p-0 sm:max-w-full [&>button]:hidden"
-      >
-        <SheetHeader className="flex-row items-center justify-between space-y-0 border-b border-line px-4 py-4 text-left">
-          <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
-          <Link
-            to="/"
-            aria-label={`${site.name}, ir a Inicio`}
-            className="block leading-none"
-            onClick={() => setOpen(false)}
-          >
+      </Dialog.Trigger>
+
+      <Dialog.Portal>
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-navy text-[#D5DEE9] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-2 data-[state=open]:duration-300 data-[state=open]:ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=closed]:duration-250 data-[state=closed]:ease-in motion-reduce:animate-none lg:hidden"
+        >
+          <Dialog.Title className="sr-only">Menú principal</Dialog.Title>
+
+          <div className="wrap flex h-16 shrink-0 items-center justify-between">
             <img
-              src={logoColor}
+              src={logoWhite}
               alt={`${site.name} · ${site.tagline}`}
-              className="block h-[38px] w-auto"
-              width={220}
-              height={38}
+              className="h-8 w-auto"
+              width={180}
+              height={32}
             />
-          </Link>
-          <SheetClose asChild>
-            <button
-              type="button"
-              className="nav-mobile-trigger-dark inline-flex size-11 items-center justify-center"
+            <Dialog.Close
               aria-label="Cerrar menú"
+              className="grid h-11 w-11 place-items-center text-white"
             >
-              <X className="size-5" aria-hidden="true" />
-            </button>
-          </SheetClose>
-        </SheetHeader>
+              <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+            </Dialog.Close>
+          </div>
 
-        <nav aria-label="Principal móvil" className="flex flex-col px-4 py-6">
-          {mainNav.map((item) => {
-            if (item.children) {
-              const servicesActive =
-                pathname === '/servicios' || pathname.startsWith('/servicios/')
+          <nav
+            aria-label="Principal"
+            className="wrap flex flex-1 flex-col pt-4"
+          >
+            <MenuLink to="/">Inicio</MenuLink>
+            <MenuLink to="/quienes-somos">Quiénes somos</MenuLink>
 
-              return (
-                <div key={item.href} className="border-b border-line">
-                  <Link
-                    to="/servicios"
+            <div className="border-b border-white/[.14]">
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                aria-controls="mobile-services"
+                onClick={() => setServicesOpen((value) => !value)}
+                className="flex min-h-[60px] w-full items-center justify-between bg-transparent p-0 text-left font-serif text-[26px] leading-tight text-white"
+              >
+                Servicios
+                <span
+                  className="relative h-[18px] w-[18px] shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="absolute left-0 top-1/2 h-[1.5px] w-[18px] -translate-y-1/2 bg-white" />
+                  <span
                     className={cn(
-                      'block py-4 text-base no-underline',
-                      servicesActive
-                        ? 'font-semibold text-brand'
-                        : 'font-medium text-navy',
+                      'absolute left-0 top-1/2 h-[1.5px] w-[18px] -translate-y-1/2 bg-white',
+                      !reducedMotion &&
+                        'transition-[transform,opacity] duration-300 ease-ui',
+                      servicesOpen
+                        ? 'rotate-180 opacity-0'
+                        : 'rotate-90 opacity-100',
                     )}
-                    aria-current={servicesActive ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                  <div className="flex flex-col gap-3 pb-4 pl-3">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        to={child.href}
-                        className={cn(
-                          'border-l-2 py-1 pl-3 text-sm text-navy no-underline',
-                          child.accent === 'brand' ? 'border-brand' : 'border-line',
-                        )}
-                        onClick={() => setOpen(false)}
-                      >
-                        <span className="block font-semibold">{child.label}</span>
-                        <span className="block text-muted">{child.description}</span>
-                      </Link>
+                  />
+                </span>
+              </button>
+              <div
+                id="mobile-services"
+                className={cn(
+                  'grid',
+                  !reducedMotion &&
+                    'transition-[grid-template-rows] duration-[350ms] ease-ui',
+                  servicesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+                )}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="flex flex-col gap-1 pb-3.5">
+                    {services.map((service) => (
+                      <Dialog.Close asChild key={service.slug}>
+                        <NavLink
+                          to={`/servicios/${service.slug}`}
+                          className={({ isActive }) =>
+                            cn(
+                              'border-l-2 border-sky py-2.5 pl-3.5 text-[15px] text-[#D5DEE9] no-underline',
+                              isActive && 'text-white',
+                            )
+                          }
+                        >
+                          {service.name}
+                        </NavLink>
+                      </Dialog.Close>
                     ))}
+                    <Dialog.Close asChild>
+                      <Link
+                        to="/servicios"
+                        className="mt-2 inline-flex min-h-[44px] items-center gap-2 pl-4 text-sm font-semibold tracking-[.03em] text-sky no-underline"
+                      >
+                        Ver todos los servicios{' '}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </Dialog.Close>
                   </div>
                 </div>
-              )
-            }
+              </div>
+            </div>
 
-            const active =
-              item.href === '/'
-                ? pathname === '/'
-                : pathname === item.href || pathname.startsWith(`${item.href}/`)
+            <MenuLink to="/actividades-vulnerables">
+              Actividades vulnerables
+            </MenuLink>
+            <MenuLink to="/blog">Blog</MenuLink>
 
-            return (
-              <Link
-                key={item.href}
-                to={item.href}
-                className={cn(
-                  'border-b border-line py-4 text-base no-underline',
-                  active ? 'font-semibold text-brand' : 'font-medium text-navy',
-                )}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            )
-          })}
-        </nav>
-
-        <div className="mt-auto px-4 pb-8">
-          <Button asChild variant="primary" className="w-full">
-            <Link to="/contacto" onClick={() => setOpen(false)}>
-              Contactar
-              <ArrowUpRight aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      </SheetContent>
-    </Sheet>
+            <div className="mt-auto flex flex-col gap-5 pb-[calc(28px+env(safe-area-inset-bottom))] pt-8">
+              <Dialog.Close asChild>
+                <Link
+                  to="/contacto"
+                  className="flex min-h-[48px] items-center justify-center gap-2.5 bg-white text-sm font-semibold tracking-[.04em] text-navy no-underline"
+                >
+                  <ButtonLabel>Contactar</ButtonLabel>
+                </Link>
+              </Dialog.Close>
+              <div className="flex items-center justify-center gap-3">
+                {social.map(({ label, href, Icon, external }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    {...(external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                    aria-label={label}
+                    className="flex size-12 items-center justify-center border border-white/30 text-white"
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </nav>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

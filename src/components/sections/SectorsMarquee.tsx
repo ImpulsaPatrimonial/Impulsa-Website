@@ -15,7 +15,7 @@ export function SectorsMarquee({ className }: SectorsMarqueeProps) {
   return (
     <section
       aria-label="Sectores que atendemos"
-      className={cn('pb-14 pt-10', className)}
+      className={cn('overflow-x-clip pb-14 pt-10', className)}
     >
       <div className="wrap mb-7 flex flex-wrap items-center justify-start gap-4 text-start">
         <Eyebrow>15 sectores atendidos</Eyebrow>
@@ -30,20 +30,23 @@ export function SectorsMarquee({ className }: SectorsMarqueeProps) {
       >
         <div
           className={cn(
-            'flex w-max items-center gap-14',
+            'flex w-max items-center gap-8 md:gap-10 lg:gap-14',
             !reducedMotion &&
               'animate-marquee group-hover:[animation-play-state:paused]',
           )}
         >
           {track.map((sector, index) => (
-            <span key={`${sector}-${index}`} className="flex items-center gap-14">
-              <span className="font-serif text-[40px] leading-[1.1] text-navy whitespace-nowrap md:text-[64px]">
+            <span
+              key={`${sector}-${index}`}
+              className="flex items-center gap-8 md:gap-10 lg:gap-14"
+            >
+              <span className="whitespace-nowrap font-serif text-[36px] leading-[1.1] text-navy md:text-[48px] lg:text-[64px]">
                 {sector}
               </span>
               <img
                 src={isotipo}
                 alt=""
-                className="block h-[30px] w-auto"
+                className="block h-[22px] w-auto md:h-[26px] lg:h-[30px]"
                 width={30}
                 height={30}
               />

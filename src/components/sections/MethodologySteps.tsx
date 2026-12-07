@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
+import { CardLink } from '@/components/sections/CardLink'
 import { Eyebrow } from '@/components/sections/Eyebrow'
 import {
   methodologyIntro,
@@ -30,10 +31,50 @@ type MethodologyStepsProps = {
 
 export function MethodologySteps({ className }: MethodologyStepsProps) {
   const reducedMotion = useReducedMotion()
-  // Estado "in" en React (docs/04 §6): no usar classList manual.
+  // Estado "in" en React (docs/04 §6): animación escalonada de altura solo en lg+.
   const [inAnim, setInAnim] = useState(false)
+  // Móvil (< md): cada card entra sola con slide izquierda → derecha.
+  const [mobileVisible, setMobileVisible] = useState<boolean[]>(() =>
+    methodologySteps.map(() => false),
+  )
   const gridRef = useRef<HTMLDivElement>(null)
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([])
   const timerRef = useRef<number>(0)
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setMobileVisible(methodologySteps.map(() => true))
+      return
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      setMobileVisible(methodologySteps.map(() => true))
+      return
+    }
+
+    const observers: IntersectionObserver[] = []
+
+    cardRefs.current.forEach((el, index) => {
+      if (!el) return
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return
+          setMobileVisible((prev) => {
+            if (prev[index]) return prev
+            const next = [...prev]
+            next[index] = true
+            return next
+          })
+          observer.disconnect()
+        },
+        { threshold: 0.28, rootMargin: '0px 0px -10% 0px' },
+      )
+      observer.observe(el)
+      observers.push(observer)
+    })
+
+    return () => observers.forEach((observer) => observer.disconnect())
+  }, [reducedMotion])
 
   useEffect(() => {
     if (reducedMotion) {
@@ -80,12 +121,10 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
     <section className={cn('pb-[120px] pt-[88px]', className)}>
       <div className="wrap">
         <div className="relative">
-          <div className="mb-10 flex flex-col gap-[18px] max-[900px]:static min-[901px]:absolute min-[901px]:left-0 min-[901px]:top-0 min-[901px]:z-[1] min-[901px]:mb-0 min-[901px]:w-[calc(50%-10px)]">
+          <div className="mb-10 flex flex-col gap-[18px] max-lg:static lg:absolute lg:left-0 lg:top-0 lg:z-[1] lg:mb-0 lg:w-[calc(50%-10px)]">
             <Eyebrow>{methodologyIntro.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] md:text-[44px]">
-              {methodologyIntro.title}
-            </h2>
-            <p className="m-0 max-w-[480px] text-base leading-[1.8] text-ink">
+            <h2 className="h2-section">{methodologyIntro.title}</h2>
+            <p className="lead m-0 max-w-[480px] text-ink">
               {methodologyIntro.description}
             </p>
           </div>
@@ -93,49 +132,61 @@ export function MethodologySteps({ className }: MethodologyStepsProps) {
           <div
             ref={gridRef}
             className={cn(
-              'met grid grid-cols-1 items-end gap-5 min-[901px]:min-h-[520px] min-[901px]:grid-cols-4',
+              'met grid grid-cols-1 items-end gap-5 md:grid-cols-2 lg:min-h-[712px] lg:grid-cols-4',
               inAnim && 'met-in',
             )}
           >
-            {methodologySteps.map((step) => (
-              <div
-                key={step.number}
-                className={cn(
-                  'mc flex flex-col justify-between gap-5 overflow-hidden p-8',
-                  TONE_BG[step.tone],
-                )}
-              >
-                <span
+            {methodologySteps.map((step, i) => {
+              const shown = reducedMotion || mobileVisible[i]
+              return (
+                <div
+                  key={step.number}
+                  ref={(node) => {
+                    cardRefs.current[i] = node
+                  }}
                   className={cn(
-                    'font-serif text-[56px] leading-none',
-                    NUMBER_COLOR[step.tone],
+                    'mc flex flex-col justify-between gap-5 overflow-hidden p-8',
+                    step.linkLabel && step.linkHref && 'ix-host',
+                    TONE_BG[step.tone],
+                    // Solo móvil: entrada una a una con desplazamiento L→R (docs/09).
+                    'max-md:transition-[opacity,transform] max-md:duration-700 max-md:ease-out motion-reduce:max-md:transition-none',
+                    !shown && 'max-md:-translate-x-10 max-md:opacity-0',
+                    shown && 'max-md:translate-x-0 max-md:opacity-100',
                   )}
                 >
-                  {step.number}
-                </span>
-                <div className="mcx flex flex-col gap-2.5">
-                  <strong
+                  <span
                     className={cn(
-                      step.tone === 'navy'
-                        ? 'text-xl text-white'
-                        : 'text-lg text-navy',
+                      'font-serif text-[56px] leading-none',
+                      NUMBER_COLOR[step.tone],
                     )}
                   >
-                    {step.title}
-                  </strong>
-                  <span className="text-[15px] leading-[1.7]">{step.text}</span>
-                  {step.linkLabel && step.linkHref ? (
-                    <Link
-                      to={step.linkHref}
-                      className="mt-2 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.03em] text-white no-underline hover:text-white"
+                    {step.number}
+                  </span>
+                  <div className="mcx flex flex-col gap-2.5">
+                    <strong
+                      className={cn(
+                        step.tone === 'navy'
+                          ? 'text-xl text-white'
+                          : 'text-lg text-navy',
+                      )}
                     >
-                      {step.linkLabel}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  ) : null}
+                      {step.title}
+                    </strong>
+                    <span className="text-[15px] leading-[1.7]">
+                      {step.text}
+                    </span>
+                    {step.linkLabel && step.linkHref ? (
+                      <Link
+                        to={step.linkHref}
+                        className="ix-host mt-2 self-start no-underline"
+                      >
+                        <CardLink tone="light">{step.linkLabel}</CardLink>
+                      </Link>
+                    ) : null}
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>

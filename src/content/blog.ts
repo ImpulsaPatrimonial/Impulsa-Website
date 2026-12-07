@@ -1,3 +1,12 @@
+export const POST_TYPE_LABEL = {
+  articulo: 'Artículo',
+  noticia: 'Noticia',
+  guia: 'Guía',
+  evento: 'Evento',
+} as const
+
+export type PostType = keyof typeof POST_TYPE_LABEL
+
 export const blogListing = {
   intro:
     'Reformas, criterios y guías prácticas sobre Prevención de Lavado de Dinero, Precios de Transferencia y Legal Corporativo.',
@@ -12,6 +21,7 @@ export const blogListing = {
   loadError: 'No pudimos cargar los artículos en este momento.',
   loadErrorLink: 'Escríbanos',
   tagsLabel: 'Etiquetas',
+  prevPage: '← Anterior',
   nextPage: 'Siguiente →',
   paginationAria: 'Paginación',
   cta: {
@@ -46,6 +56,7 @@ export const blogSectionDefaults = {
   title: 'Análisis y actualizaciones',
   linkLabel: 'Ver todos los artículos',
   linkHref: '/blog',
+  readLabel: 'Leer artículo',
 } as const
 
 /** CTA de servicio insertado tras el primer H2 según la categoría del artículo. */

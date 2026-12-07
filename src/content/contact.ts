@@ -22,17 +22,26 @@ export const contactCopy = {
     'No pudimos enviar su mensaje. Intente de nuevo o escríbanos por WhatsApp.',
   rateLimitedToast:
     'Recibimos varios mensajes desde su conexión. Intente más tarde o escríbanos por WhatsApp.',
+  whatsappShortcut: {
+    title: '¿Prefiere WhatsApp?',
+    subtitle: 'Respuesta más rápida',
+    cta: 'Escribir →',
+  },
   whatsappCard: {
     label: 'WhatsApp',
     title: 'Escríbanos por WhatsApp',
     text: '+52 33 3907 9868 · con un mensaje inicial predefinido.',
-    cta: 'Iniciar conversación →',
+    cta: 'Iniciar conversación',
   },
   nationalCard: {
     label: 'Atención nacional en línea',
     text: 'Atendemos a empresas de todo México por videollamada, teléfono y correo.',
+    /** Texto corto en base (Movil-08); el largo desde md. */
+    textCompact: 'Videollamada, teléfono y correo.',
   },
   coverageLink: 'Ver oficinas y cobertura',
+  coverageOnlineBadge: 'En línea',
+  coverageOnlineBlurb: 'Videollamada, teléfono y correo.',
   coverage: {
     eyebrow: 'Cobertura',
     title: 'Atención en todo México, oficinas en el centro del país',

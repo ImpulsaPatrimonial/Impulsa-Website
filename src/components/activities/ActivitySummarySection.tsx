@@ -1,4 +1,6 @@
+import { Reveal } from '@/components/motion/Reveal'
 import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { activityDetailUi } from '@/content/activities'
 import { getWhatsAppUrlForActivity } from '@/lib/whatsapp'
 
@@ -12,14 +14,20 @@ export function ActivitySummarySection({
   activityName,
 }: ActivitySummarySectionProps) {
   return (
-    <section className="border-b border-line py-20">
-      <div className="wrap flex flex-wrap items-end justify-between gap-10">
-        <p className="m-0 max-w-[720px] font-serif text-[28px] leading-[1.45] text-navy">
+    <section className="py-12 lg:py-20">
+      <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:flex-wrap md:items-end md:gap-10">
+        <Reveal
+          index={0}
+          as="p"
+          className="m-0 max-w-[720px] font-serif text-[22px] leading-[1.45] text-navy lg:text-[28px]"
+        >
           {summary}
-        </p>
-        <div className="flex flex-wrap gap-3">
+        </Reveal>
+        <Reveal index={1} className="btn-group w-full md:w-auto">
           <Button asChild variant="primary">
-            <a href="#contacto">{activityDetailUi.evaluateLabel}</a>
+            <a href="#contacto">
+              <ButtonLabel>{activityDetailUi.evaluateLabel}</ButtonLabel>
+            </a>
           </Button>
           <Button asChild variant="outline">
             <a
@@ -30,7 +38,7 @@ export function ActivitySummarySection({
               {activityDetailUi.whatsappLabel}
             </a>
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

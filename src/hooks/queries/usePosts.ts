@@ -59,6 +59,11 @@ async function fetchPosts(
   return paginate(posts, page, pageSize, firstPageSize)
 }
 
+async function fetchLatestPosts(limit: number): Promise<BlogPostSummary[]> {
+  const posts = await listPublishedPosts({})
+  return posts.slice(0, limit)
+}
+
 export function usePosts(filters: PostFilters = {}) {
   return useQuery({
     queryKey: ['posts', filters],
@@ -108,6 +113,15 @@ export function useRelatedPosts(
     queryKey: ['posts', 'related', post?.id, limit],
     queryFn: () => listRelatedPosts(post!, limit),
     enabled: Boolean(post?.id),
+    staleTime: STALE_MS,
+  })
+}
+
+/** Publicados más recientes por `published_at` desc. */
+export function useLatestPosts(limit: number) {
+  return useQuery({
+    queryKey: ['posts', 'latest', limit],
+    queryFn: () => fetchLatestPosts(limit),
     staleTime: STALE_MS,
   })
 }

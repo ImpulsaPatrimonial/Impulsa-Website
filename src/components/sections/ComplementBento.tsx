@@ -1,5 +1,6 @@
 import { Calculator, Landmark, Scale, type LucideIcon } from 'lucide-react'
 
+import { Reveal } from '@/components/motion/Reveal'
 import { Eyebrow } from '@/components/sections/Eyebrow'
 import { complementarySection } from '@/content/services'
 import fiscales from '@/assets/images/complementarios-fiscales.jpg'
@@ -25,27 +26,28 @@ export function ComplementBento() {
   return (
     <section
       id={data.id}
-      className="scroll-mt-[100px] bg-navy py-28 text-[#C9D6E4]"
+      className="section-y scroll-mt-[76px] bg-navy text-[#C9D6E4] md:scroll-mt-[82px] lg:scroll-mt-[100px]"
     >
       <div className="wrap">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-          <div className="flex max-w-[620px] flex-col gap-[18px]">
+        <Reveal className="mb-8 flex flex-col gap-3.5 lg:mb-14 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between lg:gap-6">
+          <div className="flex max-w-[620px] flex-col gap-[14px] lg:gap-[18px]">
             <Eyebrow tone="dark">{data.eyebrow}</Eyebrow>
-            <h2 className="text-[30px] leading-[1.15] text-white md:text-[44px]">
-              {data.title}
-            </h2>
+            <h2 className="h2-section text-white">{data.title}</h2>
           </div>
-          <p className="m-0 max-w-[440px] text-base leading-[1.8] text-[#C9D6E4]">
-            {data.text}
-          </p>
-        </div>
+          <p className="lead m-0 max-w-[440px] text-[#C9D6E4]">{data.text}</p>
+        </Reveal>
 
         <div className="complement-bento">
-          {data.items.map((item) => {
+          {data.items.map((item, i) => {
             if (item.image) {
               const src = IMAGES[item.image]
               return (
-                <div key={item.title} className="complement-card complement-card-photo">
+                <Reveal
+                  key={item.title}
+                  variant="card"
+                  index={i}
+                  className="complement-card complement-card-photo"
+                >
                   <img
                     src={src}
                     alt={item.imageAlt ?? ''}
@@ -60,36 +62,41 @@ export function ComplementBento() {
                     className="absolute inset-0"
                     style={{ background: PHOTO_OVERLAY }}
                   />
-                  <h3 className="relative z-[1] m-0 font-serif text-[28px] font-medium leading-[1.2] text-white">
+                  <h3 className="relative z-[1] m-0 font-serif text-2xl font-medium leading-[1.2] text-white lg:text-[28px]">
                     {item.title}
                   </h3>
-                  <p className="relative z-[1] m-0 max-w-[440px] text-[15px] leading-[1.75] text-[#E3EAF2]">
+                  <p className="relative z-[1] m-0 max-w-[440px] text-[15px] leading-[1.7] text-[#E3EAF2] lg:leading-[1.75]">
                     {item.text}
                   </p>
-                </div>
+                </Reveal>
               )
             }
 
             const Icon = item.icon ? ICONS[item.icon] : null
             return (
-              <div key={item.title} className="complement-card">
-                <div className="flex flex-col gap-7">
-                  {Icon ? (
-                    <span
-                      className="flex size-14 items-center justify-center bg-[rgba(255,255,255,0.10)] text-white"
-                      aria-hidden="true"
-                    >
-                      <Icon className="size-6" strokeWidth={1.6} />
-                    </span>
-                  ) : null}
-                  <h3 className="m-0 font-serif text-[28px] font-medium leading-[1.2] text-white">
+              <Reveal
+                key={item.title}
+                variant="card"
+                index={i}
+                className="complement-card"
+              >
+                {Icon ? (
+                  <span
+                    className="flex size-14 items-center justify-center bg-[rgba(255,255,255,0.10)] text-white"
+                    aria-hidden="true"
+                  >
+                    <Icon className="size-6" strokeWidth={1.6} />
+                  </span>
+                ) : null}
+                <div className="flex flex-col gap-3">
+                  <h3 className="m-0 font-serif text-2xl font-medium leading-[1.2] text-white lg:text-[28px]">
                     {item.title}
                   </h3>
+                  <p className="m-0 max-w-[440px] text-[15px] leading-[1.7] text-[#C9D6E4] lg:leading-[1.75]">
+                    {item.text}
+                  </p>
                 </div>
-                <p className="m-0 max-w-[440px] text-[15px] leading-[1.75] text-[#C9D6E4]">
-                  {item.text}
-                </p>
-              </div>
+              </Reveal>
             )
           })}
         </div>

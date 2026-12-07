@@ -1,3 +1,10 @@
+import whoPld from '@/assets/video/a-quien-pld.mp4'
+import whoPldPoster from '@/assets/video/a-quien-pld-poster.jpg'
+import whoPt from '@/assets/video/a-quien-precios-transferencia.mp4'
+import whoPtPoster from '@/assets/video/a-quien-precios-transferencia-poster.jpg'
+import whoLegal from '@/assets/video/a-quien-legal-corporativo.mp4'
+import whoLegalPoster from '@/assets/video/a-quien-legal-corporativo-poster.jpg'
+
 export type ServicePhase = {
   label: string
   range: string
@@ -31,6 +38,8 @@ export type Service = {
   cardAlt: string
   /** Resumen corto para tarjetas (Inicio / Quiénes somos). */
   summary: string
+  /** Texto corto del menú desplegable de Servicios (docs/16). */
+  menuDescription: string
   /** Descripción del bloque en /servicios. */
   listingDescription: string
   valueProposition: string
@@ -38,9 +47,6 @@ export type Service = {
   highlights: [string, string, string, string]
   /** En /servicios: foto a la derecha (false) o izquierda (true). */
   photoFirst: boolean
-  /** Legal usa outline en el listado. */
-  listingButtonVariant: 'primary' | 'outline'
-  showActivitiesLink?: boolean
   regulatoryContext: {
     title: string
     paragraphs: string[]
@@ -49,10 +55,17 @@ export type Service = {
   appliesTo: {
     eyebrow: string
     title: string
-    image?: string | null
-    imageAlt?: string
     items: Array<{ title: string; text: string }>
   }
+  /** Video de «¿A quién aplica?» (docs/17 §1). */
+  whoVideo: {
+    src: string
+    poster: string
+    /** min-height de escritorio para reservar alto (CLS). */
+    minHeight: number
+  }
+  /** H2 de la sección de servicios especializados. */
+  servicesTitle: string
   services: ServiceOffering[]
   calendar?: ServiceCalendarStage[]
   activitiesBridge?: {
@@ -60,7 +73,6 @@ export type Service = {
     text: string
     links: Array<{ name: string; slug: string }>
   }
-  faqs: Array<{ q: string; a: string }>
   legalFramework: string
   ctaTitle: string
   ctaText: string
@@ -69,15 +81,11 @@ export type Service = {
   seoDescription: string
 }
 
-const PENDING = '[pendiente]'
-
 export const servicesListing = {
   introEyebrow: 'Nuestra práctica',
   intro:
     'Integramos el conocimiento contable y jurídico para identificar sus obligaciones, documentar su cumplimiento y defenderlo ante la autoridad. Cada proyecto parte del modelo de negocio y de las operaciones que su empresa efectivamente realiza.',
   knowService: 'Conocer el servicio',
-  activitiesLink: 'Actividades vulnerables',
-  activitiesHref: '/actividades-vulnerables',
   cta: {
     title: '¿No sabe qué servicio necesita?',
     text: 'Cuéntenos su actividad o giro y le orientamos sobre las obligaciones que le aplican. Atendemos en todo México en línea y con reuniones presenciales bajo cita.',
@@ -144,16 +152,17 @@ export const services: Service[] = [
     slug: 'prevencion-de-lavado-de-dinero',
     name: 'Prevención de Lavado de Dinero',
     shortName: 'PLD',
-    badge: 'Práctica principal',
-    listingLabel: '01 · Práctica principal',
+    badge: '01',
+    listingLabel: '01',
     heroImage: 'servicio-pld',
     heroPosition: 'center 42%',
     heroAlt: 'Abogado trabajando junto a una estatuilla de la justicia',
     cardImage: 'servicio-pld',
-    cardPosition: '88% center',
+    cardPosition: '85% center',
     cardAlt: 'Abogado trabajando junto a una estatuilla de la justicia',
     summary:
       'Diagnóstico, implementación y defensa para personas físicas y morales que realizan actividades vulnerables, conforme a la reforma 2025 y las Reglas de Carácter General 2026.',
+    menuDescription: 'Actividades vulnerables y sector financiero',
     listingDescription:
       'Asesoría especializada para personas físicas y morales que realizan actividades vulnerables en México, conforme a la reforma a la LFPIORPI de 2025 y las Reglas de Carácter General de 2026.',
     valueProposition:
@@ -171,8 +180,6 @@ export const services: Service[] = [
       'Auditoría, visitas de verificación y autorregularización espontánea',
     ],
     photoFirst: false,
-    listingButtonVariant: 'primary',
-    showActivitiesLink: true,
     regulatoryContext: {
       title: 'Una respuesta al entorno regulatorio',
       paragraphs: [
@@ -185,8 +192,6 @@ export const services: Service[] = [
     appliesTo: {
       eyebrow: 'A quién acompañamos',
       title: '¿A quién aplica?',
-      image: null,
-      imageAlt: 'Manos revisando expedientes y contratos',
       items: [
         {
           title: 'Personas físicas y morales con actividades vulnerables',
@@ -201,11 +206,17 @@ export const services: Service[] = [
           text: 'Auditoría e informe anual, programa de capacitación, manuales y sistemas tecnológicos.',
         },
         {
-          title: 'Personas con cuentas bloqueadas por la UIF',
-          text: 'Garantía de audiencia, amparo indirecto y estrategia de defensa.',
+          title: 'Consejos de administración y alta dirección.',
+          text: 'Para quienes necesitan conocer los riesgos de lavado de dinero de su organización, definir quién se encarga de atenderlos y supervisar que se cumplan las medidas acordadas.',
         },
       ],
     },
+    whoVideo: {
+      src: whoPld,
+      poster: whoPldPoster,
+      minHeight: 436,
+    },
+    servicesTitle: 'Del diagnóstico a la defensa',
     services: [
       {
         number: '01',
@@ -333,28 +344,6 @@ export const services: Service[] = [
         { name: 'Activos virtuales', slug: 'activos-virtuales' },
       ],
     },
-    faqs: [
-      {
-        q: '¿Cómo sé si mi actividad es vulnerable?',
-        a: 'Analizamos sus operaciones y su modelo de negocio frente a las actividades del artículo 17 de la Ley, así como los umbrales y supuestos aplicables. El diagnóstico identifica sus obligaciones y las prioridades de atención.',
-      },
-      {
-        q: '¿Qué pasa si omití avisos u otras obligaciones?',
-        a: 'La Ley prevé la autorregularización espontánea antes de que inicien las facultades de verificación, lo que permite acceder a la abstención de sanción del artículo 55. Le ayudamos a determinar las omisiones e integrar el cumplimiento correspondiente.',
-      },
-      {
-        q: '¿Cuándo entran en vigor las nuevas obligaciones?',
-        a: 'La entrada en vigor es gradual: las Reglas aplican de forma general desde el 30 de noviembre de 2026 y otras obligaciones se exigen entre 2027 y 2029, como el enfoque basado en riesgo, los mecanismos automatizados y el dictamen de auditoría.',
-      },
-      {
-        q: '¿Desarrollan el software para los mecanismos automatizados?',
-        a: 'No. Asesoramos en los requerimientos funcionales que deben atender los mecanismos automatizados, su documentación y sus pruebas de funcionamiento, sin ofrecer el desarrollo de software.',
-      },
-      {
-        q: '¿Atienden fuera de las ciudades donde tienen oficina?',
-        a: 'Sí. Atendemos en línea a empresas de todo México y ofrecemos reuniones presenciales bajo cita en Ciudad de México, Guadalajara, Morelia y Querétaro.',
-      },
-    ],
     legalFramework:
       'Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita, artículos 17 y 18, con reforma publicada en el Diario Oficial de la Federación el 16 de julio de 2025; Reglamento de dicha Ley, modificado el 27 de marzo de 2026; Reglas de Carácter General modificadas mediante Acuerdo 115/2026, publicado el 7 de agosto de 2026; y resoluciones que modifican los formatos oficiales de alta y registro y de avisos e informes, publicadas el 24 de septiembre de 2026. Las obligaciones particulares se determinan para cada actividad y operación.',
     ctaTitle: 'Conversemos sobre las obligaciones de su actividad',
@@ -365,22 +354,25 @@ export const services: Service[] = [
     seoDescription:
       'Asesoría en Prevención de Lavado de Dinero para actividades vulnerables: diagnóstico, implementación, capacitación, auditoría y defensa.',
   },
+  // PENDIENTE VALIDAR: textos propuestos (portafolios 2026). Sin calendario ni puente a actividades.
   {
     slug: 'precios-de-transferencia',
     name: 'Precios de Transferencia',
     shortName: 'PT',
-    badge: 'Práctica principal',
-    listingLabel: '02 · Práctica principal',
+    badge: '02',
+    listingLabel: '02',
     heroImage: 'servicio-precios-transferencia',
-    heroPosition: 'center 65%',
+    heroPosition: 'center 60%',
     heroAlt: 'Reportes financieros, libreta y calculadora sobre un escritorio',
     cardImage: 'servicio-precios-transferencia',
-    cardPosition: 'center 65%',
+    cardPosition: 'center 60%',
     cardAlt: 'Reportes financieros, libreta y calculadora sobre un escritorio',
     summary:
       'Identificación, documentación y defensa de operaciones con partes relacionadas en México y el extranjero, conforme a la Ley del ISR y las Directrices de la OCDE.',
+    menuDescription: 'Operaciones con partes relacionadas',
     listingDescription:
       'Asesoría especializada para empresas que celebran operaciones con partes relacionadas en México y en el extranjero, conforme a la Ley del ISR y las Directrices de la OCDE.',
+    // PENDIENTE VALIDAR: textos propuestos.
     valueProposition:
       'Asesoría especializada para empresas con operaciones con partes relacionadas en México y el extranjero.',
     phases: [
@@ -396,139 +388,141 @@ export const services: Service[] = [
       'Resoluciones anticipadas (APA) y acuerdos conclusivos',
     ],
     photoFirst: true,
-    listingButtonVariant: 'primary',
+    // PENDIENTE VALIDAR: textos propuestos.
     regulatoryContext: {
-      title: 'Una respuesta al entorno regulatorio',
+      title: 'Operaciones con partes relacionadas a valor de mercado',
       paragraphs: [
-        `${PENDING} Contexto sobre operaciones con partes relacionadas, LISR y Directrices de la OCDE.`,
-        `${PENDING} Criterios de documentación, umbrales y obligaciones de información en México.`,
+        'Las operaciones entre empresas de un mismo grupo —venta de bienes, prestación de servicios, préstamos, regalías o uso de intangibles— deben pactarse con los precios y montos que habrían utilizado partes independientes en operaciones comparables. Es el principio de plena competencia que establece la Ley del Impuesto sobre la Renta.',
+        'La LISR, el Código Fiscal de la Federación y las Directrices de la OCDE definen las obligaciones de documentación, las declaraciones informativas y los métodos aplicables. La autoridad revisa estas operaciones con detalle en auditorías, dictámenes y en la información de los grupos multinacionales.',
       ],
+      quote:
+        'El objetivo es que su empresa documente sus operaciones con partes relacionadas con soporte técnico suficiente, cumpla en tiempo sus declaraciones y reduzca el riesgo de ajustes y contingencias.',
     },
+    // PENDIENTE VALIDAR: textos propuestos.
     appliesTo: {
       eyebrow: 'A quién acompañamos',
       title: '¿A quién aplica?',
-      image: null,
       items: [
         {
-          title: `${PENDING} Grupos con partes relacionadas`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Empresas con partes relacionadas en el extranjero',
+          text: 'Que deben determinar sus ingresos y deducciones considerando los precios que habrían pactado partes independientes.',
         },
         {
-          title: `${PENDING} Empresas con operaciones internacionales`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Empresas con operaciones entre partes relacionadas en México',
+          text: 'Que deben documentar y soportar el valor de mercado de esas operaciones.',
         },
         {
-          title: `${PENDING} Contribuyentes sujetos a documentación`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Grupos empresariales multinacionales',
+          text: 'Que, según su caso, deben presentar las declaraciones informativas maestra, local y país por país.',
         },
         {
-          title: `${PENDING} Empresas en revisión o planeación`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Contribuyentes que dictaminan o presentan la ISSIF',
+          text: 'Que reportan sus operaciones con partes relacionadas en los anexos correspondientes.',
         },
       ],
     },
+    whoVideo: {
+      src: whoPt,
+      poster: whoPtPoster,
+      minHeight: 464,
+    },
+    servicesTitle: 'Del diagnóstico a la defensa',
+    // PENDIENTE VALIDAR: textos propuestos.
     services: [
       {
         number: '01',
         title: 'Identificación de partes relacionadas',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Determinamos qué personas y empresas califican como partes relacionadas y qué operaciones realiza su empresa con ellas.',
       },
       {
         number: '02',
         title: 'Análisis funcional y de riesgos',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Documentamos las funciones, los activos y los riesgos de cada parte para caracterizar correctamente cada operación.',
       },
       {
         number: '03',
         title: 'Estudio de precios de transferencia',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Elaboramos el estudio que soporta que sus operaciones se pactaron como entre partes independientes, con el método y los comparables aplicables.',
       },
       {
         number: '04',
         title: 'Declaración informativa de operaciones con partes relacionadas',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Preparamos y presentamos la declaración informativa de las operaciones celebradas con partes relacionadas.',
       },
       {
         number: '05',
         title: 'Declaraciones maestra, local y país por país',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Determinamos si su grupo está obligado y preparamos la información que se presenta a la autoridad.',
       },
       {
         number: '06',
         title: 'Anexos del dictamen fiscal e ISSIF',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Integramos la información de operaciones con partes relacionadas en los anexos del dictamen fiscal y de la ISSIF.',
       },
       {
         number: '07',
         title: 'Reestructuraciones corporativas',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Analizamos los efectos en precios de transferencia de los cambios en funciones, activos o riesgos dentro del grupo.',
       },
       {
         number: '08',
         title: 'Ajustes de precios de transferencia',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Evaluamos y documentamos los ajustes necesarios para que los resultados queden dentro del rango de mercado.',
       },
       {
         number: '09',
         title: 'Atención de requerimientos y revisiones',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Preparamos la información y acompañamos a su empresa en requerimientos, revisiones y auditorías de la autoridad.',
       },
       {
         number: '10',
-        title: 'Medios de defensa y acuerdos conclusivos (PRODECON)',
-        text: `${PENDING} Descripción del servicio.`,
+        title: 'Medios de defensa y acuerdos conclusivos',
+        text: 'Diseñamos la estrategia de defensa, incluidos los acuerdos conclusivos ante la PRODECON.',
       },
       {
         number: '11',
-        title: 'Resoluciones anticipadas (APA, art. 34-A CFF)',
-        text: `${PENDING} Descripción del servicio.`,
+        title: 'Resoluciones anticipadas (APA)',
+        text: 'Gestionamos la solicitud de resolución sobre la metodología para determinar los precios de operaciones futuras con partes relacionadas.',
+        note: 'Art. 34-A del CFF',
       },
     ],
-    faqs: [
-      {
-        q: `${PENDING} Pregunta frecuente 1`,
-        a: `${PENDING} Respuesta a validar con el despacho.`,
-      },
-      {
-        q: `${PENDING} Pregunta frecuente 2`,
-        a: `${PENDING} Respuesta a validar con el despacho.`,
-      },
-      {
-        q: `${PENDING} Pregunta frecuente 3`,
-        a: `${PENDING} Respuesta a validar con el despacho.`,
-      },
-    ],
-    legalFramework: `${PENDING} Marco normativo: LISR arts. 76, 76-A, 179 y 180, CFF y Directrices OCDE. Validar redacción con el despacho.`,
-    ctaTitle: 'Conversemos sobre las obligaciones de su actividad',
+    // PENDIENTE VALIDAR: textos propuestos.
+    legalFramework:
+      'Ley del Impuesto sobre la Renta, artículos 76, 76-A, 179 y 180; Código Fiscal de la Federación, incluido el artículo 34-A sobre resoluciones anticipadas; y Directrices de la OCDE en materia de precios de transferencia, en la medida en que sean congruentes con la legislación mexicana. Las obligaciones particulares se determinan para cada contribuyente y operación.',
+    ctaTitle: 'Conversemos sobre sus operaciones con partes relacionadas',
     ctaText:
-      'Le ayudamos a identificar qué debe cumplir, cómo acreditarlo y en qué plazos. Atendemos en todo México en línea y con reuniones presenciales bajo cita.',
+      'Le ayudamos a documentar sus operaciones, cumplir sus declaraciones y prepararse ante una revisión. Atendemos en todo México en línea y con reuniones presenciales bajo cita.',
     ctaButton: 'Solicitar asesoría en PT',
     blogCategorySlug: 'precios-de-transferencia',
     seoDescription:
       'Asesoría en Precios de Transferencia: documentación, declaraciones y defensa de operaciones con partes relacionadas.',
   },
+  // PENDIENTE VALIDAR: textos propuestos (portafolios 2026). Sin concurso mercantil (docs/17 §4). Sin calendario ni puente a actividades.
   {
     slug: 'legal-corporativo',
     name: 'Legal Corporativo',
     shortName: 'Legal Corporativo',
-    badge: 'Práctica',
+    badge: '03',
     listingLabel: '03',
     heroImage: 'servicio-legal-corporativo',
-    heroPosition: '60% center',
+    heroPosition: 'center 55%',
     heroAlt: 'Sala de consejo con vista a la ciudad',
     cardImage: 'servicio-legal-corporativo',
-    cardPosition: '60% center',
+    cardPosition: '58% center',
     cardAlt: 'Sala de consejo con vista a la ciudad',
     summary: 'Constitución, operación y reorganización de su empresa en México.',
+    menuDescription:
+      'Constitución, operación y reorganización de empresas',
     listingDescription:
       'Soluciones jurídicas para la constitución, operación y reorganización de su empresa en México, en coordinación con sus áreas fiscal y contable.',
+    // PENDIENTE VALIDAR: textos propuestos.
     valueProposition:
-      'Soluciones jurídicas para la constitución, operación y reorganización de su empresa en México.',
+      'Asesoría legal para constituir, operar y reorganizar empresas en México con certeza jurídica.',
     phases: [
       { label: 'Gobierno corporativo', range: '01–04', weight: 4 },
       { label: 'Operación', range: '05–06', weight: 2 },
       { label: 'Reorganización', range: '07–09', weight: 3 },
-      { label: 'Cumplimiento', range: '10', weight: 1.4 },
+      { label: 'Cumplimiento', range: '10', weight: 1.6 },
     ],
     highlights: [
       'Constitución de sociedades, asambleas y sesiones de consejo',
@@ -537,108 +531,106 @@ export const services: Service[] = [
       'Fusión, escisión, reestructuración y due diligence',
     ],
     photoFirst: false,
-    listingButtonVariant: 'outline',
+    // PENDIENTE VALIDAR: textos propuestos.
     regulatoryContext: {
-      title: 'Una respuesta al entorno regulatorio',
+      title: 'Certeza jurídica en cada etapa de su empresa',
       paragraphs: [
-        `${PENDING} Contexto sobre gobierno corporativo, LGSM, Código de Comercio y obligaciones societarias.`,
-        `${PENDING} Criterios de operación, reorganización y cumplimiento en México.`,
+        'La vida de una sociedad está regulada desde su constitución: estatutos, asambleas, órganos de administración, libros corporativos, poderes y contratos deben cumplir con la Ley General de Sociedades Mercantiles y el Código de Comercio.',
+        'A estas obligaciones se suman la identificación del beneficiario controlador prevista en el Código Fiscal de la Federación, la protección de datos personales y, cuando la empresa se reorganiza o concluye operaciones, los procedimientos de fusión, escisión, disolución o liquidación.',
       ],
+      quote:
+        'El objetivo es que su empresa tenga su documentación corporativa en orden, tome decisiones con respaldo legal y pueda crecer o reorganizarse sin contingencias.',
     },
+    // PENDIENTE VALIDAR: textos propuestos.
     appliesTo: {
       eyebrow: 'A quién acompañamos',
       title: '¿A quién aplica?',
-      image: null,
       items: [
         {
-          title: `${PENDING} Sociedades mercantiles`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Empresas que inician operaciones en México',
+          text: 'Constitución de sociedades, estatutos, poderes y registros iniciales, incluidas empresas con socios extranjeros.',
         },
         {
-          title: `${PENDING} Grupos en reorganización`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Sociedades en operación',
+          text: 'Asambleas, sesiones de consejo, libros corporativos, contratos y representación legal.',
         },
         {
-          title: `${PENDING} Empresas en etapa de constitución`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Grupos corporativos que se reorganizan',
+          text: 'Fusiones, escisiones y reestructuras para ordenar su operación y su estructura accionaria.',
         },
         {
-          title: `${PENDING} Operaciones que requieren due diligence`,
-          text: `${PENDING} Descripción del perfil de cliente.`,
+          title: 'Empresas que concluyen operaciones',
+          text: 'Disolución y liquidación de la sociedad.',
         },
       ],
     },
+    whoVideo: {
+      src: whoLegal,
+      poster: whoLegalPoster,
+      minHeight: 383,
+    },
+    servicesTitle: 'De la constitución a la reorganización',
+    // PENDIENTE VALIDAR: textos propuestos. Sin concurso mercantil.
     services: [
       {
         number: '01',
         title: 'Constitución de sociedades',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Definimos con usted el tipo de sociedad, redactamos los estatutos y acompañamos su constitución e inscripciones.',
       },
       {
         number: '02',
         title: 'Asambleas y sesiones de consejo',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Preparamos convocatorias, actas y resoluciones de asambleas de socios o accionistas y de sesiones del consejo.',
       },
       {
         number: '03',
         title: 'Libros corporativos',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Integramos y actualizamos los libros de actas, de registro de socios o accionistas y de variaciones de capital.',
       },
       {
         number: '04',
         title: 'Beneficiario controlador',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Identificamos a los beneficiarios controladores e integramos y conservamos la información que exige la ley.',
       },
       {
         number: '05',
         title: 'Contratos de negocios',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Redactamos y revisamos contratos comerciales, de prestación de servicios, de confidencialidad y entre empresas del grupo.',
       },
       {
         number: '06',
         title: 'Poderes y representación legal',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Estructuramos los poderes y las facultades de sus representantes conforme a las necesidades de la operación.',
       },
       {
         number: '07',
         title: 'Fusión y escisión',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Planeamos y ejecutamos fusiones y escisiones, con los acuerdos, publicaciones y registros correspondientes.',
       },
       {
         number: '08',
         title: 'Reestructuración corporativa',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Reordenamos la estructura accionaria y operativa del grupo con su análisis legal.',
       },
       {
         number: '09',
-        title: 'Disolución, liquidación y concurso mercantil',
-        text: `${PENDING} Descripción del servicio.`,
+        title: 'Disolución y liquidación',
+        text: 'Acompañamos el cierre ordenado de sociedades, desde el acuerdo de disolución hasta la liquidación.',
       },
       {
         number: '10',
         title: 'Due diligence y compliance',
-        text: `${PENDING} Descripción del servicio.`,
+        text: 'Revisamos la situación legal de su empresa o de una adquisición e implementamos un programa de cumplimiento a su medida.',
+        note: 'Cumplimiento',
       },
     ],
-    faqs: [
-      {
-        q: `${PENDING} Pregunta frecuente 1`,
-        a: `${PENDING} Respuesta a validar con el despacho.`,
-      },
-      {
-        q: `${PENDING} Pregunta frecuente 2`,
-        a: `${PENDING} Respuesta a validar con el despacho.`,
-      },
-      {
-        q: `${PENDING} Pregunta frecuente 3`,
-        a: `${PENDING} Respuesta a validar con el despacho.`,
-      },
-    ],
-    legalFramework: `${PENDING} Marco normativo: LGSM, Código de Comercio, CFF, Ley de Concursos Mercantiles, LFPDPPP. Validar redacción con el despacho.`,
-    ctaTitle: 'Conversemos sobre las obligaciones de su actividad',
+    // PENDIENTE VALIDAR: textos propuestos. Sin Ley de Concursos Mercantiles.
+    legalFramework:
+      'Ley General de Sociedades Mercantiles; Código de Comercio; Código Fiscal de la Federación, en lo relativo al beneficiario controlador; y Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Las obligaciones particulares se determinan para cada sociedad y operación.',
+    ctaTitle: 'Conversemos sobre la estructura de su empresa',
     ctaText:
-      'Le ayudamos a identificar qué debe cumplir, cómo acreditarlo y en qué plazos. Atendemos en todo México en línea y con reuniones presenciales bajo cita.',
-    ctaButton: 'Solicitar asesoría en Legal Corporativo',
+      'Le ayudamos a constituir, ordenar o reorganizar su empresa con certeza jurídica. Atendemos en todo México en línea y con reuniones presenciales bajo cita.',
+    ctaButton: 'Solicitar asesoría legal',
     blogCategorySlug: 'legal-corporativo',
     seoDescription:
       'Asesoría en Legal Corporativo: constitución, gobierno corporativo, contratos, reorganización y cumplimiento.',

@@ -50,7 +50,7 @@ import type { Config } from 'tailwindcss'
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
-    container: { center: true, padding: { DEFAULT: '16px', md: '32px' }, screens: { '2xl': '1200px' } },
+    container: { center: true, padding: { DEFAULT: '20px', md: '32px' }, screens: { '2xl': 'var(--content-max)' } },
     extend: {
       colors: {
         navy: { DEFAULT: '#16325B', deep: '#0E2342' },
@@ -69,7 +69,7 @@ export default {
         sans: ['"Montserrat Variable"', 'system-ui', 'sans-serif'],
       },
       borderRadius: { none: '0', DEFAULT: '0', sm: '0', md: '0', lg: '0', xl: '0' },
-      maxWidth: { wrap: '1200px' },
+      maxWidth: { wrap: 'var(--content-max)' },
       letterSpacing: { eyebrow: '.2em', label: '.16em', btn: '.04em' },
       transitionTimingFunction: { grow: 'cubic-bezier(.22,1,.36,1)' },
       keyframes: { marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } } },
@@ -81,6 +81,8 @@ export default {
 ```
 
 En `index.css` define `--radius: 0rem;` para shadcn y sus variables de color apuntando a la paleta (primary = navy, ring = brand).
+
+**Ancho de contenido:** `--content-max: 1200px` por defecto; desde `1536px` (`2xl`), `--content-max: min(82vw, 1760px)`. La utilidad `.wrap` y el token `max-w-wrap` usan esa variable más el padding lateral (20 / 32). No aplica a máximos de prosa/formularios ni al panel `/admin`.
 
 ### Opacidades de Tailwind 3
 

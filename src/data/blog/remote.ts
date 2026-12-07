@@ -12,6 +12,7 @@ const LIST_COLUMNS = [
   'cover_image_url',
   'cover_image_alt',
   'tags',
+  'post_type',
   'author_name',
   'author_role',
   'reading_minutes',
@@ -48,6 +49,18 @@ function mapCategory(value: unknown): BlogCategory | null {
   }
 }
 
+function mapPostType(value: unknown): BlogPost['postType'] {
+  if (
+    value === 'articulo' ||
+    value === 'noticia' ||
+    value === 'guia' ||
+    value === 'evento'
+  ) {
+    return value
+  }
+  return 'articulo'
+}
+
 function mapStatus(value: unknown): BlogPost['status'] {
   if (value === 'draft' || value === 'published' || value === 'scheduled') {
     return value
@@ -73,6 +86,7 @@ function mapPost(value: unknown, withBody: boolean): BlogPost | null {
     coverImageAlt: strOrNull(row.cover_image_alt),
     category: mapCategory(row.blog_categories),
     tags: strArray(row.tags),
+    postType: mapPostType(row.post_type),
     authorName: str(row.author_name),
     authorRole: str(row.author_role),
     authorBio: str(row.author_bio),
@@ -96,6 +110,7 @@ function toSummary(post: BlogPost): BlogPostSummary {
     coverImageAlt: post.coverImageAlt,
     category: post.category,
     tags: post.tags,
+    postType: post.postType,
     authorName: post.authorName,
     authorRole: post.authorRole,
     readingMinutes: post.readingMinutes,

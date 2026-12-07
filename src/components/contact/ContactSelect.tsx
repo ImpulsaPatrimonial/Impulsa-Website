@@ -53,7 +53,7 @@ export const ContactSelect = forwardRef<HTMLButtonElement, ContactSelectProps>(
           aria-describedby={describedBy}
           onBlur={onBlur}
           className={cn(
-            'inp h-auto min-h-[52px] justify-between rounded-none px-4 text-[15px] font-normal text-navy shadow-none',
+            'inp h-auto min-h-12 justify-between rounded-none px-3.5 text-base font-normal text-navy shadow-none lg:min-h-[52px] lg:px-4',
             'focus:outline focus:outline-2 focus:outline-offset-[-1px] focus:outline-brand focus:ring-0 focus:ring-offset-0',
             'data-[placeholder]:text-muted [&>span]:line-clamp-1',
             invalid && 'border-[#dc2626]',

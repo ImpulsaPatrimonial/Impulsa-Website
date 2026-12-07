@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/Reveal'
 import { Eyebrow } from '@/components/sections/Eyebrow'
 import { ValueCard } from '@/components/sections/ValueCard'
 import { aboutPrinciples } from '@/content/about'
@@ -24,27 +25,28 @@ export function AboutPrinciples() {
       </div>
 
       <div className="wrap about-principles-in">
-        <div className="about-principles-copy flex flex-col gap-[22px]">
+        <Reveal className="about-principles-copy flex flex-col gap-[22px]">
           <Eyebrow tone="dark">{data.eyebrow}</Eyebrow>
           <h2
             id="principios-titulo"
-            className="text-[30px] leading-[1.1] text-white md:text-[52px]"
+            className="h2-section text-white xl:text-[52px]"
           >
             {data.title}
           </h2>
-          <p className="m-0 max-w-[480px] text-lg leading-[1.8] text-on-dark">
+          <p className="lead m-0 max-w-[480px] text-on-dark">
             {data.text}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col gap-10">
-          {data.cards.map((card) => (
-            <ValueCard
-              key={card.number}
-              number={card.number}
-              title={card.title}
-              text={card.text}
-            />
+        <div className="flex flex-col gap-4 md:gap-6 lg:gap-10">
+          {data.cards.map((card, i) => (
+            <Reveal key={card.number} variant="card" index={i}>
+              <ValueCard
+                number={card.number}
+                title={card.title}
+                text={card.text}
+              />
+            </Reveal>
           ))}
         </div>
       </div>

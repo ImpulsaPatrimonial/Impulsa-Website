@@ -1,3 +1,4 @@
+import type { ActivityCategory } from '@/content/activities-seed'
 import {
   asRecord,
   bool,
@@ -7,6 +8,7 @@ import {
   strArray,
   strOrNull,
 } from '@/data/coerce'
+import { resolveSeedCardFields } from '@/lib/activity-seed-fallback'
 import { getSupabase } from '@/lib/supabase'
 import type {
   ActivityDeadline,
@@ -59,6 +61,18 @@ function mapFaqs(value: unknown): ActivityFaq[] {
   })
 }
 
+function mapActivityCategory(value: unknown): ActivityCategory | null {
+  if (
+    value === 'bienes' ||
+    value === 'inmuebles' ||
+    value === 'financieras' ||
+    value === 'servicios'
+  ) {
+    return value
+  }
+  return null
+}
+
 function mapStatus(value: unknown): VulnerableActivity['status'] {
   if (value === 'draft' || value === 'published') return value
   return 'draft'
@@ -96,10 +110,21 @@ export function mapActivity(value: unknown): VulnerableActivity | null {
     seoTitle: strOrNull(row.seo_title),
     seoDescription: strOrNull(row.seo_description),
     updatedAt: str(row.updated_at),
+    category: mapActivityCategory(row.category),
+    cardSummary: strOrNull(row.card_summary),
+    cardIcon: strOrNull(row.card_icon),
   }
 }
 
 function toSummary(activity: VulnerableActivity): ActivitySummary {
+  const fields = resolveSeedCardFields({
+    slug: activity.slug,
+    name: activity.name,
+    category: activity.category,
+    cardSummary: activity.cardSummary,
+    cardIcon: activity.cardIcon,
+  })
+
   return {
     id: activity.id,
     slug: activity.slug,
@@ -110,6 +135,9 @@ function toSummary(activity: VulnerableActivity): ActivitySummary {
     heroImageAlt: activity.heroImageAlt,
     heroImagePosition: activity.heroImagePosition,
     cardImagePosition: activity.cardImagePosition,
+    category: fields.category,
+    cardSummary: fields.cardSummary || activity.summary,
+    cardIcon: fields.cardIcon,
   }
 }
 

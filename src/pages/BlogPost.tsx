@@ -1,21 +1,26 @@
 import { useMemo } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 import { ArticleBody } from '@/components/blog/ArticleBody'
 import { ArticleToc } from '@/components/blog/ArticleToc'
 import { PostCardSkeleton } from '@/components/blog/PostCardSkeleton'
+import { ShareButtons } from '@/components/blog/ShareButtons'
+import { CardScroller } from '@/components/sections/CardScroller'
 import { CtaSection } from '@/components/sections/CtaSection'
 import { ImagePlaceholder } from '@/components/sections/ImagePlaceholder'
+import { Label } from '@/components/sections/Label'
+import { Reveal } from '@/components/motion/Reveal'
 import { PageHero } from '@/components/sections/PageHero'
 import { PostCard } from '@/components/sections/PostCard'
 import { SectionHeader } from '@/components/sections/SectionHeader'
 import { Seo } from '@/components/sections/Seo'
-import { TextLink } from '@/components/sections/TextLink'
+import { Button } from '@/components/ui/button'
+import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import { blogArticle } from '@/content/blog'
 import { heroes } from '@/content/heroes'
 import { site } from '@/content/site'
 import { processArticleHtml } from '@/lib/article-html'
-import { formatLongDate, formatPostMeta } from '@/lib/format-date'
+import { formatLongDate } from '@/lib/format-date'
 import { absoluteUrl } from '@/lib/seo'
 import { usePost, useRelatedPosts } from '@/hooks/queries/usePosts'
 import NotFound from '@/pages/NotFound'
@@ -46,9 +51,9 @@ export default function BlogPost() {
           badge="Blog"
           title="…"
           image={heroImage}
-          imagePosition={heroes.blogPost.imagePosition}
+          imageClassName={heroes.blogPost.imageClassName}
           overlay={heroes.blogPost.overlay}
-          className={heroes.blogPost.minHeightClass}
+          titleClassName="text-[30px] md:text-[40px] lg:text-[52px] xl:text-[52px]"
         />
         <section className="wrap py-20">
           <div className="flex flex-col gap-6">
@@ -87,7 +92,7 @@ export default function BlogPost() {
       mainEntityOfPage: absoluteUrl(path),
       image: post.coverImageUrl
         ? absoluteUrl(post.coverImageUrl)
-        : absoluteUrl('/og-default.jpg'),
+        : absoluteUrl('/og-default.png'),
     },
     {
       '@context': 'https://schema.org',
@@ -134,36 +139,49 @@ export default function BlogPost() {
         badgeHref={categoryHref}
         title={post.title}
         image={heroImage}
-        imagePosition={heroes.blogPost.imagePosition}
+        imageClassName={heroes.blogPost.imageClassName}
         overlay={heroes.blogPost.overlay}
-        className={heroes.blogPost.minHeightClass}
-        titleClassName="md:text-[52px] md:leading-[1.1]"
+        titleClassName="text-[30px] md:text-[40px] lg:text-[52px] xl:text-[52px]"
       />
 
-      <section className="pb-12 pt-[72px]">
-        <div className="mx-auto flex max-w-[940px] flex-col gap-7 px-4 md:px-8">
-          <p className="m-0 font-serif text-[22px] leading-[1.5] text-navy md:text-[26px]">
+      {/* Entradilla + autor; compartir en fila bajo lg */}
+      <section className="py-10 lg:pb-12 lg:pt-[72px]">
+        <div className="mx-auto flex max-w-[940px] flex-col gap-6 px-5 md:px-8 lg:gap-7">
+          <Reveal
+            index={0}
+            as="p"
+            className="m-0 font-serif text-xl leading-[1.5] text-navy lg:text-[26px]"
+          >
             {post.excerpt}
-          </p>
-          <div className="flex flex-wrap items-center gap-4 border-y border-line py-[18px] text-sm text-muted">
+          </Reveal>
+          <Reveal
+            index={1}
+            className="flex flex-wrap items-center gap-3 border-y border-line py-[18px] text-[13px] text-muted lg:gap-4 lg:text-sm"
+          >
             {/* DECISIÓN: avatar circular explícito (rounded-full) como en el HTML. */}
-            <ImagePlaceholder className="size-12 shrink-0 rounded-full" />
-            <span className="leading-[1.4]">
-              <strong className="text-navy">{post.authorName}</strong>
+            <ImagePlaceholder className="size-11 shrink-0 rounded-full lg:size-12" />
+            <span className="leading-[1.5]">
+              <strong className="text-sm text-navy lg:text-[15px]">
+                {post.authorName}
+              </strong>
               <br />
-              {post.authorRole}
+              {post.authorRole} · {formatLongDate(post.publishedAt)} ·{' '}
+              {post.readingMinutes} min
             </span>
-            <span className="ml-auto">
-              {formatLongDate(post.publishedAt)} · {post.readingMinutes} min de
-              lectura
-            </span>
-          </div>
+          </Reveal>
+          <Reveal
+            index={2}
+            className="flex flex-wrap items-center gap-2 lg:hidden"
+          >
+            <Label className="mr-1.5">{blogArticle.shareLabel}</Label>
+            <ShareButtons title={post.title} path={path} />
+          </Reveal>
         </div>
       </section>
 
-      <section className="pb-[72px]">
-        <div className="wrap max-w-[1140px]">
-          <div className="relative aspect-video w-full overflow-hidden">
+      <section className="pb-7 lg:pb-[72px]">
+        <div className="wrap">
+          <Reveal className="relative aspect-video w-full overflow-hidden">
             {post.coverImageUrl ? (
               <img
                 src={post.coverImageUrl}
@@ -175,57 +193,64 @@ export default function BlogPost() {
             ) : (
               <ImagePlaceholder className="absolute inset-0 h-full w-full" />
             )}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="pb-24">
-        <div className="wrap flex max-w-[1140px] flex-wrap items-start gap-[72px]">
+      <section className="pb-16 lg:pb-24">
+        <div className="wrap flex flex-col items-start gap-0 lg:flex-row lg:flex-wrap lg:gap-[72px]">
           <ArticleToc
             items={processed.toc}
             title={post.title}
             path={path}
           />
-          <ArticleBody
-            post={post}
-            beforeHtml={processed.beforeHtml}
-            afterHtml={processed.afterHtml}
-          />
+          <Reveal>
+            <ArticleBody
+              post={post}
+              beforeHtml={processed.beforeHtml}
+              afterHtml={processed.afterHtml}
+            />
+          </Reveal>
         </div>
       </section>
 
       {/* DECISIÓN: relacionados a mano (no BlogSection) para excluir el actual vía useRelatedPosts. */}
-      <section className="py-28">
+      <section className="section-y">
         <div className="wrap">
-          <SectionHeader
-            eyebrow={blogArticle.relatedEyebrow}
-            title={blogArticle.relatedTitle}
-            className="mb-12"
-            action={
-              <TextLink to="/blog">{blogArticle.relatedLink}</TextLink>
-            }
-          />
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <SectionHeader
+              eyebrow={blogArticle.relatedEyebrow}
+              title={blogArticle.relatedTitle}
+              className="mb-8 lg:mb-12"
+              action={
+                <Button asChild variant="primary" className="w-full md:w-auto">
+                  <Link to="/blog">
+                    <ButtonLabel>{blogArticle.relatedLink}</ButtonLabel>
+                  </Link>
+                </Button>
+              }
+            />
+          </Reveal>
+          <CardScroller label={blogArticle.relatedTitle}>
             {loadingRelated
               ? Array.from({ length: 3 }, (_, i) => (
                   <PostCardSkeleton key={i} />
                 ))
-              : related.map((item) => (
-                  <PostCard
-                    key={item.id}
-                    href={`/blog/${item.slug}`}
-                    category={item.category?.name ?? ''}
-                    title={item.title}
-                    meta={formatPostMeta(
-                      item.category?.name ?? '',
-                      item.publishedAt,
-                      item.readingMinutes,
-                    )}
-                    image={item.coverImageUrl ?? undefined}
-                    imageAlt={item.coverImageAlt ?? undefined}
-                  />
+              : related.map((item, i) => (
+                  <Reveal key={item.id} variant="card" index={i}>
+                    <PostCard
+                      href={`/blog/${item.slug}`}
+                      category={item.category?.name ?? ''}
+                      title={item.title}
+                      postType={item.postType}
+                      publishedAt={item.publishedAt}
+                      readingMinutes={item.readingMinutes}
+                      image={item.coverImageUrl ?? undefined}
+                      imageAlt={item.coverImageAlt ?? undefined}
+                    />
+                  </Reveal>
                 ))}
-          </div>
+          </CardScroller>
         </div>
       </section>
 

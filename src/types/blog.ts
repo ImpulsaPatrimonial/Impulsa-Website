@@ -1,3 +1,5 @@
+import type { PostType } from '@/content/blog'
+
 export type BlogCategory = {
   id: string
   slug: string
@@ -15,6 +17,7 @@ export type BlogPost = {
   coverImageAlt: string | null
   category: BlogCategory | null
   tags: string[]
+  postType: PostType
   authorName: string
   authorRole: string
   authorBio: string

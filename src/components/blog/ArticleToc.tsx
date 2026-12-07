@@ -21,9 +21,11 @@ type ArticleTocProps = {
 function TocLinks({
   items,
   activeId,
+  touchFriendly = false,
 }: {
   items: TocItem[]
   activeId: string | null
+  touchFriendly?: boolean
 }) {
   return (
     <nav aria-label={blogArticle.tocLabel} className="flex flex-col gap-1">
@@ -32,9 +34,9 @@ function TocLinks({
           key={item.id}
           href={`#${item.id}`}
           className={cn(
-            'border-l-2 border-transparent py-2 pl-3 text-sm text-ink no-underline hover:text-brand',
-            activeId === item.id &&
-              'border-brand font-semibold text-navy',
+            'border-l-2 border-transparent pl-3 text-sm text-ink no-underline hover:text-brand',
+            touchFriendly ? 'flex min-h-11 items-center py-2.5' : 'py-2',
+            activeId === item.id && 'border-brand font-semibold text-navy',
           )}
         >
           {item.text}
@@ -75,25 +77,21 @@ export function ArticleToc({ items, title, path }: ArticleTocProps) {
 
   return (
     <>
-      {/* Móvil: TOC plegable + compartir en fila */}
-      <div className="mb-10 w-full lg:hidden">
+      {/* Base / md: “Contenido (N)” plegable, cerrado por defecto */}
+      <div className="mb-8 w-full lg:hidden">
         <Accordion type="single" collapsible className="border border-line">
-          <AccordionItem value="toc" className="border-0 px-4">
-            <AccordionTrigger className="py-4 text-sm font-semibold uppercase tracking-label text-brand hover:no-underline">
-              {blogArticle.tocLabel}
+          <AccordionItem value="toc" className="border-0">
+            <AccordionTrigger className="min-h-[52px] px-4 py-0 text-left text-[11px] font-semibold uppercase tracking-label text-brand hover:no-underline">
+              {blogArticle.tocLabel} ({items.length})
             </AccordionTrigger>
-            <AccordionContent className="pb-4">
-              <TocLinks items={items} activeId={activeId} />
+            <AccordionContent className="px-4 pb-4">
+              <TocLinks items={items} activeId={activeId} touchFriendly />
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Label>{blogArticle.shareLabel}</Label>
-          <ShareButtons title={title} path={path} />
-        </div>
       </div>
 
-      {/* Escritorio: aside sticky */}
+      {/* lg+: aside sticky con TOC + compartir */}
       <aside className="sticky top-[120px] hidden w-full max-w-[220px] shrink-0 flex-col gap-1 lg:flex">
         <Label className="mb-2.5">{blogArticle.tocLabel}</Label>
         <TocLinks items={items} activeId={activeId} />

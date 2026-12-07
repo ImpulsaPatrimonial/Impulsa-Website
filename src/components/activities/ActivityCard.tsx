@@ -22,7 +22,7 @@ export function ActivityCard({ activity, className }: ActivityCardProps) {
     <Link
       to={`/actividades-vulnerables/${activity.slug}`}
       className={cn(
-        'group relative block h-[420px] overflow-hidden no-underline outline-none',
+        'group relative block h-[280px] overflow-hidden no-underline outline-none lg:h-[420px]',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand',
         className,
       )}
@@ -53,9 +53,9 @@ export function ActivityCard({ activity, className }: ActivityCardProps) {
         className="absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none"
         style={{ background: GRADIENT_HOVER }}
       />
-      <span className="absolute bottom-7 left-8 right-8 z-[1] font-serif text-[28px] leading-[1.25] text-white group-hover:underline group-hover:decoration-1 group-hover:underline-offset-[5px]">
-        {activity.name}{' '}
-        <span aria-hidden="true" className="text-xl">
+      <span className="absolute inset-x-6 bottom-[22px] z-[1] font-serif text-2xl leading-[1.25] text-white group-hover:underline group-hover:decoration-1 group-hover:underline-offset-[5px] lg:inset-x-8 lg:bottom-7 lg:text-[28px]">
+        {activity.name}
+        <span aria-hidden="true" className="mt-1.5 block text-xl">
           →
         </span>
       </span>

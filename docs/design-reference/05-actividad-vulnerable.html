@@ -50,7 +50,7 @@ th,td{text-align:left;padding:16px 18px;border-bottom:1px solid #DDE4EC;font-siz
 th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacing:.04em}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #C9D6E4;background:#fff;color:#16325B;font-size:14px;font-weight:500;text-decoration:none}
 .pill:hover{border-color:#005E9D;color:#005E9D}
-.fimg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,91,.93),rgba(12,28,52,.97)),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 24px),linear-gradient(125deg,#3A6496,#0E2342)}
+.fimg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,35,66,.985),rgba(12,28,52,.97)),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 24px),linear-gradient(125deg,#3A6496,#0E2342)}
 .fh{color:#fff;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
 .fl{color:#B9C6D6;text-decoration:none}
 .fl:hover{color:#fff}
@@ -74,6 +74,146 @@ th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacin
 .no-notes .tag,.no-notes .phc,.no-notes .hcap{display:none}
 @media (max-width:720px){.wrap{padding-left:16px;padding-right:16px}.wf h1{font-size:40px!important}.wf h2{font-size:30px!important}.hcap{display:none}}
 @media (max-width:640px){.fcols{grid-template-columns:1fr!important}}
+
+/* ===== Interacciones v2 (botones, enlaces, nav, tarjetas, entrada) ===== */
+.wf{--ease-ui:cubic-bezier(.22,1,.36,1);--ease-line:cubic-bezier(.65,0,.35,1);--ease-rv:cubic-bezier(.25,0,.25,1)}
+/* Botón principal: texto que rueda + flecha diagonal que sale y entra; el relleno se vuelve transparente */
+.ix{position:relative;overflow:hidden;cursor:pointer;transition:background-color .45s var(--ease-ui),color .45s var(--ease-ui),border-color .45s var(--ease-ui)}
+.ix .bt{display:block;position:relative;overflow:hidden;height:20px;line-height:20px}
+.ix .bt>span{display:block;text-shadow:0 20px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.ix .ba{position:relative;display:block;flex:none;width:14px;height:14px;overflow:hidden}
+.ix .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.ix .ba svg+svg{transform:translate(-120%,120%)}
+.ix:hover .bt>span,.ix:focus-visible .bt>span{transform:translateY(-20px)}
+.ix:hover .ba svg:first-child,.ix:focus-visible .ba svg:first-child{transform:translate(120%,-120%)}
+.ix:hover .ba svg+svg,.ix:focus-visible .ba svg+svg{transform:none}
+.btn.ix{background:#16325B;color:#fff;border-color:#16325B}
+.btn.ix:hover,.btn.ix:focus-visible{background:transparent;color:#16325B;border-color:#16325B}
+.btnw.ix{background:#fff;color:#16325B;border-color:#fff}
+.btnw.ix:hover,.btnw.ix:focus-visible{background:transparent;color:#fff;border-color:#fff}
+/* Botón secundario: contorno; en hover solo se rellena (sin flecha) */
+.ix2{transition:background-color .35s var(--ease-ui),color .35s var(--ease-ui),border-color .35s var(--ease-ui)}
+.btn2.ix2:hover,.btn2.ix2:focus-visible{background:#16325B;color:#fff;border-color:#16325B}
+.btno.ix2:hover,.btno.ix2:focus-visible{background:#fff;color:#16325B;border-color:#fff}
+/* Enlace de sección: flecha recta + subrayado que se retira hacia la derecha */
+.lnku{position:relative;display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:10px;padding-bottom:8px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none;transition:color .3s var(--ease-ui)}
+.lnku::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left center;transition:transform .5s var(--ease-line)}
+.lnku svg{flex:none;transition:transform .35s var(--ease-ui)}
+.lnku:hover,.lnku:focus-visible{color:#16325B}
+.lnku:hover::after,.lnku:focus-visible::after{transform-origin:right center;transform:scaleX(0)}
+.lnku:hover svg,.lnku:focus-visible svg{transform:translateX(4px)}
+.lnku.dn:hover svg,.lnku.dn:focus-visible svg{transform:translateY(3px)}
+.lnku.lt{color:#fff}.lnku.lt:hover,.lnku.lt:focus-visible{color:#8FB8E0}
+/* Enlace de tarjeta: sin subrayado; texto que rueda + flecha recta que sale y entra (también al pasar por la tarjeta) */
+.lnkc{display:inline-flex;align-items:center;gap:10px;color:#005E9D;font-weight:600;font-size:14px;letter-spacing:.03em;text-decoration:none}
+.lnkc.lt{color:#fff}
+.lnkc .bt{display:block;position:relative;overflow:hidden;height:22px;line-height:22px}
+.lnkc .bt>span{display:block;text-shadow:0 22px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.lnkc .ba{position:relative;display:block;flex:none;width:16px;height:16px;overflow:hidden}
+.lnkc .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.lnkc .ba svg+svg{transform:translateX(-120%)}
+.lnkc:hover .bt>span,.lnkc:focus-visible .bt>span,.ixcard:hover .lnkc .bt>span{transform:translateY(-22px)}
+.lnkc:hover .ba svg:first-child,.lnkc:focus-visible .ba svg:first-child,.ixcard:hover .lnkc .ba svg:first-child{transform:translateX(120%)}
+.lnkc:hover .ba svg+svg,.lnkc:focus-visible .ba svg+svg,.ixcard:hover .lnkc .ba svg+svg{transform:none}
+/* Navegación: la línea del estado activo crece de izquierda a derecha en hover */
+.navl,.navd{position:relative}
+.navl::after,.navd::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .45s var(--ease-line)}
+.navl:hover::after,.navd:hover::after,.navl:focus-visible::after,.navd:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+/* Animaciones de entrada (al cargar y al hacer scroll) */
+.rv{opacity:0;transform:translate3d(0,var(--ry,40px),0);transition:opacity .9s var(--ease-rv) var(--rd,0ms),transform .9s var(--ease-rv) var(--rd,0ms)}
+.rv.rv-card{--ry:64px}
+.rv.rv-hero{transition-duration:1s}
+.rv.rv-nav{--ry:-24px;transition-duration:.8s}
+.rv.in{opacity:1;transform:none}
+.rv-bg{opacity:0;transform:scale(1.12);transition:opacity 1.4s cubic-bezier(.25,.1,.25,1),transform 2s cubic-bezier(.25,.1,.25,1)}
+.rv-bg.in{opacity:1;transform:none}
+@media (max-width:767px){.rv{--ry:24px;transition-duration:.7s}.rv.rv-card{--ry:40px}.rv.rv-hero{transition-duration:.8s}}
+@media (prefers-reduced-motion:reduce){.rv,.rv-bg{opacity:1!important;transform:none!important;transition:none!important}.ix .bt>span,.ix .ba svg,.lnkc .bt>span,.lnkc .ba svg,.lnku svg,.lnku::after,.navl::after,.navd::after{transition:none!important}}
+
+/* Blog en Inicio (estilo News & Insights) */
+.bgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px}
+.bfeat{position:relative;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none;color:#fff;background:#16325B}
+.bfeat img,.bhi img,.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-ui)}
+.bfeat:hover img,.bh:hover .bhi img,.vth:hover img,.vit:hover .vth img{transform:scale(1.04)}
+.bfo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.05) 20%,rgba(12,28,52,.55) 55%,rgba(12,28,52,.94) 100%)}
+.bfc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:40px}
+.bft{font-family:'Source Serif 4',Georgia,serif;font-size:32px;line-height:1.2;color:#fff;max-width:540px}
+.bmeta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:#5B6873}
+.bmeta b{font-weight:600;color:#16325B}
+.bmeta i{width:1px;height:12px;background:currentColor;opacity:.45;display:block}
+.bmeta.lt{color:rgba(255,255,255,.8)}.bmeta.lt b{color:#fff}
+.bside{display:flex;flex-direction:column;gap:32px}
+.bh{flex:1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;text-decoration:none;color:#3A4552}
+.bhi{position:relative;min-height:254px;overflow:hidden;display:block;background:#16325B}
+.bhc{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.bht{font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.25;color:#16325B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bhx{font-size:15px;line-height:1.65;color:#5B6873;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Video (miniatura ligera: el reproductor de YouTube se carga al hacer clic) */
+.vth{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0E2342;text-decoration:none}
+.vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,0) 50%,rgba(12,28,52,.55) 100%)}
+.vpl{position:absolute;left:50%;top:50%;z-index:1;width:72px;height:72px;margin:-36px 0 0 -36px;display:flex;align-items:center;justify-content:center;background:#fff;color:#16325B;transition:transform .4s var(--ease-ui),background-color .4s var(--ease-ui),color .4s var(--ease-ui)}
+.vth:hover .vpl,.vit:hover .vpl{transform:scale(1.08);background:#16325B;color:#fff}
+.vpl.sm{width:52px;height:52px;margin:-26px 0 0 -26px}
+.vdu{position:absolute;right:14px;bottom:12px;z-index:1;padding:3px 8px;background:rgba(12,28,52,.85);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.vit{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center;text-decoration:none;color:#C9D6E4}
+.vtt{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#fff}
+
+/* Especialización: tarjetas con foto; en hover sube el título y aparecen descripción y enlace */
+.espg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.esp{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:540px;overflow:hidden;background:#16325B;color:#fff;text-decoration:none}
+.esp>img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-ui)}
+.esp .espo{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(12,28,52,.5) 0%,rgba(12,28,52,0) 22%,rgba(12,28,52,0) 40%,rgba(12,28,52,.9) 100%)}
+.esp::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(12,28,52,.38);opacity:0;transition:opacity .5s var(--ease-ui)}
+.esp .espn{position:absolute;top:28px;left:32px;color:#8FB8E0;font-size:15px;letter-spacing:.16em}
+.esp .espc{display:flex;flex-direction:column;padding:32px}
+.esp .espt{font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.2;color:#fff;transition:color .45s var(--ease-ui)}
+.esp .espx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--ease-ui),opacity .4s var(--ease-ui)}
+.esp .espx>div{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
+.esp .espx p{margin:14px 0 0;font-size:15px;line-height:1.7;color:#D5DEE9;min-height:calc(1.7em * 3)}
+.esp .espx .lnkc{margin-top:18px}
+.esp:hover::after,.esp:focus-visible::after{opacity:1}
+.esp:hover>img,.esp:focus-visible>img{transform:scale(1.05)}
+.esp:hover .espt,.esp:focus-visible .espt{color:#8FB8E0}
+.esp:hover .espx,.esp:focus-visible .espx{grid-template-rows:1fr;opacity:1}
+.esp.open .espx{grid-template-rows:1fr;opacity:1}
+@media (hover:none){.esp .espx{grid-template-rows:1fr;opacity:1}}
+@media (prefers-reduced-motion:reduce){.esp>img,.esp .espx,.esp::after,.esp .espt{transition:none}}
+
+/* CTA de cierre oscuro con patrón de columnas */
+.colx{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
+.colx::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(var(--cw,80px) * 14);transform:translateX(-50%);background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.065) var(--cw,80px))}
+.ctad{position:relative;overflow:hidden;background:#0E2342;color:#C9D6E4}
+.ctad>*:not(.colx){position:relative;z-index:1}
+.ctad .eb{color:#8FB8E0}.ctad h2{color:#fff}.ctad p{color:#C9D6E4}
+
+/* Navbar · menú desplegable de Servicios */
+.navdd{display:inline-flex}
+.ddtrig{display:inline-flex;align-items:center;gap:6px}
+.ddtrig .chev{display:block;transition:transform .35s var(--ease-ui)}
+.navdd:hover .chev,.navdd:focus-within .chev{transform:rotate(180deg)}
+.ddp{position:absolute;left:0;right:0;top:100%;z-index:60;padding-top:12px;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s var(--ease-ui),transform .35s var(--ease-ui),visibility 0s linear .25s}
+.ddp::before{content:"";position:absolute;left:0;right:0;top:-34px;height:46px}
+.navdd:hover .ddp,.navdd:focus-within .ddp{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
+.ddc{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;padding:40px;background:#fff;border:1px solid #DDE4EC;box-shadow:0 24px 60px rgba(12,28,52,.14);text-align:left;letter-spacing:0;color:#3A4552}
+.ddl{display:flex;flex-direction:column;gap:22px}
+.ddt{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.2;color:#16325B;text-decoration:none;transition:color .35s var(--ease-ui)}
+.ddt .bt{display:block;position:relative;overflow:hidden;height:36px;line-height:36px}
+.ddt .bt>span{display:block;text-shadow:0 36px 0 currentColor;transition:transform .45s var(--ease-ui)}
+.ddt .ba{position:relative;display:block;flex:none;width:20px;height:20px;overflow:hidden}
+.ddt .ba svg{position:absolute;left:0;top:0;transition:transform .45s var(--ease-ui)}
+.ddt .ba svg+svg{transform:translateX(-120%)}
+.ddt:hover,.ddt:focus-visible{color:#005E9D}
+.ddt:hover .bt>span,.ddt:focus-visible .bt>span{transform:translateY(-36px)}
+.ddt:hover .ba svg:first-child,.ddt:focus-visible .ba svg:first-child{transform:translateX(120%)}
+.ddt:hover .ba svg+svg,.ddt:focus-visible .ba svg+svg{transform:none}
+.ddi{display:flex;flex-direction:column;gap:6px;padding:18px 22px;border-left:2px solid #005E9D;text-decoration:none;transition:background-color .3s var(--ease-ui),border-color .3s var(--ease-ui)}
+.ddi strong{font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:400;line-height:1.25;color:#16325B;transition:color .3s var(--ease-ui)}
+.ddi span{font-size:14px;line-height:1.6;color:#5B6873}
+.ddi:hover,.ddi:focus-visible{background:#F1F5F9;border-left-color:#005E9D}
+.ddi:hover strong,.ddi:focus-visible strong{color:#005E9D}
+.ddimg{position:relative;overflow:hidden;min-height:340px;background:#16325B}
+.ddimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% center;display:block}
+@media (prefers-reduced-motion:reduce){.ddp,.ddtrig .chev,.ddt,.ddt .bt>span,.ddt .ba svg,.ddi{transition:none}}
 </style>
 </helmet>
 <div class="wf {{notesClass}}">
@@ -86,11 +226,11 @@ th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacin
 <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:32px;font-size:14px;letter-spacing:.02em">
 <a class="navl" href="01-inicio.html">Inicio</a>
 <a class="navl" href="02-quienes-somos.html">Quiénes somos</a>
-<a class="navl" href="03-servicios.html">Servicios ▾</a>
+<span class="navdd"><a class="navl ddtrig" href="03-servicios.html" aria-haspopup="true">Servicios<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="ddp" role="region" aria-label="Servicios"><div class="wrap"><div class="ddc"><div class="ddl"><span class="eb">Áreas de práctica</span><a class="ddt" href="03-servicios.html"><span class="bt"><span>Explora nuestros servicios</span></span><span class="ba" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></a><div style="display:flex;flex-direction:column;gap:10px"><a class="ddi" href="04-servicio-pld.html"><strong>Prevención de Lavado de Dinero</strong><span>Actividades vulnerables y sector financiero</span></a><a class="ddi" href="04b-servicio-pt.html"><strong>Precios de Transferencia</strong><span>Operaciones con partes relacionadas</span></a><a class="ddi" href="04c-servicio-legal.html"><strong>Legal Corporativo</strong><span>Constitución, operación y reorganización de empresas</span></a></div></div><div class="ddimg"><img src="../../src/assets/images/menu-servicios.jpg" alt="Asesor revisando un documento con una clienta"></div></div></div></div></span>
 <a class="navon" href="05-actividad-vulnerable.html">Actividades vulnerables</a>
 <a class="navl" href="06-blog.html">Blog</a>
 </nav>
-<a class="btnw" href="08-contacto.html" style="min-height:46px;padding:0 22px">Contactar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="btnw ix" href="08-contacto.html" style="min-height:46px;padding:0 22px"><span class="bt"><span>Contactar</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
 </div>
 </header>
 </sc-if>
@@ -101,11 +241,11 @@ th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacin
 <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:32px;font-size:14px;letter-spacing:.02em">
 <a class="navd" href="01-inicio.html">Inicio</a>
 <a class="navd" href="02-quienes-somos.html">Quiénes somos</a>
-<a class="navd" href="03-servicios.html">Servicios ▾</a>
+<span class="navdd"><a class="navd ddtrig" href="03-servicios.html" aria-haspopup="true">Servicios<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="ddp" role="region" aria-label="Servicios"><div class="wrap"><div class="ddc"><div class="ddl"><span class="eb">Áreas de práctica</span><a class="ddt" href="03-servicios.html"><span class="bt"><span>Explora nuestros servicios</span></span><span class="ba" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></a><div style="display:flex;flex-direction:column;gap:10px"><a class="ddi" href="04-servicio-pld.html"><strong>Prevención de Lavado de Dinero</strong><span>Actividades vulnerables y sector financiero</span></a><a class="ddi" href="04b-servicio-pt.html"><strong>Precios de Transferencia</strong><span>Operaciones con partes relacionadas</span></a><a class="ddi" href="04c-servicio-legal.html"><strong>Legal Corporativo</strong><span>Constitución, operación y reorganización de empresas</span></a></div></div><div class="ddimg"><img src="../../src/assets/images/menu-servicios.jpg" alt="Asesor revisando un documento con una clienta"></div></div></div></div></span>
 <a class="navdon" href="05-actividad-vulnerable.html">Actividades vulnerables</a>
 <a class="navd" href="06-blog.html">Blog</a>
 </nav>
-<a class="btn" href="08-contacto.html" style="min-height:44px;padding:0 22px">Contactar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="btn ix" href="08-contacto.html" style="min-height:44px;padding:0 22px"><span class="bt"><span>Contactar</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
 </div>
 </header>
 </sc-if>
@@ -121,17 +261,19 @@ th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacin
 <span class="hbadge"><span style="width:6px;height:6px;background:#8FB8E0;display:block"></span>Actividad vulnerable</span>
 <h1 style="font-size:56px;line-height:1.08;color:#fff">Comercialización de vehículos</h1>
 </div>
-<nav aria-label="Migas de pan" style="font-size:13px;color:rgba(255,255,255,.75)"><a href="01-inicio.html" style="color:rgba(255,255,255,.9);text-decoration:none">Inicio</a> / <a href="04-servicio-pld.html" style="color:rgba(255,255,255,.9);text-decoration:none">PLD</a> / Actividades vulnerables</nav>
+<nav aria-label="Migas de pan" style="font-size:13px;color:rgba(255,255,255,.75)"><a href="01-inicio.html" style="color:rgba(255,255,255,.9);text-decoration:none">Inicio</a> / <a href="04-servicio-pld.html" style="color:rgba(255,255,255,.9);text-decoration:none">PLD</a> / <a href="05-actividades-vulnerables.html" style="color:rgba(255,255,255,.9);text-decoration:none">Actividades vulnerables</a> / Comercialización de vehículos</nav>
 </div>
 </section>
 
 <!-- 02 Resumen -->
-<section style="padding-top:80px;padding-bottom:80px;border-bottom:1px solid #DDE4EC">
+<section style="padding-top:80px;padding-bottom:80px">
 <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px">
 <p style="margin:0;max-width:720px;font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.45;color:#16325B">[Resumen de una o dos líneas: qué implica realizar esta actividad y por qué requiere atención en materia de Prevención de Lavado de Dinero.]</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#contacto">Evaluar mi caso</a><a class="btn2" href="https://wa.me/523339079868">WhatsApp</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn ix" href="#contacto"><span class="bt"><span>Evaluar mi caso</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="btn2 ix2" href="https://wa.me/523339079868">WhatsApp</a></div>
 </div>
 </section>
+
+<div class="wrap" aria-hidden="true"><div style="height:1px;background:#DDE4EC"></div></div>
 
 <!-- 03 Cuerpo con índice lateral -->
 <section style="padding-top:64px;padding-bottom:96px">
@@ -218,7 +360,7 @@ th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacin
 <div class="tag" style="align-self:flex-start">Acceso al formulario · Servicio de interés = PLD y actividad prellenada</div>
 <div style="background:#16325B;color:#D5DEE9;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:8px;max-width:520px"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.25;color:#fff">¿Realiza esta actividad?</span><span>Le ayudamos a identificar y cumplir sus obligaciones. Atendemos en todo México.</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btnw" href="08-contacto.html">Ir al formulario</a><a class="btno" href="https://wa.me/523339079868">WhatsApp</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btnw ix" href="08-contacto.html"><span class="bt"><span>Ir al formulario</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="btno ix2" href="https://wa.me/523339079868">WhatsApp</a></div>
 </div>
 </div>
 
@@ -230,12 +372,19 @@ th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacin
 <section style="background:#F1F5F9;padding-top:112px;padding-bottom:112px">
 <div class="wrap">
 
-<div style="display:flex;flex-direction:column;gap:18px;margin-bottom:48px"><span class="eb">Actividades vulnerables</span><h2 style="font-size:44px;line-height:1.15">Otras actividades vulnerables</h2></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px">
-<a class="avc ph s1" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-compraventa-inmuebles.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:center"><span class="avn">Compraventa de inmuebles <span aria-hidden="true" style="font-size:20px">→</span></span></a>
-<a class="avc ph s2" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-joyeria-metales.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:45% center"><span class="avn">Joyería y metales preciosos <span aria-hidden="true" style="font-size:20px">→</span></span></a>
-<a class="avc ph s3" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-activos-virtuales.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:center"><span class="avn">Activos virtuales <span aria-hidden="true" style="font-size:20px">→</span></span></a>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px"><div style="display:flex;flex-direction:column;gap:18px"><span class="eb">Actividades vulnerables</span><h2 style="font-size:44px;line-height:1.15">Otras actividades vulnerables</h2></div><a class="btn ix" href="05-actividades-vulnerables.html"><span class="bt"><span>Ver todas</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div>
+<div class="tag" style="margin-bottom:16px">Mismas tarjetas que Especialización (Quiénes somos), sin número · hover: título sube y aparecen descripción y "Conocer más"</div><div class="espg"><a class="esp" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-compraventa-inmuebles.jpg" alt="Edificio residencial" style="object-position:center"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Compraventa de inmuebles</span><span class="espx"><div><p>Obligaciones para quienes desarrollan, comercializan o intermedian la compraventa de inmuebles.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-joyeria-metales.jpg" alt="Joyería en exhibición" style="object-position:45% center"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Joyería y metales preciosos</span><span class="espx"><div><p>Obligaciones para la comercialización de joyas, relojes, piedras y metales preciosos.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a><a class="esp" href="05-actividad-vulnerable.html"><img src="../../src/assets/images/av-activos-virtuales.jpg" alt="Representación de activos virtuales" style="object-position:center"><span class="espo" aria-hidden="true"></span><span class="lbl espn"></span><span class="espc"><span class="espt">Activos virtuales</span><span class="espx"><div><p>Obligaciones para quienes ofrecen el intercambio, la transferencia o la custodia de activos virtuales.</p><span class="lnkc lt"><span class="bt"><span>Conocer más</span></span><span class="ba" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span></div></span></span></a></div>
 </div>
+</section>
+
+<!-- CTA de cierre -->
+<section class="ctad" style="padding-top:112px;padding-bottom:112px">
+<div class="colx" aria-hidden="true"></div>
+<div class="wrap" style="max-width:860px;text-align:center;display:flex;flex-direction:column;gap:22px;align-items:center">
+<span class="eb">Contacto</span>
+<h2 style="font-size:44px;line-height:1.15">¿Realiza alguna actividad vulnerable?</h2>
+<p style="margin:0;font-size:17px;line-height:1.8;max-width:680px">Le ayudamos a identificar sus obligaciones, presentar sus avisos y prepararse para una visita de verificación. Atendemos en todo México en línea y con reuniones presenciales bajo cita.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a class="btnw ix" href="08-contacto.html"><span class="bt"><span>Solicitar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="btno ix2" href="https://wa.me/523339079868">Escribir por WhatsApp</a></div>
 </div>
 </section>
 
@@ -246,11 +395,11 @@ th{background:#F1F5F9;font-weight:600;color:#16325B;font-size:13px;letter-spacin
 <div style="flex:1 1 340px;max-width:440px;display:flex;flex-direction:column;gap:30px;align-items:flex-start">
 <img src="../../src/assets/brand/logo-horizontal-blanco.png" alt="Impulsa Patrimonial · Asesoría legal y fiscal" style="height:60px;width:auto;display:block">
 <p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.3;color:#fff">Impulsamos el crecimiento de las empresas con seguridad jurídica y patrimonial.</p>
-<a class="btno" href="08-contacto.html">Agendar asesoría <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="btnw ix" href="08-contacto.html"><span class="bt"><span>Agendar asesoría</span></span><span class="ba" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
 </div>
 <div class="fcols" style="flex:1 1 520px;max-width:600px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px">
 <div style="display:flex;flex-direction:column;gap:44px">
-<div style="display:flex;flex-direction:column;gap:12px"><span class="fh">Sitio</span><a class="fl" href="01-inicio.html">Inicio</a><a class="fl" href="02-quienes-somos.html">Quiénes somos</a><a class="fl" href="03-servicios.html">Servicios</a><a class="fl" href="05-actividad-vulnerable.html">Actividades vulnerables</a><a class="fl" href="06-blog.html">Blog</a><a class="fl" href="08-contacto.html">Contacto</a></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="fh">Sitio</span><a class="fl" href="01-inicio.html">Inicio</a><a class="fl" href="02-quienes-somos.html">Quiénes somos</a><a class="fl" href="03-servicios.html">Servicios</a><a class="fl" href="05-actividades-vulnerables.html">Actividades vulnerables</a><a class="fl" href="06-blog.html">Blog</a><a class="fl" href="08-contacto.html">Contacto</a></div>
 <div style="display:flex;flex-direction:column;gap:12px"><span class="fh">Servicios</span><a class="fl" href="04-servicio-pld.html">Prevención de Lavado de Dinero</a><a class="fl" href="04-servicio-pld.html">Precios de Transferencia</a><a class="fl" href="04-servicio-pld.html">Legal Corporativo</a><a class="fl" href="03-servicios.html">Complementarios</a></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:44px">
@@ -280,7 +429,51 @@ constructor(props) {
 super(props);
 this.state = { scrolled: false };
 }
+_ixInit() {
+try {
+const root = document.querySelector('.wf');
+if (!root || root.__ix) return;
+root.__ix = true;
+let reduce = false;
+try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+root.querySelectorAll('.lnkc').forEach((l) => { const c = l.closest('a[href]:not(.lnkc), .cx, [data-card]') || l.parentElement; if (c && c !== root) c.classList.add('ixcard'); });
+if (reduce) return;
+const SKIP = '.met,.mq,.meth,.tag,.hcap,.phc,.an,.ana,.fold,.fab,script,style';
+const kids = (box) => { const out = []; for (const c of box.children) { if (c.matches(SKIP)) continue; if (c.tagName.indexOf('SC-') === 0 || c.querySelector(':scope > .met, :scope > .mq')) { kids(c).forEach((k) => out.push(k)); continue; } out.push(c); } return out; };
+const gridLike = (el) => { const cs = getComputedStyle(el); const k = kids(el); return k.length >= 2 && (cs.display.indexOf('grid') > -1 || (cs.display.indexOf('flex') > -1 && cs.flexWrap === 'wrap' && cs.flexDirection.indexOf('row') === 0)); };
+const items = [];
+const mark = (el, type, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); if (type) el.classList.add(type); el.style.setProperty('--rd', Math.min(i, 6) * 80 + 'ms'); items.push(el); };
+const hdr = root.querySelector('header');
+if (hdr) hdr.classList.add('rv', 'rv-nav');
+const secs = [...root.querySelectorAll('section, footer')].filter((s) => !s.parentElement.closest('section, footer'));
+secs.forEach((sec, si) => {
+const wrap = sec.querySelector(':scope > .wrap') || sec;
+if (si === 0) {
+sec.querySelectorAll(':scope > img, :scope > video').forEach((m) => m.classList.add('rv-bg'));
+const parts = [];
+kids(wrap).forEach((c) => { if (c.tagName === 'HEADER' || c.tagName === 'IMG' || c.tagName === 'VIDEO' || (c.style && c.style.position === 'absolute')) return; const k = kids(c); if (c.tagName === 'DIV' && k.length > 1) k.forEach((x) => parts.push(x)); else parts.push(c); });
+parts.forEach((p, i) => mark(p, 'rv-hero', i + 2));
+return;
+}
+let n = 0;
+let list = kids(wrap);
+if (list.length === 1 && list[0].tagName === 'DIV') list = kids(list[0]);
+list.forEach((c) => { if (gridLike(c)) kids(c).forEach((k, j) => mark(k, 'rv-card', j)); else mark(c, '', n++); });
+});
+const show = (el) => { el.classList.add('in'); const done = (e) => { if (e.target !== el || e.propertyName !== 'transform') return; el.classList.remove('rv', 'rv-card', 'rv-hero', 'rv-nav', 'in'); el.style.removeProperty('--rd'); el.removeEventListener('transitionend', done); }; el.addEventListener('transitionend', done); };
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px 64px 0px', threshold: 0 }) : null;
+this._ixIO = io;
+const tail = () => { const d = document.documentElement; if (window.innerHeight + window.scrollY >= d.scrollHeight - 4) { root.querySelectorAll('.rv:not(.in)').forEach((el) => show(el)); window.removeEventListener('scroll', tail); } };
+window.addEventListener('scroll', tail, { passive: true });
+requestAnimationFrame(() => requestAnimationFrame(() => {
+root.querySelectorAll('.rv-bg').forEach((m) => m.classList.add('in'));
+if (hdr) show(hdr);
+items.forEach((el) => { if (!io || el.classList.contains('rv-hero')) show(el); else io.observe(el); });
+}));
+} catch (e) {}
+}
 componentDidMount() {
+this._ixInit();
 this._onScroll = () => {
 const y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
 const s = y > 48;

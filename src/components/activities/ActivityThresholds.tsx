@@ -1,4 +1,5 @@
 import { ActivityBlock } from '@/components/activities/ActivityBlock'
+import { Reveal } from '@/components/motion/Reveal'
 import { activityDetailUi } from '@/content/activities'
 import type { ActivityThreshold } from '@/types/activity'
 
@@ -11,9 +12,29 @@ export function ActivityThresholds({ thresholds }: ActivityThresholdsProps) {
 
   return (
     <ActivityBlock id="umbrales" title={activityDetailUi.sectionTitles.umbrales}>
-      {/* DECISIÓN: overflow-x propio en el contenedor para tablas en móvil. */}
-      <div className="overflow-x-auto border border-line">
-        <table className="w-full min-w-[560px] border-collapse text-left">
+      {/* Base: tarjeta por supuesto; md+: tabla sin min-w forzado en base */}
+      <div className="flex flex-col gap-3 md:hidden">
+        {thresholds.map((row, index) => (
+          <Reveal key={`${row.supuesto}-${index}`} variant="card" index={index}>
+            <div className="flex flex-col gap-2.5 bg-tint p-[18px]">
+              <strong className="text-[15px] font-semibold text-navy">
+                {row.supuesto}
+              </strong>
+              <div className="flex items-baseline justify-between gap-3 border-t border-line pt-2.5 text-sm">
+                <span>Umbral de identificación</span>
+                <b className="font-semibold text-navy">{row.identificacion}</b>
+              </div>
+              <div className="flex items-baseline justify-between gap-3 text-sm">
+                <span>Umbral de aviso</span>
+                <b className="font-semibold text-navy">{row.aviso}</b>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal index={1} className="hidden overflow-x-auto border border-line md:block">
+        <table className="w-full border-collapse text-left">
           <thead>
             <tr>
               <th className="bg-tint px-[18px] py-4 text-[13px] font-semibold tracking-[0.04em] text-navy">
@@ -52,10 +73,10 @@ export function ActivityThresholds({ thresholds }: ActivityThresholdsProps) {
             })}
           </tbody>
         </table>
-      </div>
-      <span className="text-[13px] text-muted">
+      </Reveal>
+      <Reveal index={2} as="span" className="text-[13px] text-muted">
         {activityDetailUi.thresholdsNote}
-      </span>
+      </Reveal>
     </ActivityBlock>
   )
 }

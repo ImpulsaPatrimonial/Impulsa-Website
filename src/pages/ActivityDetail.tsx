@@ -13,11 +13,14 @@ import {
   ActivityToc,
   type ActivityTocItem,
 } from '@/components/activities/ActivityToc'
+import { ChipsToc } from '@/components/activities/ChipsToc'
 import { OtherActivities } from '@/components/activities/OtherActivities'
+import { CtaSection } from '@/components/sections/CtaSection'
 import { PageHero } from '@/components/sections/PageHero'
+import { SectionDivider } from '@/components/sections/SectionDivider'
 import { Seo } from '@/components/sections/Seo'
 import { activityDetailUi } from '@/content/activities'
-import { heroes } from '@/content/heroes'
+import { activityHeroImageClass, heroes } from '@/content/heroes'
 import { site } from '@/content/site'
 import {
   useActivity,
@@ -170,24 +173,13 @@ export default function ActivityDetail() {
         jsonLd={jsonLd}
       />
 
-      {/* DECISIÓN: migas en el PageHero existente (columna izquierda); etiqueta «PLD» según docs/03 §5.2. */}
+      {/* DECISIÓN: el hero solo lleva badge y título; las migas quedan únicamente en el JSON-LD. */}
       <PageHero
         badge={heroes.activityDetail.badge}
         title={activity.name}
         image={heroImage}
-        imagePosition={activity.heroImagePosition}
+        imageClassName={activityHeroImageClass(activity.heroImagePosition)}
         overlay={heroes.activityDetail.overlay}
-        breadcrumbs={[
-          { label: 'Inicio', href: '/' },
-          {
-            label: 'PLD',
-            href: '/servicios/prevencion-de-lavado-de-dinero',
-          },
-          {
-            label: 'Actividades vulnerables',
-            href: '/actividades-vulnerables',
-          },
-        ]}
       />
 
       <ActivitySummarySection
@@ -195,7 +187,16 @@ export default function ActivityDetail() {
         activityName={activity.name}
       />
 
-      <section className="pb-24 pt-16">
+      <SectionDivider />
+
+      <ChipsToc
+        sections={tocItems.map((item) => ({
+          id: item.id,
+          label: item.chipLabel ?? item.label,
+        }))}
+      />
+
+      <section className="pb-24 pt-10 lg:pt-16">
         <div className="wrap flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-[72px]">
           <ActivityToc items={tocItems} />
           <div className="flex min-w-0 flex-[999_1_560px] flex-col">
@@ -215,6 +216,11 @@ export default function ActivityDetail() {
       </section>
 
       <OtherActivities activities={others} />
+
+      <CtaSection
+        title={activityDetailUi.cta.title}
+        text={activityDetailUi.cta.text}
+      />
     </>
   )
 }

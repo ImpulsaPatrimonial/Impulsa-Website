@@ -28,6 +28,7 @@ const ALLOWED_TAGS = [
   'img',
   'u',
   's',
+  'del',
   'span',
   'mark',
   'code',
@@ -40,6 +41,8 @@ const ALLOWED_TAGS = [
   'th',
   'td',
   'caption',
+  'colgroup',
+  'col',
   'figure',
   'figcaption',
 ]
@@ -96,11 +99,9 @@ export function processArticleHtml(rawHtml: string): ProcessedArticle {
     }
     usedIds.add(id)
     h2.id = id
-    // scroll-margin-top lo define .article-prose h2 (120 px) para el índice sticky
     toc.push({ id, text })
   }
 
-  // Enlaces externos seguros
   for (const anchor of root.querySelectorAll('a[href]')) {
     const href = anchor.getAttribute('href') ?? ''
     if (/^https?:\/\//i.test(href)) {
