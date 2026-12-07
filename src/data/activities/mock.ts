@@ -88,6 +88,7 @@ function base(
       '[Resumen pendiente. Frase breve que describe la actividad y anticipa las obligaciones principales.]',
     bodyImageUrl: null,
     bodyImageAlt: null,
+    cardImagePosition: 'center',
     descriptionHtml,
     obligations,
     thresholds: placeholderThresholds,

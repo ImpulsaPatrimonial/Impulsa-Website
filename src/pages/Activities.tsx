@@ -3,6 +3,7 @@ import { CtaSection } from '@/components/sections/CtaSection'
 import { Eyebrow } from '@/components/sections/Eyebrow'
 import { PageHero } from '@/components/sections/PageHero'
 import { Seo } from '@/components/sections/Seo'
+import { TextLink } from '@/components/sections/TextLink'
 import { activitiesListing } from '@/content/activities'
 import { heroes } from '@/content/heroes'
 import { useActivities } from '@/hooks/queries/useActivities'
@@ -10,7 +11,7 @@ import heroImage from '@/assets/images/av-comercializacion-vehiculos.jpg'
 
 export default function Activities() {
   const { badge, title, imagePosition, overlay } = heroes.activities
-  const { data: activities = [], isLoading } = useActivities()
+  const { data: activities = [], isLoading, isError } = useActivities()
 
   return (
     <>
@@ -47,6 +48,15 @@ export default function Activities() {
                 <div key={i} className="h-[420px] animate-pulse bg-tint" />
               ))}
             </div>
+          ) : isError ? (
+            <p className="m-0 max-w-[620px] text-[17px] leading-[1.8] text-ink">
+              {activitiesListing.loadError}{' '}
+              <TextLink to="/contacto">{activitiesListing.loadErrorLink}</TextLink>
+            </p>
+          ) : activities.length === 0 ? (
+            <p className="m-0 max-w-[620px] text-[17px] leading-[1.8] text-ink">
+              {activitiesListing.empty}
+            </p>
           ) : (
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {activities.map((activity) => (

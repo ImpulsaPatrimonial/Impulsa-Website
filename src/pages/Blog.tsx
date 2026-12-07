@@ -14,6 +14,7 @@ import { CtaSection } from '@/components/sections/CtaSection'
 import { PageHero } from '@/components/sections/PageHero'
 import { PostCard } from '@/components/sections/PostCard'
 import { Seo } from '@/components/sections/Seo'
+import { TextLink } from '@/components/sections/TextLink'
 import { blogListing } from '@/content/blog'
 import { heroes } from '@/content/heroes'
 import { formatPostMeta } from '@/lib/format-date'
@@ -52,7 +53,7 @@ export default function Blog() {
 
   // DECISIÓN: en el listado por defecto el destacado se excluye de la rejilla
   // en todas las páginas (solo aparece como card grande en la página 1).
-  const { data: postsPage, isLoading: loadingPosts } = usePosts({
+  const { data: postsPage, isLoading: loadingPosts, isError } = usePosts({
     categorySlug: categoria ?? undefined,
     q: q || undefined,
     tag: etiqueta ?? undefined,
@@ -101,7 +102,11 @@ export default function Blog() {
   const gridItems = postsPage?.items ?? []
   const total = postsPage?.total ?? 0
   const totalPages = postsPage?.totalPages ?? 0
-  const isEmpty = !loadingPosts && total === 0
+  const isEmpty =
+    !loadingPosts &&
+    !isError &&
+    total === 0 &&
+    (!isDefaultListing || (!loadingFeatured && !featured))
 
   return (
     <>
@@ -159,7 +164,12 @@ export default function Blog() {
 
       <section className="pb-20">
         <div className="wrap">
-          {isEmpty ? (
+          {isError ? (
+            <p className="m-0 max-w-[620px] text-[17px] leading-[1.8] text-ink">
+              {blogListing.loadError}{' '}
+              <TextLink to="/contacto">{blogListing.loadErrorLink}</TextLink>
+            </p>
+          ) : isEmpty ? (
             <BlogEmptyState
               onClear={() => {
                 setParams(new URLSearchParams(), { replace: false })
@@ -178,7 +188,7 @@ export default function Blog() {
                       category={post.category?.name ?? ''}
                       title={post.title}
                       meta={formatPostMeta(
-                        post.authorName,
+                        post.category?.name ?? '',
                         post.publishedAt,
                         post.readingMinutes,
                       )}

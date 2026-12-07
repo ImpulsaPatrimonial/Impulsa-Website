@@ -424,6 +424,53 @@
     margin: 40px 0;
   }
 
+  /* DECISIÓN: tablas, código y filetes del HTML del editor. La mono es de sistema, sin fuente extra. */
+  .article-prose-chunk hr {
+    border: 0;
+    border-top: 1px solid #dde4ec;
+    margin: 40px 0;
+  }
+
+  .article-prose-chunk table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 28px;
+    font-size: 15px;
+  }
+
+  .article-prose-chunk th,
+  .article-prose-chunk td {
+    border: 1px solid #dde4ec;
+    padding: 10px 12px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .article-prose-chunk th {
+    color: #16325b;
+    font-weight: 600;
+  }
+
+  .article-prose-chunk pre {
+    margin: 0 0 28px;
+    padding: 16px 18px;
+    background: #f1f5f9;
+    overflow-x: auto;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .article-prose-chunk code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.92em;
+  }
+
+  .article-prose-chunk mark {
+    background: #f1f5f9;
+    color: inherit;
+  }
+
   .article-prose .article-prose-cta {
     margin: 48px 0;
   }

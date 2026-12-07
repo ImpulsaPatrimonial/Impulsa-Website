@@ -16,7 +16,9 @@ export function AuthorBox({ name, role, bio }: AuthorBoxProps) {
           {name}
         </strong>
         <span className="text-sm text-muted">{role}</span>
-        <span className="text-[15px] text-ink">{bio}</span>
+        {bio.trim() ? (
+          <span className="text-[15px] text-ink">{bio}</span>
+        ) : null}
       </div>
     </div>
   )

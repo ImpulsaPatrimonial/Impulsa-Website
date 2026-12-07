@@ -217,7 +217,7 @@ export default function BlogPost() {
                     category={item.category?.name ?? ''}
                     title={item.title}
                     meta={formatPostMeta(
-                      item.authorName,
+                      item.category?.name ?? '',
                       item.publishedAt,
                       item.readingMinutes,
                     )}

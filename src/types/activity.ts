@@ -26,9 +26,11 @@ export type VulnerableActivity = {
   summary: string
   heroImageUrl: string | null
   heroImageAlt: string | null
-  /** Encabezado visual (no está en el esquema SQL; se usa en el hero). */
+  /** CSS object-position. Si la columna no viene, el mapeo usa center. */
   heroImagePosition: string
   cardImageUrl: string | null
+  /** CSS object-position de la card y del carrusel. */
+  cardImagePosition: string
   bodyImageUrl: string | null
   bodyImageAlt: string | null
   descriptionHtml: string
@@ -55,4 +57,5 @@ export type ActivitySummary = {
   // DECISIÓN: alt y position opcionales para reutilizar el summary en cards y carrusel sin un fetch extra.
   heroImageAlt?: string | null
   heroImagePosition?: string
+  cardImagePosition?: string
 }

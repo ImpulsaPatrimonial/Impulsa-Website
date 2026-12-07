@@ -33,7 +33,8 @@ export function ActivityCard({ activity, className }: ActivityCardProps) {
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           style={{
-            objectPosition: activity.heroImagePosition ?? 'center',
+            objectPosition:
+              activity.cardImagePosition ?? activity.heroImagePosition ?? 'center',
           }}
           width={640}
           height={420}

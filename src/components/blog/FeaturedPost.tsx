@@ -43,7 +43,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
         <span className="text-base leading-[1.75]">{post.excerpt}</span>
         <span className="text-[13px] text-muted">
           {formatPostMeta(
-            post.authorName,
+            categoryName,
             post.publishedAt,
             post.readingMinutes,
           )}

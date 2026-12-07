@@ -7,9 +7,10 @@ export function formatLongDate(iso: string): string {
 }
 
 export function formatPostMeta(
-  authorName: string,
+  categoryName: string,
   publishedAt: string,
   readingMinutes: number,
 ): string {
-  return `${authorName} · ${formatLongDate(publishedAt)} · ${readingMinutes} min de lectura`
+  const date = `${formatLongDate(publishedAt)} · ${readingMinutes} min de lectura`
+  return categoryName ? `${categoryName} · ${date}` : date
 }

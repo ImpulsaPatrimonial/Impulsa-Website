@@ -54,7 +54,8 @@ export default function Home() {
         name: activity.name,
         image,
         imageAlt: activity.heroImageAlt ?? activity.name,
-        imagePosition: activity.heroImagePosition,
+        imagePosition:
+          activity.cardImagePosition ?? activity.heroImagePosition ?? 'center',
       }
     })
     .filter((slide): slide is NonNullable<typeof slide> => slide !== null)

@@ -9,6 +9,8 @@ export const blogListing = {
   featuredPrefix: 'Destacado',
   emptyTitle: 'No encontramos artículos con esos criterios.',
   clearFilters: 'Limpiar filtros',
+  loadError: 'No pudimos cargar los artículos en este momento.',
+  loadErrorLink: 'Escríbanos',
   tagsLabel: 'Etiquetas',
   nextPage: 'Siguiente →',
   paginationAria: 'Paginación',

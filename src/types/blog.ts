@@ -20,7 +20,7 @@ export type BlogPost = {
   authorBio: string
   readingMinutes: number
   featured: boolean
-  status: 'draft' | 'published'
+  status: 'draft' | 'published' | 'scheduled'
   publishedAt: string
   seoTitle: string | null
   seoDescription: string | null

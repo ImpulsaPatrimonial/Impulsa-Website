@@ -17,6 +17,9 @@ export const activitiesListing = {
   },
   seoDescription:
     'Consulte las obligaciones de identificación, avisos, umbrales, plazos y sanciones de cada actividad vulnerable en México.',
+  empty: 'Aún no hay actividades publicadas.',
+  loadError: 'No pudimos cargar las actividades en este momento.',
+  loadErrorLink: 'Escríbanos',
 } as const
 
 export const activityDetailUi = {

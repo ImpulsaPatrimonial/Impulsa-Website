@@ -25,6 +25,38 @@ const ALLOWED_TAGS = [
   'a',
   'blockquote',
   'br',
+  'img',
+  'u',
+  's',
+  'span',
+  'mark',
+  'code',
+  'pre',
+  'hr',
+  'table',
+  'thead',
+  'tbody',
+  'tr',
+  'th',
+  'td',
+  'caption',
+  'figure',
+  'figcaption',
+]
+
+const ALLOWED_ATTR = [
+  'href',
+  'target',
+  'rel',
+  'id',
+  'src',
+  'alt',
+  'title',
+  'width',
+  'height',
+  'style',
+  'colspan',
+  'rowspan',
 ]
 
 /**
@@ -34,7 +66,7 @@ const ALLOWED_TAGS = [
 export function processArticleHtml(rawHtml: string): ProcessedArticle {
   const clean = DOMPurify.sanitize(rawHtml, {
     ALLOWED_TAGS,
-    ALLOWED_ATTR: ['href', 'target', 'rel', 'id'],
+    ALLOWED_ATTR,
   })
 
   if (typeof DOMParser === 'undefined') {
