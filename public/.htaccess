@@ -1,0 +1,15 @@
+# El sitio publicado (impulsapatrimonial.com) está en Apache detrás de nginx.
+# Al recargar /contacto, /blog/… el servidor busca un archivo real y responde 404.
+# Esta regla entrega index.html y React Router resuelve la ruta.
+# En Vercel no aplica: ahí manda el rewrite de vercel.json.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteRule ^index\.html$ - [L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
