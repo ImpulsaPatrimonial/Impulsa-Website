@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
@@ -5,12 +6,109 @@ import { Label } from '@/components/sections/Label'
 import { Reveal } from '@/components/motion/Reveal'
 import { PageHero } from '@/components/sections/PageHero'
 import { Seo } from '@/components/sections/Seo'
-import { legalCopy, legalDocuments, getLegalDocument } from '@/content/legal'
+import {
+  legalCopy,
+  legalDocuments,
+  getLegalDocument,
+  type LegalBlock,
+} from '@/content/legal'
 import { heroes, legalPageTitles } from '@/content/heroes'
 import { useConsent } from '@/hooks/useConsent'
 import { cn } from '@/lib/utils'
 import NotFound from '@/pages/NotFound'
 import heroImage from '@/assets/images/hero-legales.jpg'
+
+/** Interpreta **negritas** y [texto](enlace) dentro de los textos legales. */
+function LegalInline({ text }: { text: string }) {
+  const parts: ReactNode[] = []
+  const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g
+  let last = 0
+  let match: RegExpExecArray | null
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index))
+    const key = `${match.index}`
+    if (match[1] !== undefined) {
+      parts.push(<strong key={key}>{match[1]}</strong>)
+    } else {
+      const label = match[2] ?? ''
+      const href = match[3] ?? ''
+      parts.push(
+        href.startsWith('/') ? (
+          <Link key={key} to={href}>
+            {label}
+          </Link>
+        ) : (
+          <a key={key} href={href}>
+            {label}
+          </a>
+        ),
+      )
+    }
+    last = pattern.lastIndex
+  }
+  if (last < text.length) parts.push(text.slice(last))
+  return <>{parts}</>
+}
+
+function LegalBlockView({ block }: { block: LegalBlock }) {
+  switch (block.type) {
+    case 'p':
+      return (
+        <p>
+          <LegalInline text={block.text} />
+        </p>
+      )
+    case 'h3':
+      return (
+        <h3>
+          <LegalInline text={block.text} />
+        </h3>
+      )
+    case 'ul':
+    case 'ol': {
+      const List = block.type
+      return (
+        <List>
+          {block.items.map((item) => (
+            <li key={item}>
+              <LegalInline text={item} />
+            </li>
+          ))}
+        </List>
+      )
+    }
+    case 'table':
+      return (
+        <div className="mb-6 overflow-x-auto border border-line">
+          <table className="w-full min-w-[640px] border-collapse text-left text-sm leading-[1.6]">
+            <caption className="sr-only">{block.caption}</caption>
+            <thead className="bg-tint">
+              <tr>
+                {block.head.map((cell) => (
+                  <th key={cell} scope="col" className="px-4 py-3 font-semibold text-navy">
+                    {cell}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row[0]} className="border-t border-line">
+                  {row.map((cell, i) => (
+                    <td key={i} className="px-4 py-3 align-top">
+                      {i === 0 ? <span className="font-medium text-navy">{cell}</span> : cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    default:
+      return null
+  }
+}
 
 export default function Legal() {
   const { pathname } = useLocation()
@@ -95,10 +193,16 @@ export default function Legal() {
             </Reveal>
 
             {doc.sections.map((section, i) => (
-              <Reveal key={section.title} index={i + 1} className="article-prose-chunk">
-                <h2>{section.title}</h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+              <Reveal
+                key={section.title ?? `intro-${i}`}
+                index={Math.min(i + 1, 6)}
+                className="article-prose-chunk"
+              >
+                {section.title ? <h2>{section.title}</h2> : null}
+                {section.blocks.map((block, j) => (
+                  <Fragment key={j}>
+                    <LegalBlockView block={block} />
+                  </Fragment>
                 ))}
               </Reveal>
             ))}

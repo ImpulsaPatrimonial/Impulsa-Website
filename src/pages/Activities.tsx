@@ -80,11 +80,6 @@ export default function Activities() {
 
   const counts = useMemo(() => countByCategory(activities), [activities])
 
-  const mosaic = useMemo(
-    () => activities.filter((a) => Boolean(resolveActivityImage(a.cardImageUrl))),
-    [activities],
-  )
-
   const filtered = useMemo(() => {
     const needle = normalizeSearch(query)
     return activities.filter((activity) => {
@@ -114,14 +109,7 @@ export default function Activities() {
         path="/actividades-vulnerables"
       />
 
-      {isLoading ? (
-        <div
-          className="min-h-[520px] animate-pulse bg-navy-deep md:min-h-[560px]"
-          aria-hidden
-        />
-      ) : (
-        <ActivitiesCatalogHero mosaic={mosaic} />
-      )}
+      <ActivitiesCatalogHero />
 
       <section id="catalogo" className="section-y">
         <div className="wrap">

@@ -11,6 +11,8 @@ export type CarouselSlide = {
   image: string
   imageAlt: string
   imageClassName?: string
+  /** Destino del nombre. Si no se indica, va al detalle de la actividad. */
+  href?: string
 }
 
 type ActivitiesCarouselProps = {
@@ -124,7 +126,7 @@ export function ActivitiesCarousel({ slides }: ActivitiesCarouselProps) {
 
         <div className="absolute bottom-5 left-8 right-8 flex flex-col items-start gap-2">
           <Link
-            to={`/actividades-vulnerables/${current.slug}`}
+            to={current.href ?? `/actividades-vulnerables/${current.slug}`}
             className="text-white no-underline"
           >
             <span
@@ -139,7 +141,7 @@ export function ActivitiesCarousel({ slides }: ActivitiesCarouselProps) {
               <button
                 key={slide.slug}
                 type="button"
-                className="grid h-11 w-11 place-items-center border-0 bg-transparent p-0"
+                className="grid h-11 w-7 place-items-center border-0 bg-transparent p-0"
                 aria-label={`Ver ${slide.name}`}
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => goTo(i)}

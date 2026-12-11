@@ -24,6 +24,8 @@ import { ButtonLabel } from '@/components/ui/ButtonLabel'
 import {
   activitiesSection,
   firmSection,
+  homeActivitySlides,
+  homeActivitySlidesHref,
   homeCta,
   pldReformSection,
   practicesSection,
@@ -31,7 +33,6 @@ import {
 import { pldCalendar } from '@/content/pld-calendar'
 import { practices } from '@/content/services'
 import { site } from '@/content/site'
-import { useCarouselActivities } from '@/hooks/queries/useActivities'
 import { resolveActivityImage } from '@/lib/activity-images'
 import firmaImg from '@/assets/images/inicio-la-firma.jpg'
 import servicioPld from '@/assets/images/servicio-pld.jpg'
@@ -46,27 +47,26 @@ const practiceImages = {
 
 export default function Home() {
   const [pld, pt, legal] = practices
-  const { data: carouselActivities = [] } = useCarouselActivities()
-  const carouselSlides = carouselActivities
-    .map((activity) => {
-      const image = resolveActivityImage(activity.cardImageUrl)
-      if (!image) return null
-      const position = activity.cardImagePosition ?? activity.heroImagePosition
-      const imageClassName =
-        position === '45% center'
-          ? 'object-[45%_center]'
-          : position === 'center 55%'
-            ? 'object-[center_55%]'
-            : 'object-center'
-      return {
-        slug: activity.slug,
-        name: activity.name,
+  // Carrusel fijo con las fotos locales: no depende de lo capturado en el admin.
+  const carouselSlides = homeActivitySlides.flatMap((slide) => {
+    const image = resolveActivityImage(`${slide.imageKey}.jpg`)
+    if (!image) return []
+    return [
+      {
+        slug: slide.slug,
+        name: slide.name,
         image,
-        imageAlt: activity.heroImageAlt ?? activity.name,
-        imageClassName,
-      }
-    })
-    .filter((slide): slide is NonNullable<typeof slide> => slide !== null)
+        imageAlt: slide.imageAlt,
+        imageClassName:
+          slide.imagePosition === '45% center'
+            ? 'object-[45%_center]'
+            : slide.imagePosition === 'center 55%'
+              ? 'object-[center_55%]'
+              : 'object-center',
+        href: homeActivitySlidesHref,
+      },
+    ]
+  })
 
   return (
     <>

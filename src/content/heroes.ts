@@ -86,9 +86,9 @@ export const heroes = {
 
 export const legalPageTitles: Record<string, string> = {
   '/aviso-de-privacidad': 'Aviso de privacidad',
-  '/terminos-de-uso': 'Términos de uso',
+  '/terminos-de-uso': 'Términos y condiciones de uso',
   '/politica-de-cookies': 'Política de cookies',
-  '/descargo-de-responsabilidad': 'Descargo de responsabilidad jurídica',
+  '/descargo-de-responsabilidad': 'Descargo de responsabilidad',
 }
 
 /** Datos de ejemplo hasta conectar Supabase (Fases 6–7). */

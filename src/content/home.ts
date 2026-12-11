@@ -61,6 +61,9 @@ export type HomeActivitySlide = {
   imagePosition: string
 }
 
+// Carrusel de Inicio: fijo (no depende de las actividades del admin). Cada nombre lleva a la página general.
+export const homeActivitySlidesHref = '/actividades-vulnerables'
+
 export const homeActivitySlides: HomeActivitySlide[] = [
   {
     slug: 'compraventa-de-inmuebles',
